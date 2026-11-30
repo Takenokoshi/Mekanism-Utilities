@@ -43,7 +43,7 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
         implements
         FluidRecipeLookupHandler<FluidToItemStackRecipe> {
 
-    private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
+    protected static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
             RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
@@ -83,8 +83,9 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
         return builder.build();
     }
 
+    @NotNull
     @Override
-    protected @Nullable IFluidTankHolder getInitialFluidTanks(IContentsListener listener,
+    protected IFluidTankHolder getInitialFluidTanks(IContentsListener listener,
             IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         FluidTankHelper builder = FluidTankHelper.forSideWithConfig(this);
         builder.addTank(fluidTank = BasicFluidTank.input(getInitialFluidTankCapacity(), this::containsRecipe,
@@ -96,8 +97,9 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
         return MAX_FLUID;
     }
 
+    @NotNull
     @Override
-    protected @Nullable IInventorySlotHolder getInitialInventory(IContentsListener listener,
+    protected IInventorySlotHolder getInitialInventory(IContentsListener listener,
             IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(inputSlot = AdvancedFluidInputSlot.create(fluidTank, () -> {

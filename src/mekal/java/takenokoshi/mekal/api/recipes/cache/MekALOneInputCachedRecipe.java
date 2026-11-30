@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.cache.OneInputCachedRecipe;
@@ -13,7 +14,9 @@ import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import takenokoshi.mekal.api.recipes.ChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.outputs.DoubleChemicalRecipeOutput;
 
 public class MekALOneInputCachedRecipe<INPUT, OUTPUT, RECIPE extends MekanismRecipe<?> & Predicate<INPUT>>
         extends OneInputCachedRecipe<INPUT, OUTPUT, RECIPE> {
@@ -31,6 +34,13 @@ public class MekALOneInputCachedRecipe<INPUT, OUTPUT, RECIPE extends MekanismRec
             IOutputHandler<ItemStack> outputHandler) {
         return new MekALOneInputCachedRecipe<>(recipe, recheckAllErrors, inputHandler, outputHandler,
                 recipe::getInput, recipe::getOutput, ConstantPredicates.FLUID_EMPTY, ConstantPredicates.ITEM_EMPTY);
+    }
+
+    public static <RECIPE extends ChemicalToDoubleChemicalRecipe> MekALOneInputCachedRecipe<ChemicalStack, DoubleChemicalRecipeOutput, RECIPE> chemicalToDoubleChemical(
+            RECIPE recipe, BooleanSupplier recheckAllErrors, IInputHandler<ChemicalStack> inputHandler,
+            IOutputHandler<DoubleChemicalRecipeOutput> outputHandler) {
+        return new MekALOneInputCachedRecipe<>(recipe, recheckAllErrors, inputHandler, outputHandler, 
+            recipe::getInput, recipe::getOutput, ConstantPredicates.CHEMICAL_EMPTY, DoubleChemicalRecipeOutput::isEmpty);
     }
 
 }

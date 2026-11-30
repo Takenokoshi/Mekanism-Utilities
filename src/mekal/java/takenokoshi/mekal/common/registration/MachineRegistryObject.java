@@ -1,24 +1,41 @@
 package takenokoshi.mekal.common.registration;
 
+import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.LongSupplier;
 import java.util.function.UnaryOperator;
 
+import mekanism.api.Upgrade;
 import mekanism.api.text.IHasTextComponent;
 import mekanism.api.text.IHasTranslationKey;
 import mekanism.api.text.ILangEntry;
+import mekanism.api.tier.ITier;
+import mekanism.common.block.attribute.Attribute;
+import mekanism.common.block.attribute.AttributeCustomShape;
+import mekanism.common.block.attribute.AttributeEnergy;
+import mekanism.common.block.attribute.AttributeHasBounding;
+import mekanism.common.block.attribute.AttributeMultiblock;
+import mekanism.common.block.attribute.AttributeSideConfig;
+import mekanism.common.block.attribute.AttributeSound;
+import mekanism.common.block.attribute.AttributeUpgradeSupport;
+import mekanism.common.block.attribute.Attributes;
+import mekanism.common.block.attribute.Attributes.AttributeCustomPathType;
+import mekanism.common.block.attribute.Attributes.AttributeMobSpawn;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.content.blocktype.BlockTypeTile;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
+import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registration.INamedEntry;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.ContainerTypeDeferredRegister;
 import mekanism.common.registration.impl.ContainerTypeRegistryObject;
 import mekanism.common.registration.impl.ItemRegistryObject;
+import mekanism.common.registration.impl.SoundEventRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister.BlockEntityTypeBuilder;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
@@ -26,11 +43,14 @@ import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem>
+/** レジストリ易化のためのラッパー */
+public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem, T extends MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, T>>
         implements INamedEntry, ItemLike, IHasTextComponent, IHasTranslationKey {
 
     private final BlockRegistryObject<BLOCK, ITEM> blockRegistryObject;
@@ -50,10 +70,9 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
             Class<BE> beClass,
             ContainerConstructor<BE, CONTAINER> contConstructor,
-            ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ILangEntry entry) {
 
-        blockType = operator.apply(MachineBuilder.createMachine(this::getTile, entry))
+        blockType = MachineBuilder.createMachine(this::getTile, entry)
                 .withGui(this::getContainer)
                 .build();
         blockRegistryObject = blockRegister.register(name, () -> blockCreator.apply(blockType), itemCreator);
@@ -79,10 +98,9 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
             BlockEntityConstructor<BE, Machine<BE>, BLOCK> beConstructor,
             Class<BE> beClass,
             ContainerConstructor<BE, CONTAINER> contConstructor,
-            ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ILangEntry entry) {
         this(name, blockRegister, tileRegister, containerRegister, blockCreator, itemCreator, beConstructor,
-                builder -> builder, beClass, contConstructor, entry, operator);
+                builder -> builder, beClass, contConstructor, entry);
     }
 
     public MachineRegistryObject(
@@ -96,10 +114,9 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
             BlockEntityConstructor<BE, Machine<BE>, BLOCK> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
             Class<BE> beClass,
-            ContainerConstructor<BE, CONTAINER> contConstructor,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ContainerConstructor<BE, CONTAINER> contConstructor) {
         this(name, blockRegister, tileRegister, containerRegister, blockCreator, itemCreator, beConstructor,
-                beOperator, beClass, contConstructor, new MachineDescription(modid, name), operator);
+                beOperator, beClass, contConstructor, new MachineDescription(modid, name));
     }
 
     public MachineRegistryObject(
@@ -112,10 +129,9 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
             BiFunction<BLOCK, Item.Properties, ITEM> itemCreator,
             BlockEntityConstructor<BE, Machine<BE>, BLOCK> beConstructor,
             Class<BE> beClass,
-            ContainerConstructor<BE, CONTAINER> contConstructor,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ContainerConstructor<BE, CONTAINER> contConstructor) {
         this(name, blockRegister, tileRegister, containerRegister, blockCreator, itemCreator, beConstructor,
-                beClass, contConstructor, new MachineDescription(modid, name), operator);
+                beClass, contConstructor, new MachineDescription(modid, name));
     }
 
     public BlockRegistryObject<BLOCK, ITEM> getBlock() {
@@ -154,10 +170,95 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
         return blockRegistryObject.getTranslationKey();
     }
 
-    public MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM> forItemHolder(
+    @SuppressWarnings("unchecked")
+    public T self() {
+        return (T) this;
+    }
+
+    public T forItemHolder(
             Consumer<ItemRegistryObject<ITEM>> consumer) {
         this.blockRegistryObject.forItemHolder(consumer);
-        return this;
+        return self();
+    }
+
+    public T withSound(SoundEventRegistryObject<SoundEvent> soundRegistrar) {
+        this.blockType.add(new Attribute[] { new AttributeSound(soundRegistrar) });
+        return self();
+    }
+
+    public T withEnergyConfig(LongSupplier energyUsage, LongSupplier energyStorage) {
+        this.blockType.add(new Attribute[] { new AttributeEnergy(energyUsage, energyStorage) });
+        return self();
+    }
+
+    public T addSupportedUprades(Upgrade... upgrades) {
+        if (this.blockType.has(AttributeUpgradeSupport.class)) {
+            AttributeUpgradeSupport upgradeSupport = this.blockType.get(AttributeUpgradeSupport.class);
+            Set<Upgrade> supprotedUpgrades = Set.copyOf(upgradeSupport.supportedUpgrades());
+            for (int i = 0; i < upgrades.length; i++) {
+                supprotedUpgrades.add(upgrades[i]);
+            }
+            upgradeSupport = new AttributeUpgradeSupport(supprotedUpgrades);
+            this.blockType.remove(AttributeUpgradeSupport.class);
+            this.blockType.add(new Attribute[] { upgradeSupport });
+        } else {
+            this.blockType.add(new Attribute[] { new AttributeUpgradeSupport(Set.of(upgrades)) });
+        }
+        return self();
+    }
+
+    public final T withBounding(AttributeHasBounding.HandleBoundingBlock boundingPosHandlers) {
+        this.blockType.add(new Attribute[] { new AttributeHasBounding(boundingPosHandlers) });
+        return self();
+    }
+
+    public final T withSideConfig(TransmissionType... types) {
+        this.blockType.add(new Attribute[] { AttributeSideConfig.create(types) });
+        return self();
+    }
+
+    @SafeVarargs
+    public final T without(Class<? extends Attribute>... attrs) {
+        this.blockType.remove(attrs);
+        return self();
+    }
+
+    @SafeVarargs
+    public final T with(Attribute.TileAttribute<BE>... attrs) {
+        this.blockType.add(attrs);
+        return self();
+    }
+
+    public final T with(Attribute... attrs) {
+        this.blockType.add(attrs);
+        return self();
+    }
+
+    public T withCustomShape(VoxelShape[] shape) {
+        return (T) this.with(new AttributeCustomShape(shape));
+    }
+
+    public T withLight(int light) {
+        return (T) this.with(new Attributes.AttributeLight(light));
+    }
+
+    public T withComputerSupport(String name) {
+        return (T) this.with(new Attributes.AttributeComputerIntegration(name));
+    }
+
+    public T withComputerSupport(ITier tier, String name) {
+        String var10001 = tier.getBaseTier().getLowerName();
+        return (T) this.withComputerSupport(var10001 + name);
+    }
+
+    public final T externalMultiblock() {
+        return (T) this.with(AttributeMultiblock.EXTERNAL, AttributeMobSpawn.WHEN_NOT_FORMED,
+                AttributeCustomPathType.WHEN_NOT_FORMED);
+    }
+
+    public final T internalMultiblock() {
+        return (T) this.with(AttributeMultiblock.INTERNAL, AttributeMobSpawn.WHEN_NOT_FORMED,
+                AttributeCustomPathType.WHEN_NOT_FORMED);
     }
 
     private static class MachineDescription implements ILangEntry {

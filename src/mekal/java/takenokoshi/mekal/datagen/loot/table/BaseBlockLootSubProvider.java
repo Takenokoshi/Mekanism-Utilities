@@ -44,6 +44,7 @@ import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
+
 /**
  * Some methods & fields were copied from
  * https://github.com/mekanism/Mekanism/blob/1.21.x/src/datagen/main/java/mekanism/common/loot/table/BaseBlockLootTables.java
@@ -107,12 +108,12 @@ public abstract class BaseBlockLootSubProvider extends BlockLootSubProvider {
         }
     }
 
-    protected void dropSelfWithContents(Collection<MachineRegistryObject<?, ?, ?, ?>> machineRegistryObjects) {
+    protected void dropSelfWithContents(Collection<MachineRegistryObject<?, ?, ?, ?, ?>> machineRegistryObjects) {
         machineRegistryObjects.forEach(this::dropSelfWithContents);
     }
 
     protected <BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>> void dropSelfWithContents(
-            MachineRegistryObject<BE, BLOCK, ?, ?> machineRegistryObject) {
+            MachineRegistryObject<BE, BLOCK, ?, ?, ?> machineRegistryObject) {
         if (skipBlock(machineRegistryObject.getBlock())) {
             return;
         }

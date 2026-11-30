@@ -1,20 +1,31 @@
 package takenokoshi.mekut.common.registries;
 
 import mekanism.common.attachments.component.AttachedSideConfig;
+import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
+import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.attribute.AttributeSideConfig;
+import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.config.MekanismConfig;
+import mekanism.common.content.blocktype.Machine;
+import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.recipe.MekanismRecipeType;
+import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
+import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
 import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
+import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
 
 public class MekUtMachines {
     public static final MachineDeferredRegister MACHINES = new MachineDeferredRegister(MekUt.MODID);
@@ -23,57 +34,75 @@ public class MekUtMachines {
             .registerSimple("freezing_machine",
                     MekALAttachedSideConfig.FLUID_TO_ITEM_MACHINE,
                     TileEntityFreezingMachine::new,
-                    TileEntityFreezingMachine.class,
-                    builder -> builder
-                            .withSound(MekanismSounds.ROTARY_CONDENSENTRATOR)
-                            .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
-                                    MekanismConfig.storage.chemicalOxidizer)
-                            .withSideConfig(new TransmissionType[] {
-                                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
-                            }))
+                    TileEntityFreezingMachine.class)
             .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersFluidToItemMachine(
-                    holder, MekUtRecipeType.FREEZING));
+                    holder, MekUtRecipeType.FREEZING))
+            .withSound(MekanismSounds.ROTARY_CONDENSENTRATOR)
+            .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
+                    MekanismConfig.storage.chemicalOxidizer)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
 
     public static final SimpleMachineRegistryObject<TileEntityHydraulicExtractor> HYDRAULIC_EXTRACTOR = MACHINES
             .registerSimple("hydraulic_extractor",
                     MekALAttachedSideConfig.ITEM_FLUID_TO_ITEM_MACHINE,
                     TileEntityHydraulicExtractor::new,
-                    TileEntityHydraulicExtractor.class,
-                    builder -> builder
-                            .withSound(MekanismSounds.PURIFICATION_CHAMBER)
-                            .withEnergyConfig(MekanismConfig.usage.purificationChamber,
-                                    MekanismConfig.storage.purificationChamber)
-                            .withSideConfig(new TransmissionType[] {
-                                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
-                            }))
+                    TileEntityHydraulicExtractor.class)
             .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemFluidToItemMachine(
-                    holder, MekUtRecipeType.HYDRAULIC_EXTRACTING));
+                    holder, MekUtRecipeType.HYDRAULIC_EXTRACTING))
+            .withSound(MekanismSounds.PURIFICATION_CHAMBER)
+            .withEnergyConfig(MekanismConfig.usage.purificationChamber,
+                    MekanismConfig.storage.purificationChamber)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
 
     public static final SimpleMachineRegistryObject<TileEntityMineralExtractor> MINERAL_EXTRACTOR = MACHINES
             .registerSimple("mineral_extractor",
                     AttachedSideConfig.ELECTRIC_MACHINE,
                     TileEntityMineralExtractor::new,
-                    TileEntityMineralExtractor.class,
-                    builder -> builder
-                            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
-                            .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
-                                    MekanismConfig.storage.enrichmentChamber)
-                            .with(AttributeSideConfig.ELECTRIC_MACHINE))
+                    TileEntityMineralExtractor.class)
             .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersElectricMachine(
-                    holder, MekUtRecipeType.MINERAL_EXTRACTING));
+                    holder, MekUtRecipeType.MINERAL_EXTRACTING))
+            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
+            .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
+                    MekanismConfig.storage.enrichmentChamber)
+            .with(AttributeSideConfig.ELECTRIC_MACHINE);
 
     public static final SimpleMachineRegistryObject<TileEntitySqueezer> SQUEEZER = MACHINES
             .registerSimple("squeezer",
                     MekALAttachedSideConfig.ITEM_TO_FLUID_MACHINE,
                     TileEntitySqueezer::new,
-                    TileEntitySqueezer.class,
-                    builder -> builder
-                            .withSound(MekanismSounds.CHEMICAL_OXIDIZER)
-                            .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
-                                    MekanismConfig.storage.chemicalOxidizer)
-                            .withSideConfig(new TransmissionType[] {
-                                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
-                            }))
+                    TileEntitySqueezer.class)
             .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToFluidMachine(holder,
-                    MekUtRecipeType.SQUEEZING));
+                    MekUtRecipeType.SQUEEZING))
+            .withSound(MekanismSounds.CHEMICAL_OXIDIZER)
+            .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
+                    MekanismConfig.storage.chemicalOxidizer)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
+
+    public static final SimpleMachineRegistryObject<TileEntitySubMaterialConverter> SUBMATERIAL_CONVERTER = MACHINES
+            .registerSimple("submaterial_converter",
+                    MekUtAttachedSideConfig.SUBMATERIAL_CONVERTER,
+                    TileEntitySubMaterialConverter::new,
+                    TileEntitySubMaterialConverter.class)
+            .forItemHolder(MekUtMachines::forSubMaterialConverterItem)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL,
+            });
+
+    private static void forSubMaterialConverterItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntitySubMaterialConverter, Machine<TileEntitySubMaterialConverter>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addInput(MekanismRecipeType.CHEMICAL_CONVERSION, SingleInputRecipeCache::containsInput)
+                        .addChemicalDrainSlot(0)
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(TileEntitySubMaterialConverter.MAX_CHEMICAL)
+                        .build());
+    }
 }

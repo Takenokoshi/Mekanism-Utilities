@@ -11,7 +11,6 @@ import mekanism.api.text.ILangEntry;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.content.blocktype.Machine;
-import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.ContainerTypeDeferredRegister;
@@ -32,7 +31,7 @@ public class MachineDeferredRegister {
     public final BlockDeferredRegister blockRegister;
     private final TileEntityTypeDeferredRegister tileRegister;
     private final ContainerTypeDeferredRegister containerRegister;
-    private final List<MachineRegistryObject<?, ?, ?, ?>> machines;
+    private final List<MachineRegistryObject<?, ?, ?, ?, ?>> machines;
 
     public MachineDeferredRegister(String modId) {
         this.modId = modId;
@@ -48,33 +47,31 @@ public class MachineDeferredRegister {
         containerRegister.register(modEventBus);
     }
 
-    public List<MachineRegistryObject<?, ?, ?, ?>> getMachines() {
+    public List<MachineRegistryObject<?, ?, ?, ?, ?>> getMachines() {
         return Collections.unmodifiableList(machines);
     }
 
-    public <BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem> MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM> registerFull(
+    public <BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem> MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, ?> registerFull(
             String name, Function<Machine<BE>, BLOCK> blockCreator,
             BiFunction<BLOCK, Item.Properties, ITEM> itemCreator,
             BlockEntityConstructor<BE, Machine<BE>, BLOCK> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator, Class<BE> beClass,
-            ContainerConstructor<BE, CONTAINER> contConstructor, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
-        MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM> result = new MachineRegistryObject<>(name, blockRegister,
+            ContainerConstructor<BE, CONTAINER> contConstructor, ILangEntry entry) {
+        MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, ?> result = new MachineRegistryObject<>(name, blockRegister,
                 tileRegister, containerRegister, blockCreator,
-                itemCreator, beConstructor, beOperator, beClass, contConstructor, entry, operator);
+                itemCreator, beConstructor, beOperator, beClass, contConstructor, entry);
         machines.add(result);
         return result;
     }
 
-    public <BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem> MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM> registerFull(
+    public <BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem> MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, ?> registerFull(
             String name, Function<Machine<BE>, BLOCK> blockCreator,
             BiFunction<BLOCK, Item.Properties, ITEM> itemCreator,
             BlockEntityConstructor<BE, Machine<BE>, BLOCK> beConstructor, Class<BE> beClass,
-            ContainerConstructor<BE, CONTAINER> contConstructor, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
-        MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM> result = new MachineRegistryObject<>(name, blockRegister,
+            ContainerConstructor<BE, CONTAINER> contConstructor, ILangEntry entry) {
+        MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, ?> result = new MachineRegistryObject<>(name, blockRegister,
                 tileRegister, containerRegister, blockCreator,
-                itemCreator, beConstructor, beClass, contConstructor, entry, operator);
+                itemCreator, beConstructor, beClass, contConstructor, entry);
         machines.add(result);
         return result;
     }
@@ -84,14 +81,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         GuiSizedMachineRegistryObject<BE> result = new GuiSizedMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, entry, operator);
+                beConstructor, beOperator, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -101,14 +97,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         GuiSizedMachineRegistryObject<BE> result = new GuiSizedMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, operator);
+                beConstructor, beOperator, beClass);
         machines.add(result);
         return result;
     }
@@ -117,14 +112,13 @@ public class MachineDeferredRegister {
             String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         GuiSizedMachineRegistryObject<BE> result = new GuiSizedMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, entry, operator);
+                beConstructor, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -133,14 +127,13 @@ public class MachineDeferredRegister {
             String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         GuiSizedMachineRegistryObject<BE> result = new GuiSizedMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, operator);
+                beConstructor, beClass);
         machines.add(result);
         return result;
     }
@@ -149,14 +142,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         SimpleMachineRegistryObject<BE> result = new SimpleMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, entry, operator);
+                beConstructor, beOperator, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -165,14 +157,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         SimpleMachineRegistryObject<BE> result = new SimpleMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, operator);
+                beConstructor, beOperator, beClass);
         machines.add(result);
         return result;
     }
@@ -180,14 +171,13 @@ public class MachineDeferredRegister {
     public <BE extends TileEntityMekanism> SimpleMachineRegistryObject<BE> registerSimple(String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         SimpleMachineRegistryObject<BE> result = new SimpleMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, entry, operator);
+                beConstructor, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -195,14 +185,13 @@ public class MachineDeferredRegister {
     public <BE extends TileEntityMekanism> SimpleMachineRegistryObject<BE> registerSimple(String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         SimpleMachineRegistryObject<BE> result = new SimpleMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, operator);
+                beConstructor, beClass);
         machines.add(result);
         return result;
     }
@@ -212,14 +201,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, entry, operator);
+                beConstructor, beOperator, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -229,14 +217,13 @@ public class MachineDeferredRegister {
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beOperator, beClass, operator);
+                beConstructor, beOperator, beClass);
         machines.add(result);
         return result;
     }
@@ -245,14 +232,13 @@ public class MachineDeferredRegister {
             String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass, ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass, ILangEntry entry) {
         MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, entry, operator);
+                beConstructor, beClass, entry);
         machines.add(result);
         return result;
     }
@@ -261,14 +247,13 @@ public class MachineDeferredRegister {
             String name,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            Class<BE> beClass) {
         MultiPageMachineRegistryObject<BE> result = new MultiPageMachineRegistryObject<>(modId, name,
                 blockRegister, tileRegister, containerRegister,
                 bt -> new BlockTileModel<>(bt, p -> p.strength(1.5f, 6.0f)
                         .sound(SoundType.STONE).mapColor(MapColor.STONE)),
                 attachedSideConfig,
-                beConstructor, beClass, operator);
+                beConstructor, beClass);
         machines.add(result);
         return result;
     }

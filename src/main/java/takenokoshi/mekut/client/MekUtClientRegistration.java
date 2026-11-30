@@ -7,6 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
+import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -20,5 +21,7 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.MINERAL_EXTRACTOR.getContainer());
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SQUEEZER.getContainer(),
                 GuiItemStackToFluidMachine::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
+                GuiSubMaterialConverter::new);
     }
 }

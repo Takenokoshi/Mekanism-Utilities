@@ -8,7 +8,6 @@ import mekanism.common.attachments.component.AttachedEjector;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.content.blocktype.Machine;
-import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.ContainerTypeDeferredRegister;
@@ -22,7 +21,7 @@ import takenokoshi.mekal.common.tile.interfaces.IMultiPageMachine;
 
 public class MultiPageMachineRegistryObject<BE extends TileEntityMekanism & IHasGuiSizeOffset & IMultiPageMachine>
         extends
-        MachineRegistryObject<BE, BlockTileModel<BE, Machine<BE>>, MekALMultiPageContainer<BE>, ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>> {
+        MachineRegistryObject<BE, BlockTileModel<BE, Machine<BE>>, MekALMultiPageContainer<BE>, ItemBlockTooltip<BlockTileModel<BE, Machine<BE>>>, MultiPageMachineRegistryObject<BE>> {
 
     public MultiPageMachineRegistryObject(String name, BlockDeferredRegister blockRegister,
             TileEntityTypeDeferredRegister tileRegister, ContainerTypeDeferredRegister containerRegister,
@@ -30,15 +29,14 @@ public class MultiPageMachineRegistryObject<BE extends TileEntityMekanism & IHas
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
             UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator, Class<BE> beClass,
-            ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ILangEntry entry) {
         super(name, blockRegister, tileRegister, containerRegister, blockCreator,
                 (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                         .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                         .component(MekanismDataComponents.SIDE_CONFIG, attachedSideConfig)),
                 beConstructor, beOperator,
                 beClass,
-                MekALMultiPageContainer::new, entry, operator);
+                MekALMultiPageContainer::new, entry);
     }
 
     public MultiPageMachineRegistryObject(String modid, String name, BlockDeferredRegister blockRegister,
@@ -46,15 +44,14 @@ public class MultiPageMachineRegistryObject<BE extends TileEntityMekanism & IHas
             Function<Machine<BE>, BlockTileModel<BE, Machine<BE>>> blockCreator,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor,
-            UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator, Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            UnaryOperator<BlockEntityTypeBuilder<BE>> beOperator, Class<BE> beClass) {
         super(modid, name, blockRegister, tileRegister, containerRegister, blockCreator,
                 (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                         .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                         .component(MekanismDataComponents.SIDE_CONFIG, attachedSideConfig)),
                 beConstructor, beOperator,
                 beClass,
-                MekALMultiPageContainer::new, operator);
+                MekALMultiPageContainer::new);
     }
 
     public MultiPageMachineRegistryObject(String name, BlockDeferredRegister blockRegister,
@@ -62,29 +59,27 @@ public class MultiPageMachineRegistryObject<BE extends TileEntityMekanism & IHas
             Function<Machine<BE>, BlockTileModel<BE, Machine<BE>>> blockCreator,
             AttachedSideConfig attachedSideConfig,
             BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor, Class<BE> beClass,
-            ILangEntry entry,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            ILangEntry entry) {
         super(name, blockRegister, tileRegister, containerRegister, blockCreator,
                 (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                         .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                         .component(MekanismDataComponents.SIDE_CONFIG, attachedSideConfig)),
                 beConstructor,
                 beClass,
-                MekALMultiPageContainer::new, entry, operator);
+                MekALMultiPageContainer::new, entry);
     }
 
     public MultiPageMachineRegistryObject(String modid, String name, BlockDeferredRegister blockRegister,
             TileEntityTypeDeferredRegister tileRegister, ContainerTypeDeferredRegister containerRegister,
             Function<Machine<BE>, BlockTileModel<BE, Machine<BE>>> blockCreator,
             AttachedSideConfig attachedSideConfig,
-            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor, Class<BE> beClass,
-            UnaryOperator<MachineBuilder<Machine<BE>, BE, ?>> operator) {
+            BlockEntityConstructor<BE, Machine<BE>, BlockTileModel<BE, Machine<BE>>> beConstructor, Class<BE> beClass) {
         super(modid, name, blockRegister, tileRegister, containerRegister, blockCreator,
                 (block, properties) -> new ItemBlockTooltip<>(block, true, properties
                         .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                         .component(MekanismDataComponents.SIDE_CONFIG, attachedSideConfig)),
                 beConstructor,
                 beClass,
-                MekALMultiPageContainer::new, operator);
+                MekALMultiPageContainer::new);
     }
 }
