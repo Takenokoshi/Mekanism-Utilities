@@ -5,6 +5,7 @@ import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.client.recipe_viewer.type.RVRecipeTypeWrapper;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -19,6 +20,11 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.HYDRAULIC_EXTRACTING, ItemStackFluidToItemStackRecipe.class,
             -28, -16, 144, 54,
             MekUtMachines.HYDRAULIC_EXTRACTOR);
+
+    public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> LIFE_SYNTHESIZING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.LIFE_SYNTHESIZING, ItemStackItemStackToItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.LIFE_SYNTHESIZER);
 
     public static final RVRecipeTypeWrapper<?, ItemStackToItemStackRecipe, ?> MINERAL_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.MINERAL_EXTRACTING, ItemStackToItemStackRecipe.class,

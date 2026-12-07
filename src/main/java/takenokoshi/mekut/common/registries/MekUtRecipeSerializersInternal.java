@@ -9,6 +9,7 @@ import takenokoshi.mekut.api.recipes.MekUtRecipeSerializers;
 import takenokoshi.mekut.api.recipes.advanced.AdvancedMineralExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicFreezingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicHydraulicExtractingRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicLifeSynthesizingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicMineralExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicSqueezingRecipe;
 import takenokoshi.mekut.common.MekUt;
@@ -26,6 +27,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.HYDRAULIC_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "hydraulic_extracting",
                 () -> MekALRecipeSerializer.itemFluidToItem(BasicHydraulicExtractingRecipe::new));
+        MekUtRecipeSerializers.LIFE_SYNTHESIZING = RECIPE_SERIALIZERS.register(
+                "life_synthesizing",
+                () -> MekALRecipeSerializer.itemItemToItem(BasicLifeSynthesizingRecipe::new));
         MekUtRecipeSerializers.MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "mineral_extracting",
                 () -> MekanismRecipeSerializer.itemToItem(BasicMineralExtractingRecipe::new));

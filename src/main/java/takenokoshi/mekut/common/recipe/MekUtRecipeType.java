@@ -9,6 +9,7 @@ import mekanism.api.recipes.vanilla_input.SingleChemicalRecipeInput;
 import mekanism.api.recipes.vanilla_input.SingleFluidRecipeInput;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.IInputRecipeCache;
+import mekanism.common.recipe.lookup.cache.InputRecipeCache.DoubleItem;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleChemical;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleFluid;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleItem;
@@ -19,7 +20,9 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
+import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
 import takenokoshi.mekut.api.recipes.MekUtRecipeTypes;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
@@ -36,6 +39,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleItemFluidRecipeInput, ItemStackFluidToItemStackRecipe, ItemFluid<ItemStackFluidToItemStackRecipe>> HYDRAULIC_EXTRACTING = register(
             MekUtRecipeTypes.NAME_HYDRAULIC_EXTRACTING,
             ItemFluid::createSimple);
+
+    public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> LIFE_SYNTHESIZING = register(
+            MekUtRecipeTypes.NAME_LIFE_SYNTHESIZING,
+            MekALInputRecipeCache::doubleItem);
 
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> MINERAL_EXTRACTING = register(
             MekUtRecipeTypes.NAME_MINERAL_EXTRACTING,

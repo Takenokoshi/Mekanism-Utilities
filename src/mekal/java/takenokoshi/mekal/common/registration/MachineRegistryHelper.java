@@ -8,14 +8,17 @@ import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
 import mekanism.common.recipe.lookup.cache.DoubleInputRecipeCache;
+import mekanism.common.recipe.lookup.cache.InputRecipeCache.DoubleItem;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleFluid;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleItem;
 import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
 import takenokoshi.mekal.common.tile.prefab.TileEntityFluidToItemStackMachine;
@@ -77,6 +80,18 @@ public class MachineRegistryHelper {
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
                         .addBasic(TileEntityFluidToItemStackMachine.MAX_FLUID,
                                 fluid -> recipeType.getInputCache().containsInput(null, fluid))
+                        .build());
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemItemToItemMachine(
+            ItemRegistryObject<ITEM> itemHolder,
+            IMekanismRecipeTypeProvider<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> recipeType) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addInput(recipeType, DoubleInputRecipeCache::containsInputA)
+                        .addInput(recipeType, DoubleInputRecipeCache::containsInputB)
+                        .addOutput()
+                        .addEnergy()
                         .build());
     }
 }

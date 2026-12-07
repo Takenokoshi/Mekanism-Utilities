@@ -1,9 +1,13 @@
 package takenokoshi.mekut.client.recipe_viewer.jei;
 
+import java.util.List;
+
 import mekanism.client.recipe_viewer.jei.CatalystRegistryHelper;
+import mekanism.client.recipe_viewer.jei.MekanismJEI;
 import mekanism.client.recipe_viewer.jei.RecipeRegistryHelper;
 import mekanism.client.recipe_viewer.jei.machine.ItemStackToItemStackRecipeCategory;
 import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
+import mekanism.client.recipe_viewer.type.RecipeViewerRecipeType;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -14,10 +18,12 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.FluidToItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackFluidToItemStackRecipeCategory;
+import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackItemStackToItemStackRecipeCateory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackToFluidRecipeCategory;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
+import takenokoshi.mekut.common.registries.MekUtMachines;
 
 @JeiPlugin
 public class MekUtJEI implements IModPlugin {
@@ -34,6 +40,7 @@ public class MekUtJEI implements IModPlugin {
         registry.addRecipeCategories(new IRecipeCategory[] {
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
+                new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
         });
@@ -46,6 +53,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING, MekUtRVRecipeType.HYDRAULIC_EXTRACTING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.LIFE_SYNTHESIZING, MekUtRVRecipeType.LIFE_SYNTHESIZING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.MINERAL_EXTRACTING, MekUtRecipeType.MINERAL_EXTRACTING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SQUEEZING, MekUtRecipeType.SQUEEZING);
@@ -56,9 +65,12 @@ public class MekUtJEI implements IModPlugin {
         CatalystRegistryHelper.register(registry, new IRecipeViewerRecipeType[] {
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
+                MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
                 MekUtRVRecipeType.SQUEEZING,
         });
+        CatalystRegistryHelper.register(registry, MekanismJEI.recipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),
+                List.of(MekUtMachines.SUBMATERIAL_CONVERTER));
     }
 
 }

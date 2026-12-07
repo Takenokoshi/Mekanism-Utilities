@@ -19,7 +19,7 @@ public class MekUtCreativeTabs {
             MekUtItems.STANDARD_CONTROL_CIRCUIT, MekUtCreativeTabs::operateMain);
 
     private static CreativeModeTab.Builder operateMain(CreativeModeTab.Builder builder) {
-        Collection<? extends Holder<? extends ItemLike>> collection = new ArrayList<>();
+        Collection<Holder<? extends ItemLike>> collection = new ArrayList<>();
         collection.addAll(MekUtItems.ITEMS.getEntries());
         collection.addAll(MekUtMachines.MACHINES.blockRegister.getSecondaryEntries());
         collection.addAll(MekUtBlocks.BLOCKS.getSecondaryEntries());

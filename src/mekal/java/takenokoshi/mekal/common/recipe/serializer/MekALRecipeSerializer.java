@@ -3,6 +3,7 @@ package takenokoshi.mekal.common.recipe.serializer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
+import com.mojang.datafixers.util.Function3;
 import com.mojang.datafixers.util.Function4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,6 +22,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.basic.BasicFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackChemicalToItemStackIngredientRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackFluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.basic.BasicItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackToItemStackIngredientRecipe;
 
 public class MekALRecipeSerializer {
@@ -122,6 +124,27 @@ public class MekALRecipeSerializer {
                         BasicItemStackFluidToItemStackRecipe::getOutputRaw,
                         ByteBufCodecs.BOOL,
                         BasicItemStackFluidToItemStackRecipe::perTickUsage,
+                        factory));
+    }
+
+    public static <RECIPE extends BasicItemStackItemStackToItemStackRecipe> MekanismRecipeSerializer<RECIPE> itemItemToItem(
+            Function3<ItemStackIngredient, ItemStackIngredient, ItemStack, RECIPE> factory) {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.item().codec().fieldOf(SerializationConstants.INPUT)
+                                .forGetter(BasicItemStackItemStackToItemStackRecipe::getMainInput),
+                        IngredientCreatorAccess.item().codec().fieldOf(SerializationConstants.EXTRA_INPUT)
+                                .forGetter(BasicItemStackItemStackToItemStackRecipe::getExtraInput),
+                        ItemStack.CODEC.fieldOf(SerializationConstants.OUTPUT)
+                                .forGetter(BasicItemStackItemStackToItemStackRecipe::getOutputRaw))
+                        .apply(instance, factory)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicItemStackItemStackToItemStackRecipe::getMainInput,
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicItemStackItemStackToItemStackRecipe::getExtraInput,
+                        ItemStack.STREAM_CODEC,
+                        BasicItemStackItemStackToItemStackRecipe::getOutputRaw,
                         factory));
     }
 }

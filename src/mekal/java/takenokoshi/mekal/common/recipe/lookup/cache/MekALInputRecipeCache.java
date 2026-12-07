@@ -8,11 +8,13 @@ import mekanism.api.recipes.ingredients.FluidStackIngredient;
 import mekanism.api.recipes.ingredients.ItemStackIngredient;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.DoubleInputRecipeCache;
+import mekanism.common.recipe.lookup.cache.InputRecipeCache;
 import mekanism.common.recipe.lookup.cache.type.FluidInputCache;
 import mekanism.common.recipe.lookup.cache.type.ItemInputCache;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToObjectRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 
 public class MekALInputRecipeCache {
     public static class ItemFluid<RECIPE extends MekanismRecipe<?> & BiPredicate<ItemStack, FluidStack>>
@@ -32,5 +34,12 @@ public class MekALInputRecipeCache {
                     ItemStackFluidToObjectRecipe::getFluidInput);
         }
 
+    }
+
+    public static <RECIPE extends ItemStackItemStackToItemStackRecipe> InputRecipeCache.DoubleItem<RECIPE> doubleItem(
+            MekanismRecipeType<?, RECIPE, ?> recipeType) {
+        return new InputRecipeCache.DoubleItem<>(recipeType,
+                ItemStackItemStackToItemStackRecipe::getMainInput,
+                ItemStackItemStackToItemStackRecipe::getExtraInput);
     }
 }

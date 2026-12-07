@@ -15,6 +15,10 @@ import mekanism.common.resource.ResourceType;
 import mekanism.common.resource.ore.OreType;
 import mekanism.common.tags.MekanismTags;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
@@ -57,6 +61,7 @@ public class ProcessingRecipeProvider {
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 1),
                             MekUtChemicals.METAL_DIRTY_SLURRIES.get(metalType).asStack(2000L * metalType.multiplier),
                             true)
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawTag)))
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/slurry/dirty/from_raw_ore"));
             ChemicalDissolutionRecipeBuilder
                     .dissolution(
@@ -64,9 +69,8 @@ public class ProcessingRecipeProvider {
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 2),
                             MekUtChemicals.METAL_DIRTY_SLURRIES.get(metalType).asStack(6000L * metalType.multiplier),
                             true)
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.rawBlockTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/slurry/dirty/from_raw_block"));
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawBlockTag)))
+                    .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/slurry/dirty/from_raw_block"));
 
             FluidChemicalToChemicalRecipeBuilder
                     .washing(
@@ -101,7 +105,7 @@ public class ProcessingRecipeProvider {
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/shard/from_raw_ore"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .injecting(
-                            IngredientCreatorAccess.item().from(metalType.shardTag, 1),
+                            IngredientCreatorAccess.item().from(metalType.crystalTag, 1),
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 1),
                             MekUtItems.METAL_SHARDS.get(metalType).asStack(1),
                             true)
@@ -140,7 +144,6 @@ public class ProcessingRecipeProvider {
                 continue;
             }
 
-            
             ItemStackChemicalToItemStackRecipeBuilder
                     .injecting(
                             IngredientCreatorAccess.item().from(metalType.rawBlockTag, 1),
@@ -239,6 +242,29 @@ public class ProcessingRecipeProvider {
                         IngredientCreatorAccess.item().from(MekanismTags.Items.ORES.get(OreType.URANIUM), 1),
                         MekanismItems.PROCESSED_RESOURCES.get(ResourceType.RAW, PrimaryResource.URANIUM).asStack(3))
                 .build(recipeOutput, MekUt.rl("processing/uranium/raw_material/from_ore"));
+
+        // Silver & Naquadah
+
+        TagKey<Item> silverOre = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/silver"));
+        TagKey<Item> naquadahOre = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/naquadah"));
+        TagKey<Item> rawSilver = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/silver"));
+        TagKey<Item> rawNaquadah = ItemTags
+                .create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/naquadah"));
+
+        MekUtItemStackToItemStackIngredientRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(silverOre, 1),
+                        IngredientCreatorAccess.item().from(rawSilver, 3))
+                .addCondition(new NotCondition(new TagEmptyCondition(silverOre)))
+                .addCondition(new NotCondition(new TagEmptyCondition(rawSilver)))
+                .build(recipeOutput, MekUt.rl("processing/silver/raw_material/from_ore"));
+        MekUtItemStackToItemStackIngredientRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(naquadahOre, 1),
+                        IngredientCreatorAccess.item().from(rawNaquadah, 3))
+                .addCondition(new NotCondition(new TagEmptyCondition(naquadahOre)))
+                .addCondition(new NotCondition(new TagEmptyCondition(rawNaquadah)))
+                .build(recipeOutput, MekUt.rl("processing/naquadah/raw_material/from_ore"));
 
         // Artificial Diamond
         PressurizedReactionRecipeBuilder

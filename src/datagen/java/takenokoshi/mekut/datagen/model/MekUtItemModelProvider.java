@@ -33,6 +33,7 @@ public class MekUtItemModelProvider extends ItemModelProvider {
                 MekUtItems.PRECISION_CONTROL_CIRCUIT,
                 MekUtItems.MULTILAYER_CONTROL_CIRCUIT,
                 MekUtItems.ENRICHED_GLOWSTONE,
+                MekUtItems.ENRICHED_EMERALD,
                 MekUtItems.CALCIUM_CARBIDE_DUST,
                 MekUtItems.CALCIUM_HYDROXIDE_DUST,
                 MekUtItems.NONWOVEN_FABRIC,
@@ -52,6 +53,26 @@ public class MekUtItemModelProvider extends ItemModelProvider {
         MekUtItems.METAL_DIRTY_DUSTS.forEach((type, item) -> {
             basicItem(item);
         });
+
+        List.of(new ItemRegistryObject[] {
+                MekUtItems.CHICKEN,
+                MekUtItems.BABY_CHICKEN,
+                MekUtItems.PIG,
+                MekUtItems.BABY_PIG,
+                MekUtItems.COW,
+                MekUtItems.BABY_COW,
+                MekUtItems.RABBIT,
+                MekUtItems.BABY_RABBIT,
+                MekUtItems.HOGLIN,
+                MekUtItems.BABY_HOGLIN,
+                MekUtItems.MOOSHROOM,
+                MekUtItems.BABY_MOOSHROOM,
+                MekUtItems.BROWN_MOOSHROOM,
+                MekUtItems.BABY_BROWN_MOOSHROOM,
+        }).forEach(this::mobItem);
+        MekUtItems.SHEEPS.values().forEach(this::mobItem);
+        MekUtItems.BABY_SHEEPS.values().forEach(this::mobItem);
+        MekUtItems.SHEARED_SHEEPS.values().forEach(this::mobItem);
     }
 
     public ItemModelBuilder simpleItem(Item item) {
@@ -61,6 +82,12 @@ public class MekUtItemModelProvider extends ItemModelProvider {
 
     private void basicItem(ItemRegistryObject<?> item) {
         simpleItem(item.value()).texture(LAYER0, "item/" + item.getId().getPath());
+    }
+
+    private void mobItem(ItemRegistryObject<?> item) {
+        getBuilder(item.getId().getPath())
+                .parent(new ModelFile.UncheckedModelFile(
+                        mcLoc("builtin/entity")));
     }
 
 }

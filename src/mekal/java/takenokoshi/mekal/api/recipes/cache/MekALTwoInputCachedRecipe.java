@@ -17,6 +17,7 @@ import mekanism.api.recipes.outputs.IOutputHandler;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 
 public class MekALTwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE extends MekanismRecipe<?> & BiPredicate<INPUT_A, INPUT_B>>
         extends TwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE> {
@@ -38,6 +39,15 @@ public class MekALTwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE extends 
                 recheckAllErrors, itemInputHandler, fluidInputHandler, outputHandler,
                 recipe::getItemInput, recipe::getFluidInput, recipe::getOutput, ConstantPredicates.ITEM_EMPTY,
                 ConstantPredicates.FLUID_EMPTY, ConstantPredicates.ITEM_EMPTY);
+    }
+
+    public static <RECIPE extends ItemStackItemStackToItemStackRecipe> TwoInputCachedRecipe<ItemStack, ItemStack, ItemStack, RECIPE> itemItemToItem(
+            RECIPE recipe, BooleanSupplier recheckAllErrors,
+            IInputHandler<@NotNull ItemStack> inputHandler, IInputHandler<@NotNull ItemStack> extraInputHandler,
+            IOutputHandler<@NotNull ItemStack> outputHandler) {
+        return new MekALTwoInputCachedRecipe<>(recipe, recheckAllErrors, inputHandler, extraInputHandler, outputHandler,
+                recipe::getMainInput, recipe::getExtraInput, recipe::getOutput,
+                ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY);
     }
 
 }

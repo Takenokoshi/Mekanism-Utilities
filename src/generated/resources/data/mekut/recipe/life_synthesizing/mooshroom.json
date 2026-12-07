@@ -1,0 +1,15 @@
+{
+  "type": "mekut:life_synthesizing",
+  "extra_input": {
+    "count": 16,
+    "item": "minecraft:red_mushroom"
+  },
+  "input": {
+    "count": 16,
+    "item": "minecraft:beef"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:mooshroom"
+  }
+}

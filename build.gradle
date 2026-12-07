@@ -106,10 +106,6 @@ neoForge {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.datagen)
         }
-
-        "mekal_coremod" {
-            sourceSet(sourceSets.coremod)
-        }
     }
 }
 

@@ -1,0 +1,15 @@
+{
+  "type": "mekut:life_synthesizing",
+  "extra_input": {
+    "count": 16,
+    "item": "minecraft:blue_wool"
+  },
+  "input": {
+    "count": 16,
+    "item": "minecraft:mutton"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:blue_sheep"
+  }
+}

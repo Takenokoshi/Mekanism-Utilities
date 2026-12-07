@@ -23,6 +23,7 @@ import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
+import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
 import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
 import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
@@ -57,6 +58,17 @@ public class MekUtMachines {
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
             });
+
+    public static final SimpleMachineRegistryObject<TileEntityLifeSynthesizer> LIFE_SYNTHESIZER = MACHINES
+            .registerSimple("life_synthesizer",
+                    AttachedSideConfig.EXTRA_MACHINE,
+                    TileEntityLifeSynthesizer::new,
+                    TileEntityLifeSynthesizer.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemItemToItemMachine(
+                    holder, MekUtRecipeType.LIFE_SYNTHESIZING))
+            .withSound(MekanismSounds.COMBINER)
+            .withEnergyConfig(MekanismConfig.usage.combiner, MekanismConfig.storage.combiner)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
     public static final SimpleMachineRegistryObject<TileEntityMineralExtractor> MINERAL_EXTRACTOR = MACHINES
             .registerSimple("mineral_extractor",

@@ -5,6 +5,7 @@ import java.util.EnumMap;
 import mekanism.api.text.EnumColor;
 import mekanism.common.registration.impl.ItemDeferredRegister;
 import mekanism.common.registration.impl.ItemRegistryObject;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import takenokoshi.mekut.common.MekUt;
 
@@ -53,6 +54,31 @@ public class MekUtItems {
             METAL_SHARDS.put(metalType, ITEMS.register(metalType.name + "_shard"));
             METAL_CLUMPS.put(metalType, ITEMS.register(metalType.name + "_clump"));
             METAL_DIRTY_DUSTS.put(metalType, ITEMS.register("dirty_" + metalType.name + "_dust"));
+        }
+    }
+
+    public static final ItemRegistryObject<Item> CHICKEN = ITEMS.register("chicken");
+    public static final ItemRegistryObject<Item> BABY_CHICKEN = ITEMS.register("baby_chicken");
+    public static final ItemRegistryObject<Item> PIG = ITEMS.register("pig");
+    public static final ItemRegistryObject<Item> BABY_PIG = ITEMS.register("baby_pig");
+    public static final ItemRegistryObject<Item> COW = ITEMS.register("cow");
+    public static final ItemRegistryObject<Item> BABY_COW = ITEMS.register("baby_cow");
+    public static final ItemRegistryObject<Item> RABBIT = ITEMS.register("rabbit");
+    public static final ItemRegistryObject<Item> BABY_RABBIT = ITEMS.register("baby_rabbit");
+    public static final ItemRegistryObject<Item> HOGLIN = ITEMS.register("hoglin");
+    public static final ItemRegistryObject<Item> BABY_HOGLIN = ITEMS.register("baby_hoglin");
+    public static final ItemRegistryObject<Item> MOOSHROOM = ITEMS.register("mooshroom");
+    public static final ItemRegistryObject<Item> BABY_MOOSHROOM = ITEMS.register("baby_mooshroom");
+    public static final ItemRegistryObject<Item> BROWN_MOOSHROOM = ITEMS.register("brown_mooshroom");
+    public static final ItemRegistryObject<Item> BABY_BROWN_MOOSHROOM = ITEMS.register("baby_brown_mooshroom");
+    public static final EnumMap<DyeColor, ItemRegistryObject<Item>> SHEEPS = new EnumMap<>(DyeColor.class);
+    public static final EnumMap<DyeColor, ItemRegistryObject<Item>> BABY_SHEEPS = new EnumMap<>(DyeColor.class);
+    public static final EnumMap<DyeColor, ItemRegistryObject<Item>> SHEARED_SHEEPS = new EnumMap<>(DyeColor.class);
+    static {
+        for (final DyeColor color : DyeColor.values()) {
+            SHEEPS.put(color, ITEMS.register(color.getName() + "_sheep"));
+            BABY_SHEEPS.put(color, ITEMS.register("baby_" + color.getName() + "_sheep"));
+            SHEARED_SHEEPS.put(color, ITEMS.register("sheared_" + color.getName() + "_sheep"));
         }
     }
 

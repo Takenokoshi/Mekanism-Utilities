@@ -2,6 +2,7 @@
   "values": [
     "mekut:freezing_machine",
     "mekut:hydraulic_extractor",
+    "mekut:life_synthesizer",
     "mekut:mineral_extractor",
     "mekut:squeezer",
     "mekut:submaterial_converter"
