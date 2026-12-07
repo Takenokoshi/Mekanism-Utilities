@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 120,
+    "chemical": "mekut:emerald"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekut:extended_control_circuit"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:precision_control_circuit"
+  },
+  "per_tick_usage": false
+}

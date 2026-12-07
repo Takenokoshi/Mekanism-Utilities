@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "mekut:pink_alloy"
+    },
+    "G": {
+      "tag": "mekanism:enriched/gold"
+    },
+    "S": {
+      "item": "mekanism:basic_chemical_tank"
+    },
+    "T": {
+      "tag": "mekanism:enriched/tin"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "TST",
+    "AGA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:submaterial_converter"
+  }
+}

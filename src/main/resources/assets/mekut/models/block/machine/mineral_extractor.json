@@ -1,0 +1,28 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/machine/mineral_extractor/front",
+		"1": "mekut:block/machine/mineral_extractor/bottom",
+		"2": "mekut:block/machine/mineral_extractor/left",
+		"3": "mekut:block/machine/mineral_extractor/top",
+		"4": "mekut:block/machine/mineral_extractor/right",
+		"5": "mekut:block/machine/mineral_extractor/back",
+		"particle": "mekut:block/machine/mineral_extractor/front"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#4"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#5"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		}
+	]
+}

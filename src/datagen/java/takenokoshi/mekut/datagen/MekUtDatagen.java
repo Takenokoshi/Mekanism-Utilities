@@ -17,6 +17,7 @@ import mekanism.common.lib.FieldReflectionHelper;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.TagsProvider.TagLookup;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ConfigTracker;
@@ -25,8 +26,14 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.datagen.lang.MekUtEnglishLangProvider;
+import takenokoshi.mekut.datagen.lang.MekUtJapaneseLangProvider;
 import takenokoshi.mekut.datagen.loot.MekUtLootProvider;
+import takenokoshi.mekut.datagen.model.MekUtBlockModelProvider;
+import takenokoshi.mekut.datagen.model.MekUtItemModelProvider;
 import takenokoshi.mekut.datagen.recipe.MekUtRecipeProvider;
+import takenokoshi.mekut.datagen.tag.MekUtBlockTagProvider;
+import takenokoshi.mekut.datagen.tag.MekUtItemTagProvider;
 
 @EventBusSubscriber(modid = MekUt.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class MekUtDatagen {
@@ -57,8 +64,20 @@ public class MekUtDatagen {
 
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
+        MekUtBlockTagProvider blockTagProvider = generator.addProvider(event.includeServer(),
+                new MekUtBlockTagProvider(output, lookupProvider, event.getExistingFileHelper()));
+        generator.addProvider(event.includeServer(),
+                new MekUtItemTagProvider(output, lookupProvider,
+                        CompletableFuture.completedFuture(TagLookup.empty()), 
+                        blockTagProvider.contentsGetter(),
+                        event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(), new MekUtRecipeProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new MekUtLootProvider(output, lookupProvider));
+
+        generator.addProvider(event.includeClient(), new MekUtBlockModelProvider(output, event.getExistingFileHelper()));
+        generator.addProvider(event.includeClient(), new MekUtItemModelProvider(output, event.getExistingFileHelper()));
+        generator.addProvider(event.includeClient(), new MekUtEnglishLangProvider(output));
+        generator.addProvider(event.includeClient(), new MekUtJapaneseLangProvider(output));
     }
 
     @SuppressWarnings("UnstableApiUsage")

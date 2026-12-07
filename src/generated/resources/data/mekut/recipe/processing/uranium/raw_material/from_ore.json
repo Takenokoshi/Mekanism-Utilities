@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "tag": "c:ores/uranium"
+  },
+  "output": {
+    "count": 3,
+    "id": "mekanism:raw_uranium"
+  }
+}

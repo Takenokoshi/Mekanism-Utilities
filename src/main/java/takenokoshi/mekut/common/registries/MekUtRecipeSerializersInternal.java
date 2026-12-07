@@ -6,7 +6,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import takenokoshi.mekal.common.recipe.serializer.MekALRecipeSerializer;
 import takenokoshi.mekut.api.recipes.MekUtRecipeSerializers;
+import takenokoshi.mekut.api.recipes.advanced.AdvancedMineralExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicFreezingRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicHydraulicExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicMineralExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicSqueezingRecipe;
 import takenokoshi.mekut.common.MekUt;
@@ -21,6 +23,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.FREEZING = RECIPE_SERIALIZERS.register(
                 "freezing",
                 () -> MekALRecipeSerializer.fluidToItem(BasicFreezingRecipe::new));
+        MekUtRecipeSerializers.HYDRAULIC_EXTRACTING = RECIPE_SERIALIZERS.register(
+                "hydraulic_extracting",
+                () -> MekALRecipeSerializer.itemFluidToItem(BasicHydraulicExtractingRecipe::new));
         MekUtRecipeSerializers.MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "mineral_extracting",
                 () -> MekanismRecipeSerializer.itemToItem(BasicMineralExtractingRecipe::new));
@@ -30,6 +35,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.SQUEEZING = RECIPE_SERIALIZERS.register(
                 "squeezing",
                 () -> MekALRecipeSerializer.itemToFluid(BasicSqueezingRecipe::new, BasicSqueezingRecipe::getOutputRaw));
+        MekUtRecipeSerializers.ADVANCED_MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
+                "advanced_mineral_extracting",
+                () -> MekALRecipeSerializer.itemToItemIngredient(AdvancedMineralExtractingRecipe::new));
     }
 
 }

@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:chemical_conversion",
+  "input": {
+    "count": 1,
+    "item": "mekut:enriched_glowstone"
+  },
+  "output": {
+    "amount": 80,
+    "id": "mekut:glowstone"
+  }
+}

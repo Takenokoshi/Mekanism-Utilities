@@ -1,5 +1,8 @@
 package takenokoshi.mekal.api.recipes.basic;
 
+import java.util.Collections;
+import java.util.List;
+
 import org.jetbrains.annotations.NotNull;
 
 import mekanism.api.recipes.basic.IBasicItemStackOutput;
@@ -65,6 +68,11 @@ public abstract class BasicItemStackFluidToItemStackRecipe extends ItemStackFlui
     @Override
     public ItemStack getOutputRaw() {
         return output;
+    }
+
+    @Override
+    public List<@NotNull ItemStack> getOutputDefinition() {
+        return Collections.singletonList(output);
     }
 
     @Override

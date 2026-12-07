@@ -12,6 +12,7 @@ public class MekUtChemicals {
     public static final ChemicalDeferredRegister CHEMICALS = new ChemicalDeferredRegister(MekUt.MODID);
     
     public static final DeferredChemical<?> GLOWSTONE = CHEMICALS.registerInfuse("glowstone", 0xFFBC5E);
+    public static final DeferredChemical<?> EMERALD = CHEMICALS.registerInfuse("emerald", 0x56F16B);
 
     public static final DeferredChemical<?> GLOWSTONE_SOLVENT = CHEMICALS.registerPigment("glostone_solvent", 0xFFBC5E);
     public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glostone_solvent", 0xCF8C2E);

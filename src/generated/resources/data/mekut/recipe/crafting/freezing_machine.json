@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/iron"
+    },
+    "C": {
+      "item": "mekut:standard_control_circuit"
+    },
+    "P": {
+      "tag": "mekanism:personal_storage"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "mekanism:basic_fluid_tank"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "TSP",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:freezing_machine"
+  }
+}

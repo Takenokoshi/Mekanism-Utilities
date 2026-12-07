@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "mekut:pink_alloy"
+    },
+    "C": {
+      "item": "mekut:extended_control_circuit"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "S": {
+      "item": "mekanism:enrichment_chamber"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "ISI",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:mineral_extractor"
+  }
+}

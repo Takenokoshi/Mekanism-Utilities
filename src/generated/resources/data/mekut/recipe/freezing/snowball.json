@@ -1,0 +1,11 @@
+{
+  "type": "mekut:freezing",
+  "input": {
+    "amount": 250,
+    "tag": "c:steam"
+  },
+  "output": {
+    "count": 1,
+    "id": "minecraft:snowball"
+  }
+}

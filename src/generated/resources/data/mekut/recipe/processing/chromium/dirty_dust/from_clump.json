@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "count": 1,
+    "tag": "c:clumps/chromium"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:dirty_chromium_dust"
+  }
+}

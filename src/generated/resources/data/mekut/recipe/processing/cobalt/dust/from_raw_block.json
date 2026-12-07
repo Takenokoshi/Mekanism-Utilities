@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/raw_cobalt"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/cobalt"
+      }
+    }
+  ],
+  "type": "mekal:mekal_enriching",
+  "input": {
+    "count": 1,
+    "tag": "c:storage_blocks/raw_cobalt"
+  },
+  "output": {
+    "count": 12,
+    "tag": "c:dusts/cobalt"
+  }
+}

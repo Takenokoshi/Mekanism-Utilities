@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/raw_chromium"
+      }
+    }
+  ],
+  "type": "mekanism:purifying",
+  "chemical_input": {
+    "amount": 2,
+    "chemical": "mekanism:oxygen"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:storage_blocks/raw_chromium"
+  },
+  "output": {
+    "count": 18,
+    "id": "mekut:chromium_clump"
+  },
+  "per_tick_usage": true
+}

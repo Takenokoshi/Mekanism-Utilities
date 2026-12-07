@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 60,
+    "chemical": "mekanism:redstone"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekut:standard_control_circuit"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:extended_control_circuit"
+  },
+  "per_tick_usage": false
+}

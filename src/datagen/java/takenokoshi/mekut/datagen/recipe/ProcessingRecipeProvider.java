@@ -27,28 +27,30 @@ import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackIngredientRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
 public class ProcessingRecipeProvider {
 
     static void buildRecipes(RecipeOutput recipeOutput) {
         for (final MekUtMetalType metalType : MekUtMetalType.values()) {
-            MekUtItemStackToItemStackRecipeBuilder
+
+            MekUtItemStackToItemStackIngredientRecipeBuilder
                     .mineralExtracting(
                             IngredientCreatorAccess.item().from(metalType.oreTag, 1),
-                            MekUtItems.METAL_RAW_MATERIALS.get(metalType).asStack(3))
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.oreTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/raw_material/from_ore"));
+                            IngredientCreatorAccess.item().from(metalType.rawTag, 3))
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.oreTag)))
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawTag)))
+                    .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/raw_material/from_ore"));
 
-            ChemicalDissolutionRecipeBuilder.dissolution(
-                    IngredientCreatorAccess.item().from(metalType.oreTag, 1),
-                    IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 1),
-                    MekUtChemicals.METAL_DIRTY_SLURRIES.get(metalType).asStack(1000L * metalType.multiplier),
-                    true)
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.oreTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/slurry/dirty/from_ore"));
+            ChemicalDissolutionRecipeBuilder
+                    .dissolution(
+                            IngredientCreatorAccess.item().from(metalType.oreTag, 1),
+                            IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 1),
+                            MekUtChemicals.METAL_DIRTY_SLURRIES.get(metalType).asStack(1000L * metalType.multiplier),
+                            true)
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.oreTag)))
+                    .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/slurry/dirty/from_ore"));
             ChemicalDissolutionRecipeBuilder
                     .dissolution(
                             IngredientCreatorAccess.item().from(metalType.rawTag, 3),
@@ -99,15 +101,6 @@ public class ProcessingRecipeProvider {
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/shard/from_raw_ore"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .injecting(
-                            IngredientCreatorAccess.item().from(metalType.rawBlockTag, 1),
-                            IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 2),
-                            MekUtItems.METAL_SHARDS.get(metalType).asStack(24 * metalType.multiplier),
-                            true)
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.rawBlockTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/shard/from_raw_block"));
-            ItemStackChemicalToItemStackRecipeBuilder
-                    .injecting(
                             IngredientCreatorAccess.item().from(metalType.shardTag, 1),
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 1),
                             MekUtItems.METAL_SHARDS.get(metalType).asStack(1),
@@ -120,9 +113,8 @@ public class ProcessingRecipeProvider {
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OXYGEN, 1),
                             MekUtItems.METAL_CLUMPS.get(metalType).asStack(3 * metalType.multiplier),
                             true)
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.oreTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/clump/from_ore"));
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.oreTag)))
+                    .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/clump/from_ore"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .purifying(
                             IngredientCreatorAccess.item().from(metalType.rawTag, 1),
@@ -130,15 +122,6 @@ public class ProcessingRecipeProvider {
                             MekUtItems.METAL_CLUMPS.get(metalType).asStack(2 * metalType.multiplier),
                             true)
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/clump/from_raw_ore"));
-            ItemStackChemicalToItemStackRecipeBuilder
-                    .purifying(
-                            IngredientCreatorAccess.item().from(metalType.rawBlockTag, 1),
-                            IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OXYGEN, 2),
-                            MekUtItems.METAL_CLUMPS.get(metalType).asStack(18 * metalType.multiplier),
-                            true)
-                    .build(recipeOutput.withConditions(new ICondition[] {
-                            new NotCondition(new TagEmptyCondition(metalType.rawBlockTag))
-                    }), MekUt.rl("processing/" + metalType.name + "/clump/from_raw_block"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .purifying(
                             IngredientCreatorAccess.item().from(metalType.shardTag, 1),
@@ -156,6 +139,25 @@ public class ProcessingRecipeProvider {
             if (metalType == MekUtMetalType.REDSTONE) {
                 continue;
             }
+
+            
+            ItemStackChemicalToItemStackRecipeBuilder
+                    .injecting(
+                            IngredientCreatorAccess.item().from(metalType.rawBlockTag, 1),
+                            IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 2),
+                            MekUtItems.METAL_SHARDS.get(metalType).asStack(24 * metalType.multiplier),
+                            true)
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawBlockTag)))
+                    .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/shard/from_raw_block"));
+            ItemStackChemicalToItemStackRecipeBuilder
+                    .purifying(
+                            IngredientCreatorAccess.item().from(metalType.rawBlockTag, 1),
+                            IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OXYGEN, 2),
+                            MekUtItems.METAL_CLUMPS.get(metalType).asStack(18 * metalType.multiplier),
+                            true)
+                    .build(recipeOutput.withConditions(new ICondition[] {
+                            new NotCondition(new TagEmptyCondition(metalType.rawBlockTag))
+                    }), MekUt.rl("processing/" + metalType.name + "/clump/from_raw_block"));
 
             ItemStackToItemStackIngredientRecipeBuilder
                     .enriching(

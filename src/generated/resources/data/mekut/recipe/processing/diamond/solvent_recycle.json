@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:washing",
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekut:spent_glostone_solvent"
+  },
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:sodium"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekut:glostone_solvent"
+  }
+}

@@ -1,0 +1,28 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/machine/squeezer/front",
+		"1": "mekut:block/machine/squeezer/back",
+		"2": "mekut:block/machine/squeezer/right",
+		"3": "mekut:block/machine/squeezer/left",
+		"4": "mekut:block/machine/squeezer/top",
+		"5": "mekut:block/machine/squeezer/bottom",
+		"particle": "mekut:block/machine/squeezer/front"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#4"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#5"}
+			}
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mekut:freezing_machine",
+    "mekut:hydraulic_extractor",
+    "mekut:mineral_extractor",
+    "mekut:squeezer",
+    "mekut:submaterial_converter"
+  ]
+}

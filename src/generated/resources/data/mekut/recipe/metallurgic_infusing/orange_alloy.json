@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 40,
+    "chemical": "mekanism:lithium"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekut:green_alloy"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:orange_alloy"
+  },
+  "per_tick_usage": false
+}

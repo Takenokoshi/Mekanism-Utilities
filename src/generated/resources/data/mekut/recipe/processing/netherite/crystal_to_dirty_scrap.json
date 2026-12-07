@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "item": "mekut:netherite_crystal"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekanism:dirty_netherite_scrap"
+  }
+}

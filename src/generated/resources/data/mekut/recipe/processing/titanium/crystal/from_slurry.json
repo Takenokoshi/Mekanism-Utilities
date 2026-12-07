@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crystallizing",
+  "input": {
+    "amount": 200,
+    "chemical": "mekut:clean_titanium_sulrry"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:titanium_crystal"
+  }
+}

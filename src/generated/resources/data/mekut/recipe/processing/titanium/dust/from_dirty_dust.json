@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/titanium"
+      }
+    }
+  ],
+  "type": "mekal:mekal_enriching",
+  "input": {
+    "count": 1,
+    "tag": "c:dirty_dusts/titanium"
+  },
+  "output": {
+    "count": 1,
+    "tag": "c:dusts/titanium"
+  }
+}

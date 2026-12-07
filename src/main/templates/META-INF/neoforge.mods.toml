@@ -26,11 +26,11 @@ displayName="${mod_name}" #mandatory
 authors="Takenokoshi"
 
 description='''
-Example mod description.
+Utility things for Mekanism.
 '''
 
 [[mixins]]
-#config="${mod_id}.mixins.json"
+config="${mod_id}.mixins.json"
 
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"

@@ -1,0 +1,11 @@
+{
+  "type": "mekut:squeezing",
+  "input": {
+    "count": 1,
+    "item": "minecraft:snowball"
+  },
+  "output": {
+    "amount": 100,
+    "id": "minecraft:water"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "mekut:extended_control_circuit"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "PSP",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:squeezer"
+  }
+}

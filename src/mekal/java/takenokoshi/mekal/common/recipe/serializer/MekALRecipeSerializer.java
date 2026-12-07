@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.basic.BasicFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackChemicalToItemStackIngredientRecipe;
+import takenokoshi.mekal.api.recipes.basic.BasicItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackToItemStackIngredientRecipe;
 
 public class MekALRecipeSerializer {
@@ -96,6 +97,31 @@ public class MekALRecipeSerializer {
                         BasicItemStackChemicalToItemStackIngredientRecipe::getOutputRaw,
                         ByteBufCodecs.BOOL,
                         BasicItemStackChemicalToItemStackIngredientRecipe::perTickUsage,
+                        factory));
+    }
+
+    public static <RECIPE extends BasicItemStackFluidToItemStackRecipe> MekanismRecipeSerializer<RECIPE> itemFluidToItem(
+            Function4<ItemStackIngredient, FluidStackIngredient, ItemStack, Boolean, RECIPE> factory) {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.item().codec().fieldOf(SerializationConstants.ITEM_INPUT)
+                                .forGetter(BasicItemStackFluidToItemStackRecipe::getItemInput),
+                        IngredientCreatorAccess.fluid().codec().fieldOf(SerializationConstants.FLUID_INPUT)
+                                .forGetter(BasicItemStackFluidToItemStackRecipe::getFluidInput),
+                        ItemStack.CODEC.fieldOf(SerializationConstants.OUTPUT)
+                                .forGetter(BasicItemStackFluidToItemStackRecipe::getOutputRaw),
+                        Codec.BOOL.fieldOf(SerializationConstants.PER_TICK_USAGE)
+                                .forGetter(BasicItemStackFluidToItemStackRecipe::perTickUsage))
+                        .apply(instance, factory)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicItemStackFluidToItemStackRecipe::getItemInput,
+                        IngredientCreatorAccess.fluid().streamCodec(),
+                        BasicItemStackFluidToItemStackRecipe::getFluidInput,
+                        ItemStack.STREAM_CODEC,
+                        BasicItemStackFluidToItemStackRecipe::getOutputRaw,
+                        ByteBufCodecs.BOOL,
+                        BasicItemStackFluidToItemStackRecipe::perTickUsage,
                         factory));
     }
 }

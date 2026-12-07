@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "mekut:orange_alloy"
+    },
+    "C": {
+      "item": "mekut:precision_control_circuit"
+    }
+  },
+  "pattern": [
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:multilayer_control_circuit"
+  }
+}

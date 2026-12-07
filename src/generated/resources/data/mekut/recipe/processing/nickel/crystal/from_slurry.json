@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crystallizing",
+  "input": {
+    "amount": 200,
+    "chemical": "mekut:clean_nickel_sulrry"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:nickel_crystal"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "mekanism:rotary",
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekut:glostone_solvent"
+  },
+  "chemical_output": {
+    "amount": 100,
+    "id": "mekut:glostone_solvent"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "fluid": "mekut:glowstone_solvent"
+  },
+  "fluid_output": {
+    "amount": 100,
+    "id": "mekut:glowstone_solvent"
+  }
+}

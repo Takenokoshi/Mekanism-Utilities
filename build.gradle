@@ -58,6 +58,8 @@ neoForge {
         minecraftVersion = project.parchment_minecraft_version
     }
 
+    addModdingDependenciesTo sourceSets.mekal
+
     runs {
         client {
             client()
@@ -77,6 +79,7 @@ neoForge {
 
         data {
             data()
+            sourceSet = sourceSets.datagen
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -93,6 +96,7 @@ neoForge {
         }
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.datagen)
         }
     }
 }
@@ -109,6 +113,8 @@ dependencies {
     
     implementation "curse.maven:jei-238222:9393327"
     implementation "curse.maven:emi-580555:8081408"
+    mekalImplementation "curse.maven:jei-238222:9393327"
+    mekalImplementation "curse.maven:emi-580555:8081408"
 
     implementation sourceSets.mekal.output
 }
@@ -133,6 +139,7 @@ var generateMekALMetadata = tasks.register(
 
     from "src/mekal/templates"
     into "build/generated/sources/mekalMetadata"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 sourceSets.mekal.resources.srcDir generateMekALMetadata
@@ -188,6 +195,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 tasks.named('build') {
     dependsOn tasks.named('mekalJar')
+}
+tasks.named('processMekalResources', ProcessResources) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 idea {

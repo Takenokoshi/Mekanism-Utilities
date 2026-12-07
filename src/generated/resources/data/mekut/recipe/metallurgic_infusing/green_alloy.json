@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 20,
+    "chemical": "mekut:emerald"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekut:pink_alloy"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:green_alloy"
+  },
+  "per_tick_usage": false
+}

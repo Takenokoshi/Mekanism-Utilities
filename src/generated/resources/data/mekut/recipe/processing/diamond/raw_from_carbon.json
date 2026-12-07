@@ -1,0 +1,24 @@
+{
+  "type": "mekanism:reaction",
+  "chemical_input": {
+    "amount": 5120,
+    "chemical": "mekanism:carbon"
+  },
+  "chemical_output": {
+    "amount": 2000,
+    "id": "mekut:spent_glostone_solvent"
+  },
+  "duration": 400,
+  "fluid_input": {
+    "amount": 2000,
+    "fluid": "mekut:glowstone_solvent"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:dusts/diamond"
+  },
+  "item_output": {
+    "count": 2,
+    "id": "mekut:raw_diamond"
+  }
+}

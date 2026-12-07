@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "tag": "c:ores/tin"
+  },
+  "output": {
+    "count": 3,
+    "id": "mekanism:raw_tin"
+  }
+}

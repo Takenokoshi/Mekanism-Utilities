@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/cobalt"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/cobalt"
+      }
+    }
+  ],
+  "type": "mekal:mekal_enriching",
+  "input": {
+    "count": 1,
+    "tag": "c:ores/cobalt"
+  },
+  "output": {
+    "count": 2,
+    "tag": "c:dusts/cobalt"
+  }
+}
