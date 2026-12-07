@@ -4,7 +4,6 @@
     "compatibilityLevel": "JAVA_21",
     "plugin": "takenokoshi.mekal.mixin.MekALMixinConfig",
     "mixins": [
-        "mekanism.MekanismRecipeTypeForwardCompatMixin"
     ],
     "injectors": {
         "defaultRequire": 1
