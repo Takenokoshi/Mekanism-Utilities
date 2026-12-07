@@ -24,6 +24,7 @@ public class MekUtItems {
     public static final ItemRegistryObject<Item> ENRICHED_EMERALD = ITEMS.register("enriched_emerald");
 
     /** Where is my naming sence?? */
+    // TODO rename alloys
     public static final ItemRegistryObject<Item> PINK_ALLOY = ITEMS.register("pink_alloy", EnumColor.PINK);
     public static final ItemRegistryObject<Item> GREEN_ALLOY = ITEMS.register("green_alloy", EnumColor.BRIGHT_GREEN);
     public static final ItemRegistryObject<Item> ORANGE_ALLOY = ITEMS.register("orange_alloy", EnumColor.ORANGE);
