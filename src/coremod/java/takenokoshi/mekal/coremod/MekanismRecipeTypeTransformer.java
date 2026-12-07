@@ -24,7 +24,7 @@ public class MekanismRecipeTypeTransformer implements ITransformer<ClassNode> {
 
     private static final String CONSTRUCTOR_DESC = "(Lnet/minecraft/resources/ResourceLocation;Ljava/util/function/Function;)V";
     private static final String GET_RECIPES_UNCACHED_DESC = "(Lnet/minecraft/world/item/crafting/RecipeManager;Lnet/minecraft/core/RegistryAccess;)Ljava/util/List;";
-    private static final String CLEAR_CACHE_REGISTER_DESC = "(Lnet/neoforged/neoforge/registries/DeferredRegister;)";
+    private static final String CLEAR_CACHE_REGISTER_DESC = "(Lnet/neoforged/neoforge/registries/DeferredRegister;)V";
     private static final String CLEAR_CACHE_REGISTER_SIGNATURE = "(Lnet/neoforged/neoforge/registries/DeferredRegister<Lnet/minecraft/world/item/crafting/RecipeType<*>;>;)V";
     private static final String CLEAR_CACHE_DESC = "()V";
     private static final String CLEAR_CACHES_DESC = "()V";
@@ -72,7 +72,7 @@ public class MekanismRecipeTypeTransformer implements ITransformer<ClassNode> {
                 Opcodes.GETSTATIC,
                 "mekanism/common/recipe/MekanismRecipeType",
                 "RECIPE_TYPES",
-                "Lnet/neoforged/neoforge/registries/DeferredRegister;"));
+                "Lmekanism/common/registration/impl/RecipeTypeDeferredRegister;"));
 
         method.instructions.add(new MethodInsnNode(
                 Opcodes.INVOKESTATIC,

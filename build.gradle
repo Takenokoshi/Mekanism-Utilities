@@ -26,6 +26,12 @@ sourceSets {
         java.srcDir 'src/mekal/java'
         resources.srcDir 'src/mekal/resources'
     }
+
+    // MekAL CoreMod
+    coremod {
+        java.srcDir 'src/coremod/java'
+        resources.srcDir 'src/coremod/resources'
+    }
     // Mekanism: Utilities
     main{
         resources {
@@ -58,7 +64,9 @@ neoForge {
         minecraftVersion = project.parchment_minecraft_version
     }
 
+
     addModdingDependenciesTo sourceSets.mekal
+    addModdingDependenciesTo sourceSets.coremod
 
     runs {
         client {
@@ -98,16 +106,37 @@ neoForge {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.datagen)
         }
+
+        "mekal_coremod" {
+            sourceSet(sourceSets.coremod)
+        }
     }
 }
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
+var coremodJar = tasks.register('coremodJar', Jar) {
+    archiveBaseName = 'MekALCoreMod-1.21.1'
+    archiveVersion = project.version
+
+    dependsOn tasks.named(sourceSets.coremod.classesTaskName)
+    from sourceSets.coremod.output
+
+    manifest {
+        attributes(
+            'FMLModType': 'LIBRARY',
+            'Automatic-Module-Name': 'takenokoshi.mekal.coremod'
+        )
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 
 dependencies {
 
     // まだリリースされていないMekanism10.7.20向けに作るので、Forkプロジェクトで手動ビルドしたものを参照
+    coremodImplementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
     mekalImplementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
     implementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
     
@@ -117,6 +146,10 @@ dependencies {
     mekalImplementation "curse.maven:emi-580555:8081408"
 
     implementation sourceSets.mekal.output
+    implementation sourceSets.coremod.output
+
+    mekalImplementation(mekalJarJar files(coremodJar))
+    
 }
 
 var generateMekALMetadata = tasks.register(
@@ -190,13 +223,17 @@ tasks.register('mekalJar', Jar) {
 tasks.named('jar', Jar) {
     archiveBaseName = 'MekUt-1.21.1'
 }
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
-}
+
 tasks.named('build') {
     dependsOn tasks.named('mekalJar')
 }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' 
+}
 tasks.named('processMekalResources', ProcessResources) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+tasks.named('processCoremodResources', ProcessResources) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
@@ -204,5 +241,14 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+tasks.named('compileCoremodJava', JavaCompile) {
+    doFirst {
+        println "=== CoreMod Java Sources ==="
+        source.files.each {
+            println it
+        }
+        println "============================"
     }
 }
