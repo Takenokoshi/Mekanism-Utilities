@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:nucleosynthesizing",
+  "chemical_input": {
+    "amount": 2,
+    "chemical": "mekanism:antimatter"
+  },
+  "duration": 50,
+  "item_input": {
+    "count": 1,
+    "item": "mekut:baby_pig"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:baby_creeper"
+  },
+  "per_tick_usage": false
+}

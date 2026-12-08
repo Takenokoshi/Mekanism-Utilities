@@ -6,6 +6,7 @@ import java.util.Map;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import mekanism.additions.common.registries.AdditionsEntityTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -15,10 +16,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.MushroomCow.MushroomType;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -81,6 +85,30 @@ public class MobItemRenderer extends BlockEntityWithoutLevelRenderer {
         MekUtItems.SHEARED_SHEEPS.forEach((color, holder) -> {
             mobItemMap.put(holder.value(), new MobItemDefinition(EntityType.SHEEP, false, color, true));
         });
+        mobItemMap.put(MekUtItems.SNOW_GOLEM.value(),
+                new MobItemDefinition(EntityType.SNOW_GOLEM, false, DyeColor.WHITE, false));
+        mobItemMap.put(MekUtItems.CREEPER.value(),
+                new MobItemDefinition(EntityType.CREEPER, false, DyeColor.LIME, false));
+        mobItemMap.put(MekUtItems.BABY_CREEPER.value(),
+                new MobItemDefinition(AdditionsEntityTypes.BABY_CREEPER.value(), true, DyeColor.LIME, false));
+        mobItemMap.put(MekUtItems.CHARGED_CREEPER.value(),
+                new MobItemDefinition(EntityType.CREEPER, false, DyeColor.LIME, true));
+        mobItemMap.put(MekUtItems.CHARGED_BABY_CREEPER.value(),
+                new MobItemDefinition(AdditionsEntityTypes.BABY_CREEPER.value(), true, DyeColor.LIME, true));
+        mobItemMap.put(MekUtItems.ENDERMAN.value(),
+                new MobItemDefinition(EntityType.ENDERMAN, false, DyeColor.PURPLE, false));
+        mobItemMap.put(MekUtItems.BABY_ENDERMAN.value(),
+                new MobItemDefinition(AdditionsEntityTypes.BABY_ENDERMAN.value(), true, DyeColor.PURPLE, false));
+        mobItemMap.put(MekUtItems.SHULKER.value(),
+                new MobItemDefinition(EntityType.SHULKER, false, DyeColor.MAGENTA, false));
+        mobItemMap.put(MekUtItems.ZOMBIFIED_PIGLIN.value(),
+                new MobItemDefinition(EntityType.ZOMBIFIED_PIGLIN, false, DyeColor.PINK, false));
+        mobItemMap.put(MekUtItems.BABY_ZOMBIFIED_PIGLIN.value(),
+                new MobItemDefinition(EntityType.ZOMBIFIED_PIGLIN, true, DyeColor.PINK, false));
+        mobItemMap.put(MekUtItems.ELDER_GUARDIAN.value(),
+                new MobItemDefinition(EntityType.ELDER_GUARDIAN, false, DyeColor.WHITE, false));
+        mobItemMap.put(MekUtItems.GUARDIAN.value(),
+                new MobItemDefinition(EntityType.GUARDIAN, false, DyeColor.CYAN, false));
     }
 
     @Override
@@ -139,19 +167,27 @@ public class MobItemRenderer extends BlockEntityWithoutLevelRenderer {
         if (mobItemMap.isEmpty()) {
             initValues();
         }
-        MobItemDefinition mobItemDefinition = mobItemMap.get(stack.getItem());
+        final MobItemDefinition mobItemDefinition = mobItemMap.get(stack.getItem());
         if (mobItemDefinition == null) {
             return null;
         }
-        Entity entity = mobItemDefinition.entityType.create(level);
+        final Entity entity = mobItemDefinition.entityType.create(level);
         if (entity instanceof AgeableMob ageableMob) {
             ageableMob.setBaby(mobItemDefinition.baby);
+        } else if (entity instanceof Zombie zombie) {
+            zombie.setBaby(mobItemDefinition.baby);
         }
         if (entity instanceof MushroomCow mushroomCow) {
             mushroomCow.setVariant(mobItemDefinition.color == DyeColor.BROWN ? MushroomType.BROWN : MushroomType.RED);
         } else if (entity instanceof Sheep sheep) {
             sheep.setColor(mobItemDefinition.color);
-            sheep.setSheared(mobItemDefinition.sheared);
+            sheep.setSheared(mobItemDefinition.value);
+        } else if (entity instanceof Creeper creeper && mobItemDefinition.value) {
+            LightningBolt lightningBolt = EntityType.LIGHTNING_BOLT.create(level);
+            if (lightningBolt != null) {
+                creeper.thunderHit(null, lightningBolt);
+                creeper.clearFire();
+            }
         }
         return entity;
     }
@@ -160,7 +196,7 @@ public class MobItemRenderer extends BlockEntityWithoutLevelRenderer {
             EntityType<?> entityType,
             boolean baby,
             DyeColor color,
-            boolean sheared) {
+            boolean value) {
     }
 
 }

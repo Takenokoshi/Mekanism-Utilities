@@ -1,0 +1,15 @@
+{
+  "type": "mekut:life_synthesizing",
+  "extra_input": {
+    "count": 1,
+    "item": "mekanism:pellet_antimatter"
+  },
+  "input": {
+    "count": 16,
+    "item": "minecraft:shulker_shell"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:shulker"
+  }
+}

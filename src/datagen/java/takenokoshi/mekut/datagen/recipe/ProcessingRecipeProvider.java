@@ -102,6 +102,7 @@ public class ProcessingRecipeProvider {
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 1),
                             MekUtItems.METAL_SHARDS.get(metalType).asStack(8 * metalType.multiplier),
                             true)
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawTag)))
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/shard/from_raw_ore"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .injecting(
@@ -125,6 +126,7 @@ public class ProcessingRecipeProvider {
                             IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OXYGEN, 1),
                             MekUtItems.METAL_CLUMPS.get(metalType).asStack(2 * metalType.multiplier),
                             true)
+                    .addCondition(new NotCondition(new TagEmptyCondition(metalType.rawTag)))
                     .build(recipeOutput, MekUt.rl("processing/" + metalType.name + "/clump/from_raw_ore"));
             ItemStackChemicalToItemStackRecipeBuilder
                     .purifying(

@@ -68,6 +68,18 @@ public class MekUtClientRegistration {
         items.addAll(MekUtItems.SHEEPS.values().stream().map(Holder::value).toList());
         items.addAll(MekUtItems.BABY_SHEEPS.values().stream().map(Holder::value).toList());
         items.addAll(MekUtItems.SHEARED_SHEEPS.values().stream().map(Holder::value).toList());
+        items.add(MekUtItems.SNOW_GOLEM.value());
+        items.add(MekUtItems.CREEPER.value());
+        items.add(MekUtItems.BABY_CREEPER.value());
+        items.add(MekUtItems.CHARGED_CREEPER.value());
+        items.add(MekUtItems.CHARGED_BABY_CREEPER.value());
+        items.add(MekUtItems.ENDERMAN.value());
+        items.add(MekUtItems.BABY_ENDERMAN.value());
+        items.add(MekUtItems.SHULKER.value());
+        items.add(MekUtItems.ZOMBIFIED_PIGLIN.value());
+        items.add(MekUtItems.BABY_ZOMBIFIED_PIGLIN.value());
+        items.add(MekUtItems.ELDER_GUARDIAN.value());
+        items.add(MekUtItems.GUARDIAN.value());
         return items.toArray(Item[]::new);
     }
 }

@@ -69,6 +69,18 @@ public class MekUtItemModelProvider extends ItemModelProvider {
                 MekUtItems.BABY_MOOSHROOM,
                 MekUtItems.BROWN_MOOSHROOM,
                 MekUtItems.BABY_BROWN_MOOSHROOM,
+                MekUtItems.SNOW_GOLEM,
+                MekUtItems.CREEPER,
+                MekUtItems.BABY_CREEPER,
+                MekUtItems.CHARGED_CREEPER,
+                MekUtItems.CHARGED_BABY_CREEPER,
+                MekUtItems.ENDERMAN,
+                MekUtItems.BABY_ENDERMAN,
+                MekUtItems.SHULKER,
+                MekUtItems.ZOMBIFIED_PIGLIN,
+                MekUtItems.BABY_ZOMBIFIED_PIGLIN,
+                MekUtItems.ELDER_GUARDIAN,
+                MekUtItems.GUARDIAN,
         }).forEach(this::mobItem);
         MekUtItems.SHEEPS.values().forEach(this::mobItem);
         MekUtItems.BABY_SHEEPS.values().forEach(this::mobItem);

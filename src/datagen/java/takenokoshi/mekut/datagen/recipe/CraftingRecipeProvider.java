@@ -45,6 +45,17 @@ public class CraftingRecipeProvider {
                 .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
                 .save(recipeOutput, MekUt.rl("crafting/hydraulic_extractor"));
         ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.LIFE_SYNTHESIZER)
+                .define('S', MekanismBlocks.COMBINER)
+                .define('C', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .define('A', MekUtItems.ORANGE_ALLOY)
+                .define('B', Tags.Items.BUCKETS_MILK)
+                .pattern("ACA")
+                .pattern("BSB")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.MULTILAYER_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/life_synthesizer"));
+        ShapedRecipeBuilder
                 .shaped(RecipeCategory.REDSTONE, MekUtMachines.MINERAL_EXTRACTOR)
                 .define('S', MekanismBlocks.ENRICHMENT_CHAMBER)
                 .define('C', MekUtItems.EXTENDED_CONTROL_CIRCUIT)

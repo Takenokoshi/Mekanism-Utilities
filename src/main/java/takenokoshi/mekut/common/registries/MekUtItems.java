@@ -81,5 +81,17 @@ public class MekUtItems {
             SHEARED_SHEEPS.put(color, ITEMS.register("sheared_" + color.getName() + "_sheep"));
         }
     }
+    public static final ItemRegistryObject<Item> SNOW_GOLEM = ITEMS.register("snow_golem");
+    public static final ItemRegistryObject<Item> CREEPER = ITEMS.register("creeper");
+    public static final ItemRegistryObject<Item> BABY_CREEPER = ITEMS.register("baby_creeper");
+    public static final ItemRegistryObject<Item> CHARGED_CREEPER = ITEMS.register("charged_creeper");
+    public static final ItemRegistryObject<Item> CHARGED_BABY_CREEPER = ITEMS.register("charged_baby_creeper");
+    public static final ItemRegistryObject<Item> ENDERMAN = ITEMS.register("enderman");
+    public static final ItemRegistryObject<Item> BABY_ENDERMAN = ITEMS.register("baby_enderman");
+    public static final ItemRegistryObject<Item> SHULKER = ITEMS.register("shulker");
+    public static final ItemRegistryObject<Item> ZOMBIFIED_PIGLIN = ITEMS.register("zombified_piglin");
+    public static final ItemRegistryObject<Item> BABY_ZOMBIFIED_PIGLIN = ITEMS.register("baby_zombified_piglin");
+    public static final ItemRegistryObject<Item> ELDER_GUARDIAN = ITEMS.register("elder_guardian");
+    public static final ItemRegistryObject<Item> GUARDIAN = ITEMS.register("guardian");
 
 }

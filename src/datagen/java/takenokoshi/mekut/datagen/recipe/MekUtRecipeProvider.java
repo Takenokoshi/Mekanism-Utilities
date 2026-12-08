@@ -28,8 +28,8 @@ public class MekUtRecipeProvider extends RecipeProvider {
         ControlCircuitRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         CraftingRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         FreezingRecipeProvider.buildRecipes(recipeOutput);
-        LifeSynthesizeRecipeProvider.buildRecipes(recipeOutput);
         MetallurgicInfusingRecipeProvider.buildRecipes(recipeOutput);
+        MobItemRecipeProvider.buildRecipes(recipeOutput);
         ProcessingRecipeProvider.buildRecipes(recipeOutput);
         SqueezingRecipeProvider.buildRecipes(recipeOutput);
 

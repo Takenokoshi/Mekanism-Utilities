@@ -1,0 +1,15 @@
+{
+  "type": "mekut:life_synthesizing",
+  "extra_input": {
+    "count": 16,
+    "item": "minecraft:cod"
+  },
+  "input": {
+    "count": 16,
+    "item": "minecraft:prismarine_crystals"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:guardian"
+  }
+}
