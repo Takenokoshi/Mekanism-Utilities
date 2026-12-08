@@ -1,0 +1,15 @@
+{
+  "type": "mekut:breeding",
+  "extra_input": {
+    "count": 2,
+    "tag": "minecraft:sheep_food"
+  },
+  "input": {
+    "count": 2,
+    "item": "mekut:white_sheep"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:white_baby_sheep"
+  }
+}

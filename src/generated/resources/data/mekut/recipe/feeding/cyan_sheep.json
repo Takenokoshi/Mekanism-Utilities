@@ -1,0 +1,15 @@
+{
+  "type": "mekut:feeding",
+  "extra_input": {
+    "count": 8,
+    "tag": "minecraft:sheep_food"
+  },
+  "input": {
+    "count": 1,
+    "item": "mekut:cyan_baby_sheep"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:cyan_sheep"
+  }
+}

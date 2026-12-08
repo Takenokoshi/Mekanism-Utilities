@@ -77,7 +77,7 @@ public class MekUtItems {
     static {
         for (final DyeColor color : DyeColor.values()) {
             SHEEPS.put(color, ITEMS.register(color.getName() + "_sheep"));
-            BABY_SHEEPS.put(color, ITEMS.register("baby_" + color.getName() + "_sheep"));
+            BABY_SHEEPS.put(color, ITEMS.register(color.getName() + "_baby_sheep"));
             SHEARED_SHEEPS.put(color, ITEMS.register("sheared_" + color.getName() + "_sheep"));
         }
     }

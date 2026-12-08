@@ -11,6 +11,16 @@ import takenokoshi.mekut.common.registries.MekUtMachines;
 
 public class MekUtRVRecipeType {
 
+    public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> BREEDING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.BREEDING, ItemStackItemStackToItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.BREEDING_CHAMBER);
+
+    public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.FEEDING_CHAMBER);
+
     public static final RVRecipeTypeWrapper<?, FluidToItemStackRecipe, ?> FREEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FREEZING, FluidToItemStackRecipe.class,
             -28, -16, 144, 54,

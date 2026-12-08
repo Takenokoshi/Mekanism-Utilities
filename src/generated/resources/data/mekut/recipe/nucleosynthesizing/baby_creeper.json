@@ -1,7 +1,7 @@
 {
   "type": "mekanism:nucleosynthesizing",
   "chemical_input": {
-    "amount": 2,
+    "amount": 1,
     "chemical": "mekanism:antimatter"
   },
   "duration": 50,

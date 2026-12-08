@@ -1,0 +1,15 @@
+{
+  "type": "mekut:feeding",
+  "extra_input": {
+    "count": 8,
+    "item": "minecraft:chorus_fruit"
+  },
+  "input": {
+    "count": 1,
+    "item": "mekut:baby_enderman"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:enderman"
+  }
+}

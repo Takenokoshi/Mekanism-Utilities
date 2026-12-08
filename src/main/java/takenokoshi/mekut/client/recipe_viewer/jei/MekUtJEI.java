@@ -38,6 +38,8 @@ public class MekUtJEI implements IModPlugin {
         IGuiHelper guiHelper = registry.getJeiHelpers().getGuiHelper();
 
         registry.addRecipeCategories(new IRecipeCategory[] {
+                new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.BREEDING),
+                new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.FEEDING),
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
@@ -48,6 +50,10 @@ public class MekUtJEI implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registry) {
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.BREEDING, MekUtRVRecipeType.BREEDING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.FEEDING, MekUtRVRecipeType.FEEDING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FREEZING, MekUtRVRecipeType.FREEZING);
         RecipeRegistryHelper.register(registry,
@@ -63,6 +69,8 @@ public class MekUtJEI implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
         CatalystRegistryHelper.register(registry, new IRecipeViewerRecipeType[] {
+                MekUtRVRecipeType.BREEDING,
+                MekUtRVRecipeType.FEEDING,
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,

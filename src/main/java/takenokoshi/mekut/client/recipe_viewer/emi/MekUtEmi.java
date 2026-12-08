@@ -20,6 +20,8 @@ public class MekUtEmi implements EmiPlugin {
     }
 
     private void addCategories(EmiRegistry registry) {
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.BREEDING,
+                ItemStackItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.FREEZING,
                 FluidToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.HYDRAULIC_EXTRACTING,

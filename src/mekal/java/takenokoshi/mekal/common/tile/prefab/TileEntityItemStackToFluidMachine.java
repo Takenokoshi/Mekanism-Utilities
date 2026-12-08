@@ -57,14 +57,14 @@ public abstract class TileEntityItemStackToFluidMachine extends TileEntityProgre
 
     public IExtendedFluidTank fluidTank;
 
-    private final IOutputHandler<FluidStack> outputHandler;
-    private final IInputHandler<ItemStack> inputHandler;
+    protected final IOutputHandler<FluidStack> outputHandler;
+    protected final IInputHandler<ItemStack> inputHandler;
 
-    private MachineEnergyContainer<TileEntityItemStackToFluidMachine> energyContainer;
-    private InputInventorySlot inputSlot;
-    private FluidInventorySlot fluidSlot;
-    private OutputInventorySlot outputSlot;
-    private EnergyInventorySlot energySlot;
+    protected MachineEnergyContainer<TileEntityItemStackToFluidMachine> energyContainer;
+    protected InputInventorySlot inputSlot;
+    protected FluidInventorySlot fluidSlot;
+    protected OutputInventorySlot outputSlot;
+    protected EnergyInventorySlot energySlot;
 
     protected TileEntityItemStackToFluidMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             int baseTicksRequired) {

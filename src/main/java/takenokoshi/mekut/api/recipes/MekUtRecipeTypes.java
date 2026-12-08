@@ -12,6 +12,10 @@ import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekut.common.MekUt;
 
 public class MekUtRecipeTypes {
+    public static final ResourceLocation NAME_BREEDING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "breeding");
+    public static final ResourceLocation NAME_FEEDING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "feeding");
     public static final ResourceLocation NAME_FREEZING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "freezing");
     public static final ResourceLocation NAME_HYDRAULIC_EXTRACTING = ResourceLocation
@@ -25,6 +29,10 @@ public class MekUtRecipeTypes {
     public static final ResourceLocation NAME_SQUEEZING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "squeezing");
 
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_BREEDING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_BREEDING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_FEEDING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_FEEDING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<FluidToItemStackRecipe>> TYPE_FREEZING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_FREEZING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackFluidToItemStackRecipe>> TYPE_HYDRAULIC_EXTRACTING = DeferredHolder

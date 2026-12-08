@@ -7,6 +7,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import takenokoshi.mekal.common.recipe.serializer.MekALRecipeSerializer;
 import takenokoshi.mekut.api.recipes.MekUtRecipeSerializers;
 import takenokoshi.mekut.api.recipes.advanced.AdvancedMineralExtractingRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicBreedingRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicFeedingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicFreezingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicHydraulicExtractingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicLifeSynthesizingRecipe;
@@ -21,6 +23,12 @@ public class MekUtRecipeSerializersInternal {
             .create(Registries.RECIPE_SERIALIZER, MekUt.MODID);
 
     static {
+        MekUtRecipeSerializers.BREEDING = RECIPE_SERIALIZERS.register(
+                "breeding",
+                () -> MekALRecipeSerializer.itemItemToItem(BasicBreedingRecipe::new));
+        MekUtRecipeSerializers.FEEDING = RECIPE_SERIALIZERS.register(
+                "feeding",
+                () -> MekALRecipeSerializer.itemItemToItem(BasicFeedingRecipe::new));
         MekUtRecipeSerializers.FREEZING = RECIPE_SERIALIZERS.register(
                 "freezing",
                 () -> MekALRecipeSerializer.fluidToItem(BasicFreezingRecipe::new));

@@ -2,15 +2,12 @@ package takenokoshi.mekut.api.recipes;
 
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import takenokoshi.mekut.api.recipes.advanced.AdvancedMineralExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicFreezingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicHydraulicExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicLifeSynthesizingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicMineralExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicSpallationRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicSqueezingRecipe;
+import takenokoshi.mekut.api.recipes.advanced.*;
+import takenokoshi.mekut.api.recipes.basic.*;
 
 public class MekUtRecipeSerializers {
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicBreedingRecipe>> BREEDING;
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicFeedingRecipe>> FEEDING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicFreezingRecipe>> FREEZING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicHydraulicExtractingRecipe>> HYDRAULIC_EXTRACTING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicMineralExtractingRecipe>> MINERAL_EXTRACTING;

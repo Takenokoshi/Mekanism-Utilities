@@ -1,0 +1,15 @@
+{
+  "type": "mekut:breeding",
+  "extra_input": {
+    "count": 2,
+    "tag": "minecraft:cow_food"
+  },
+  "input": {
+    "count": 2,
+    "item": "mekut:mooshroom"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:baby_mooshroom"
+  }
+}

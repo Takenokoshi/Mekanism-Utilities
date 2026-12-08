@@ -1,0 +1,15 @@
+{
+  "type": "mekut:breeding",
+  "extra_input": {
+    "count": 2,
+    "tag": "minecraft:rabbit_food"
+  },
+  "input": {
+    "count": 2,
+    "item": "mekut:rabbit"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:baby_rabbit"
+  }
+}

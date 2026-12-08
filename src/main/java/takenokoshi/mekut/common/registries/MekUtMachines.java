@@ -21,6 +21,8 @@ import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
+import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
+import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
@@ -30,6 +32,28 @@ import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
 
 public class MekUtMachines {
     public static final MachineDeferredRegister MACHINES = new MachineDeferredRegister(MekUt.MODID);
+
+    public static final SimpleMachineRegistryObject<TileEntityBreedingChamber> BREEDING_CHAMBER = MACHINES
+            .registerSimple("breeding_chamber",
+                    AttachedSideConfig.EXTRA_MACHINE,
+                    TileEntityBreedingChamber::new,
+                    TileEntityBreedingChamber.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemItemToItemMachine(
+                    holder, MekUtRecipeType.BREEDING))
+            .withSound(MekanismSounds.COMBINER)
+            .withEnergyConfig(MekanismConfig.usage.combiner, MekanismConfig.storage.combiner)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
+
+    public static final SimpleMachineRegistryObject<TileEntityFeedingChamber> FEEDING_CHAMBER = MACHINES
+            .registerSimple("feeding_chamber",
+                    AttachedSideConfig.EXTRA_MACHINE,
+                    TileEntityFeedingChamber::new,
+                    TileEntityFeedingChamber.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemItemToItemMachine(
+                    holder, MekUtRecipeType.FEEDING))
+            .withSound(MekanismSounds.COMBINER)
+            .withEnergyConfig(MekanismConfig.usage.combiner, MekanismConfig.storage.combiner)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
     public static final SimpleMachineRegistryObject<TileEntityFreezingMachine> FREEZING_MACHINE = MACHINES
             .registerSimple("freezing_machine",

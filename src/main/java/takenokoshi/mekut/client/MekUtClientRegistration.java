@@ -21,6 +21,8 @@ import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
+import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
+import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
@@ -31,6 +33,10 @@ public class MekUtClientRegistration {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.BREEDING_CHAMBER.getContainer(),
+                GuiItemStackItemStackToItemStackMachine<TileEntityBreedingChamber, MekanismTileContainer<TileEntityBreedingChamber>>::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.FEEDING_CHAMBER.getContainer(),
+                GuiItemStackItemStackToItemStackMachine<TileEntityFeedingChamber, MekanismTileContainer<TileEntityFeedingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FREEZING_MACHINE.getContainer(),
                 GuiFluidToItemStackMachine<TileEntityFreezingMachine, MekanismTileContainer<TileEntityFreezingMachine>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.HYDRAULIC_EXTRACTOR.getContainer(),

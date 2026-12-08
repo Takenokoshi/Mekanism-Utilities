@@ -1,0 +1,15 @@
+{
+  "type": "mekut:feeding",
+  "extra_input": {
+    "count": 8,
+    "tag": "minecraft:hoglin_food"
+  },
+  "input": {
+    "count": 1,
+    "item": "mekut:baby_hoglin"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:hoglin"
+  }
+}

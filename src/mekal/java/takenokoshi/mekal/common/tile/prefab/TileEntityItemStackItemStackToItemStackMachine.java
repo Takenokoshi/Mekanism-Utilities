@@ -51,11 +51,11 @@ public abstract class TileEntityItemStackItemStackToItemStackMachine
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
 
-    private final IOutputHandler<@NotNull ItemStack> outputHandler;
-    private final IInputHandler<@NotNull ItemStack> inputHandler;
-    private final IInputHandler<@NotNull ItemStack> extraInputHandler;
+    protected final IOutputHandler<@NotNull ItemStack> outputHandler;
+    protected final IInputHandler<@NotNull ItemStack> inputHandler;
+    protected final IInputHandler<@NotNull ItemStack> extraInputHandler;
 
-    private MachineEnergyContainer<TileEntityItemStackItemStackToItemStackMachine> energyContainer;
+    protected MachineEnergyContainer<TileEntityItemStackItemStackToItemStackMachine> energyContainer;
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getMainInput", docPlaceholder = "main input slot")
     InputInventorySlot mainInputSlot;
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getSecondaryInput", docPlaceholder = "secondary input slot")

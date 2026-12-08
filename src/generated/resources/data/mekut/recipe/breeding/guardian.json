@@ -1,0 +1,15 @@
+{
+  "type": "mekut:breeding",
+  "extra_input": {
+    "count": 16,
+    "item": "minecraft:kelp"
+  },
+  "input": {
+    "count": 2,
+    "item": "mekut:guardian"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:guardian"
+  }
+}

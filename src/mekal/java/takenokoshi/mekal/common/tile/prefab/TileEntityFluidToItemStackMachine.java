@@ -53,13 +53,13 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
     public static final int BASE_TICKS_REQUIRED = 5 * SharedConstants.TICKS_PER_SECOND;
 
     public IExtendedFluidTank fluidTank;
-    private final IOutputHandler<ItemStack> outputHandler;
-    private final AdvancedFluidInputHandler inputHandler;
+    protected final IOutputHandler<ItemStack> outputHandler;
+    protected final AdvancedFluidInputHandler inputHandler;
 
-    private MachineEnergyContainer<TileEntityFluidToItemStackMachine> energyContainer;
-    private FluidInventorySlot inputSlot;
-    private OutputInventorySlot outputSlot, bucketSlot;
-    private EnergyInventorySlot energySlot;
+    protected MachineEnergyContainer<TileEntityFluidToItemStackMachine> energyContainer;
+    protected FluidInventorySlot inputSlot;
+    protected OutputInventorySlot outputSlot, bucketSlot;
+    protected EnergyInventorySlot energySlot;
 
     protected TileEntityFluidToItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             int baseTicksRequired) {

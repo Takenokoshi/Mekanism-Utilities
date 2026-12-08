@@ -32,6 +32,14 @@ public class MekUtRecipeType {
 
     public static final RecipeTypeDeferredRegister RECIPE_TYPES = new RecipeTypeDeferredRegister(MekUt.MODID);
 
+    public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> BREEDING = register(
+            MekUtRecipeTypes.NAME_BREEDING,
+            MekALInputRecipeCache::doubleItem);
+
+    public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> FEEDING = register(
+            MekUtRecipeTypes.NAME_FEEDING,
+            MekALInputRecipeCache::doubleItem);
+
     public static final RecipeTypeRegistryObject<SingleFluidRecipeInput, FluidToItemStackRecipe, SingleFluid<FluidToItemStackRecipe>> FREEZING = register(
             MekUtRecipeTypes.NAME_FREEZING,
             recipeType -> new SingleFluid<>(recipeType, FluidToItemStackRecipe::getInput));

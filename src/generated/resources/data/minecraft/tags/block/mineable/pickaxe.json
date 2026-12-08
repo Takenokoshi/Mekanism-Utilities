@@ -1,5 +1,7 @@
 {
   "values": [
+    "mekut:breeding_chamber",
+    "mekut:feeding_chamber",
     "mekut:freezing_machine",
     "mekut:hydraulic_extractor",
     "mekut:life_synthesizer",

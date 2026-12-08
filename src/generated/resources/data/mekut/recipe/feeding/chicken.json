@@ -1,0 +1,15 @@
+{
+  "type": "mekut:feeding",
+  "extra_input": {
+    "count": 8,
+    "tag": "c:seeds"
+  },
+  "input": {
+    "count": 1,
+    "item": "mekut:baby_chicken"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:chicken"
+  }
+}
