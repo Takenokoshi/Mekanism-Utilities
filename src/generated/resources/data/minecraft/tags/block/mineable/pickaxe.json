@@ -2,11 +2,13 @@
   "values": [
     "mekut:breeding_chamber",
     "mekut:butchering_machine",
+    "mekut:charging_machine",
     "mekut:feeding_chamber",
     "mekut:freezing_machine",
     "mekut:hydraulic_extractor",
     "mekut:life_synthesizer",
     "mekut:mineral_extractor",
+    "mekut:shearing_machine",
     "mekut:squeezer",
     "mekut:submaterial_converter"
   ]

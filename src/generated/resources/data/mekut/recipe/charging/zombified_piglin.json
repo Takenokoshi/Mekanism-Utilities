@@ -1,0 +1,11 @@
+{
+  "type": "mekut:charging",
+  "input": {
+    "count": 1,
+    "item": "mekut:pig"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:zombified_piglin"
+  }
+}

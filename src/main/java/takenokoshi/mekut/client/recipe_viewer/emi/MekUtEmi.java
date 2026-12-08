@@ -25,6 +25,8 @@ public class MekUtEmi implements EmiPlugin {
                 ItemStackItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.BUTCHERING,
                 ItemStackToDoubleItemStackEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.CHARGING,
+                ItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.FREEZING,
                 FluidToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
@@ -33,6 +35,8 @@ public class MekUtEmi implements EmiPlugin {
                 ItemStackItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.MINERAL_EXTRACTING,
                 ItemStackToItemStackEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SHEARING,
+                ItemStackToDoubleItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SQUEEZING,
                 MekALItemStackToFluidEmiRecipe::new);
     }

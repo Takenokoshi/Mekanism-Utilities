@@ -20,6 +20,7 @@ import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.tags.MekUtTags;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackItemStackToItemStackRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToDoubleItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
 public class MobItemRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
@@ -327,7 +328,7 @@ public class MobItemRecipeProvider {
                                 MekUtItems.BABY_ZOMBIFIED_PIGLIN,
                         }), 1),
                         new ItemStack(Items.ROTTEN_FLESH, 2),
-                        new ItemStack(Items.GOLD_NUGGET,4))
+                        new ItemStack(Items.GOLD_NUGGET, 4))
                 .build(recipeOutput, MekUt.rl("butchering/rotten_flesh_and_gold_nugget"));
         MekUtItemStackToDoubleItemStackRecipeBuilder
                 .butchering(
@@ -341,6 +342,58 @@ public class MobItemRecipeProvider {
                         new ItemStack(Items.SPONGE, 1),
                         new ItemStack(Items.PRISMARINE_SHARD, 64))
                 .build(recipeOutput, MekUt.rl("butchering/sponge"));
+
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .shearing(
+                        IngredientCreatorAccess.item().from(MekUtItems.MOOSHROOM, 1),
+                        MekUtItems.COW.asStack(1),
+                        new ItemStack(Items.RED_MUSHROOM, 2))
+                .build(recipeOutput, MekUt.rl("shearing/red_mushroom"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .shearing(
+                        IngredientCreatorAccess.item().from(MekUtItems.BROWN_MOOSHROOM, 1),
+                        MekUtItems.COW.asStack(1),
+                        new ItemStack(Items.BROWN_MUSHROOM, 2))
+                .build(recipeOutput, MekUt.rl("shearing/brown_mushroom"));
+        for (DyeColor color : DyeColor.values()) {
+            MekUtItemStackToDoubleItemStackRecipeBuilder
+                    .shearing(
+                            IngredientCreatorAccess.item().from(MekUtItems.SHEEPS.get(color), 1),
+                            MekUtItems.SHEARED_SHEEPS.get(color).asStack(1),
+                            new ItemStack(getWool(color), 3))
+                    .build(recipeOutput, MekUt.rl("shearing/" + color.getName() + "_wool"));
+        }
+
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.PIG, 1),
+                        MekUtItems.ZOMBIFIED_PIGLIN.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/zombified_piglin"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.BABY_PIG, 1),
+                        MekUtItems.BABY_ZOMBIFIED_PIGLIN.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/baby_zombified_piglin"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.CREEPER, 1),
+                        MekUtItems.CHARGED_CREEPER.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/charged_creeper"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.BABY_CREEPER, 1),
+                        MekUtItems.CHARGED_BABY_CREEPER.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/charged_baby_creeper"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.MOOSHROOM, 1),
+                        MekUtItems.BROWN_MOOSHROOM.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/brown_mooshroom"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.BROWN_MOOSHROOM, 1),
+                        MekUtItems.MOOSHROOM.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/mooshroom"));
 
     }
 

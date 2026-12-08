@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import takenokoshi.mekal.datagen.recipe.builder.ItemStackToDoubleItemStackRecipeBuilder;
 import takenokoshi.mekut.api.recipes.basic.BasicButcheringRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicShearingRecipe;
 
 public class MekUtItemStackToDoubleItemStackRecipeBuilder extends ItemStackToDoubleItemStackRecipeBuilder {
 
@@ -19,6 +20,12 @@ public class MekUtItemStackToDoubleItemStackRecipeBuilder extends ItemStackToDou
     public static ItemStackToDoubleItemStackRecipeBuilder butchering(ItemStackIngredient input,
             ItemStack mainOutput, ItemStack extraOutput) {
         return new MekUtItemStackToDoubleItemStackRecipeBuilder(BasicButcheringRecipe::new, input, mainOutput,
+                extraOutput);
+    }
+
+    public static ItemStackToDoubleItemStackRecipeBuilder shearing(ItemStackIngredient input,
+            ItemStack mainOutput, ItemStack extraOutput) {
+        return new MekUtItemStackToDoubleItemStackRecipeBuilder(BasicShearingRecipe::new, input, mainOutput,
                 extraOutput);
     }
 

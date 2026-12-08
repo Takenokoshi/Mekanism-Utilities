@@ -41,6 +41,10 @@ public class MekUtRecipeType {
             MekUtRecipeTypes.NAME_BUTCHERING,
             MekALInputRecipeCache::itemToDoubleItem);
 
+    public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> CHARGING = register(
+            MekUtRecipeTypes.NAME_CHARGING,
+            recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
+
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> FEEDING = register(
             MekUtRecipeTypes.NAME_FEEDING,
             MekALInputRecipeCache::doubleItemtoItem);
@@ -60,6 +64,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> MINERAL_EXTRACTING = register(
             MekUtRecipeTypes.NAME_MINERAL_EXTRACTING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
+
+    public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToDoubleItemStackRecipe, SingleItem<ItemStackToDoubleItemStackRecipe>> SHEARING = register(
+            MekUtRecipeTypes.NAME_SHEARING,
+            MekALInputRecipeCache::itemToDoubleItem);
 
     public static final RecipeTypeRegistryObject<SingleChemicalRecipeInput, SpallationRecipe, SingleChemical<SpallationRecipe>> SPALLATION = register(
             MekUtRecipeTypes.NAME_SPALLATION,

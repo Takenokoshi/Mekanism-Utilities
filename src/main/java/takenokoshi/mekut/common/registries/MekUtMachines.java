@@ -23,11 +23,13 @@ import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
+import takenokoshi.mekut.common.tile.machine.TileEntityChargingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
 import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
+import takenokoshi.mekut.common.tile.machine.TileEntityShearingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
 import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
 
@@ -55,6 +57,18 @@ public class MekUtMachines {
             .withSound(MekanismSounds.PRECISION_SAWMILL)
             .withEnergyConfig(MekanismConfig.usage.precisionSawmill, MekanismConfig.storage.precisionSawmill)
             .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
+
+    public static final SimpleMachineRegistryObject<TileEntityChargingMachine> CHARGING_MACHINE = MACHINES
+            .registerSimple("charging_machine",
+                    AttachedSideConfig.ELECTRIC_MACHINE,
+                    TileEntityChargingMachine::new,
+                    TileEntityChargingMachine.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersElectricMachine(
+                    holder, MekUtRecipeType.CHARGING))
+            .withSound(MekanismSounds.SPS)
+            .withEnergyConfig(MekanismConfig.usage.chemicalInjectionChamber,
+                    MekanismConfig.storage.chemicalInjectionChamber)
+            .with(AttributeSideConfig.ELECTRIC_MACHINE);
 
     public static final SimpleMachineRegistryObject<TileEntityFeedingChamber> FEEDING_CHAMBER = MACHINES
             .registerSimple("feeding_chamber",
@@ -117,6 +131,17 @@ public class MekUtMachines {
             .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
                     MekanismConfig.storage.enrichmentChamber)
             .with(AttributeSideConfig.ELECTRIC_MACHINE);
+
+    public static final SimpleMachineRegistryObject<TileEntityShearingMachine> SHEARING_MACHINE = MACHINES
+            .registerSimple("shearing_machine",
+                    AttachedSideConfig.ELECTRIC_MACHINE,
+                    TileEntityShearingMachine::new,
+                    TileEntityShearingMachine.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToDoubleItemMachine(holder,
+                    MekUtRecipeType.SHEARING))
+            .withSound(MekanismSounds.PRECISION_SAWMILL)
+            .withEnergyConfig(MekanismConfig.usage.precisionSawmill, MekanismConfig.storage.precisionSawmill)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
     public static final SimpleMachineRegistryObject<TileEntitySqueezer> SQUEEZER = MACHINES
             .registerSimple("squeezer",

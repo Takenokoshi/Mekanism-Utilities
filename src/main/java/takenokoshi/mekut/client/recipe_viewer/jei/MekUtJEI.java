@@ -41,11 +41,13 @@ public class MekUtJEI implements IModPlugin {
         registry.addRecipeCategories(new IRecipeCategory[] {
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.BREEDING),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.BUTCHERING),
+                new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.CHARGING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.FEEDING),
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
+                new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
         });
     }
@@ -57,6 +59,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.BUTCHERING, MekUtRVRecipeType.BUTCHERING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.CHARGING, MekUtRecipeType.CHARGING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FEEDING, MekUtRVRecipeType.FEEDING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FREEZING, MekUtRVRecipeType.FREEZING);
@@ -67,6 +71,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.MINERAL_EXTRACTING, MekUtRecipeType.MINERAL_EXTRACTING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SQUEEZING, MekUtRecipeType.SQUEEZING);
     }
 
@@ -75,11 +81,13 @@ public class MekUtJEI implements IModPlugin {
         CatalystRegistryHelper.register(registry, new IRecipeViewerRecipeType[] {
                 MekUtRVRecipeType.BREEDING,
                 MekUtRVRecipeType.BUTCHERING,
+                MekUtRVRecipeType.CHARGING,
                 MekUtRVRecipeType.FEEDING,
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
+                MekUtRVRecipeType.SHEARING,
                 MekUtRVRecipeType.SQUEEZING,
         });
         CatalystRegistryHelper.register(registry, MekanismJEI.recipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),

@@ -1,0 +1,15 @@
+{
+  "type": "mekut:shearing",
+  "input": {
+    "count": 1,
+    "item": "mekut:purple_sheep"
+  },
+  "main_output": {
+    "count": 1,
+    "id": "mekut:sheared_purple_sheep"
+  },
+  "secondary_output": {
+    "count": 3,
+    "id": "minecraft:purple_wool"
+  }
+}

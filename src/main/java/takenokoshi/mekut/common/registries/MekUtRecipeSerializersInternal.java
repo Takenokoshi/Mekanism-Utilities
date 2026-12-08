@@ -23,6 +23,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.BUTCHERING = RECIPE_SERIALIZERS.register(
                 "butchering",
                 () -> MekALRecipeSerializer.itemToDoubleItem(BasicButcheringRecipe::new));
+        MekUtRecipeSerializers.CHARGING = RECIPE_SERIALIZERS.register(
+                "charging",
+                () -> MekanismRecipeSerializer.itemToItem(BasicChargingRecipe::new));
         MekUtRecipeSerializers.FEEDING = RECIPE_SERIALIZERS.register(
                 "feeding",
                 () -> MekALRecipeSerializer.itemItemToItem(BasicFeedingRecipe::new));
@@ -38,6 +41,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "mineral_extracting",
                 () -> MekanismRecipeSerializer.itemToItem(BasicMineralExtractingRecipe::new));
+        MekUtRecipeSerializers.SHEARING = RECIPE_SERIALIZERS.register(
+                "shearing",
+                () -> MekALRecipeSerializer.itemToDoubleItem(BasicShearingRecipe::new));
         MekUtRecipeSerializers.SPALLATION = RECIPE_SERIALIZERS.register(
                 "spallation",
                 MekUtRecipeSerializer::spallation);

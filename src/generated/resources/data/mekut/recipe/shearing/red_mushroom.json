@@ -1,0 +1,15 @@
+{
+  "type": "mekut:shearing",
+  "input": {
+    "count": 1,
+    "item": "mekut:mooshroom"
+  },
+  "main_output": {
+    "count": 1,
+    "id": "mekut:cow"
+  },
+  "secondary_output": {
+    "count": 2,
+    "id": "minecraft:red_mushroom"
+  }
+}

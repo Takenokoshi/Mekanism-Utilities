@@ -22,6 +22,11 @@ public class MekUtRVRecipeType {
             -28, -16, 144, 54,
             MekUtMachines.BUTCHERING_MACHINE);
 
+    public static final RVRecipeTypeWrapper<?, ItemStackToItemStackRecipe, ?> CHARGING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.CHARGING, ItemStackToItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.CHARGING_MACHINE);
+
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
@@ -46,6 +51,11 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.MINERAL_EXTRACTING, ItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
             MekUtMachines.MINERAL_EXTRACTOR);
+
+    public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> SHEARING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.SHEARING, ItemStackToDoubleItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.SHEARING_MACHINE);
 
     public static final RVRecipeTypeWrapper<?, ItemStackToFluidRecipe, ?> SQUEEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SQUEEZING, ItemStackToFluidRecipe.class,

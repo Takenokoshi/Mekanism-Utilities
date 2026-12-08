@@ -22,13 +22,7 @@ import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
-import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
-import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
-import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
-import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
-import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
+import takenokoshi.mekut.common.tile.machine.*;
 
 @EventBusSubscriber(modid = MekUt.MODID, value = Dist.CLIENT)
 public class MekUtClientRegistration {
@@ -39,6 +33,7 @@ public class MekUtClientRegistration {
                 GuiItemStackItemStackToItemStackMachine<TileEntityBreedingChamber, MekanismTileContainer<TileEntityBreedingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.BUTCHERING_MACHINE.getContainer(),
                 GuiItemStackToDoubleItemStackMachine<TileEntityButcheringMachine, MekanismTileContainer<TileEntityButcheringMachine>>::new);
+        ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.CHARGING_MACHINE.getContainer());
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FEEDING_CHAMBER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityFeedingChamber, MekanismTileContainer<TileEntityFeedingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FREEZING_MACHINE.getContainer(),
@@ -48,6 +43,8 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.LIFE_SYNTHESIZER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityLifeSynthesizer, MekanismTileContainer<TileEntityLifeSynthesizer>>::new);
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.MINERAL_EXTRACTOR.getContainer());
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SHEARING_MACHINE.getContainer(),
+                GuiItemStackToDoubleItemStackMachine<TileEntityShearingMachine, MekanismTileContainer<TileEntityShearingMachine>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SQUEEZER.getContainer(),
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
