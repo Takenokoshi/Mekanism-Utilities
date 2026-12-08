@@ -23,6 +23,7 @@ import takenokoshi.mekal.api.recipes.basic.BasicFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackChemicalToItemStackIngredientRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.basic.BasicItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackToItemStackIngredientRecipe;
 
 public class MekALRecipeSerializer {
@@ -145,6 +146,27 @@ public class MekALRecipeSerializer {
                         BasicItemStackItemStackToItemStackRecipe::getExtraInput,
                         ItemStack.STREAM_CODEC,
                         BasicItemStackItemStackToItemStackRecipe::getOutputRaw,
+                        factory));
+    }
+
+    public static <RECIPE extends BasicItemStackToDoubleItemStackRecipe> MekanismRecipeSerializer<RECIPE> itemToDoubleItem(
+            Function3<ItemStackIngredient, ItemStack, ItemStack, RECIPE> factory) {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.item().codec().fieldOf(SerializationConstants.INPUT)
+                                .forGetter(BasicItemStackToDoubleItemStackRecipe::getInput),
+                        ItemStack.CODEC.fieldOf(SerializationConstants.MAIN_OUTPUT)
+                                .forGetter(BasicItemStackToDoubleItemStackRecipe::getMainOutputRaw),
+                        ItemStack.CODEC.optionalFieldOf(SerializationConstants.SECONDARY_OUTPUT,ItemStack.EMPTY)
+                                .forGetter(BasicItemStackToDoubleItemStackRecipe::getExtraOutputRaw))
+                        .apply(instance, factory)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicItemStackToDoubleItemStackRecipe::getInput,
+                        ItemStack.STREAM_CODEC,
+                        BasicItemStackToDoubleItemStackRecipe::getMainOutputRaw,
+                        ItemStack.OPTIONAL_STREAM_CODEC,
+                        BasicItemStackToDoubleItemStackRecipe::getExtraOutputRaw,
                         factory));
     }
 }

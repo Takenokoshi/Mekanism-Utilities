@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.FluidToItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackFluidToItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackItemStackToItemStackRecipeCateory;
+import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackToDoubleItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackToFluidRecipeCategory;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.MekUt;
@@ -39,6 +40,7 @@ public class MekUtJEI implements IModPlugin {
 
         registry.addRecipeCategories(new IRecipeCategory[] {
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.BREEDING),
+                new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.BUTCHERING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.FEEDING),
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
@@ -52,6 +54,8 @@ public class MekUtJEI implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registry) {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.BREEDING, MekUtRVRecipeType.BREEDING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.BUTCHERING, MekUtRVRecipeType.BUTCHERING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FEEDING, MekUtRVRecipeType.FEEDING);
         RecipeRegistryHelper.register(registry,
@@ -70,6 +74,7 @@ public class MekUtJEI implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
         CatalystRegistryHelper.register(registry, new IRecipeViewerRecipeType[] {
                 MekUtRVRecipeType.BREEDING,
+                MekUtRVRecipeType.BUTCHERING,
                 MekUtRVRecipeType.FEEDING,
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,

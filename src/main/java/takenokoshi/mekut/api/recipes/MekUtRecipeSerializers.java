@@ -7,6 +7,7 @@ import takenokoshi.mekut.api.recipes.basic.*;
 
 public class MekUtRecipeSerializers {
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicBreedingRecipe>> BREEDING;
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicButcheringRecipe>> BUTCHERING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicFeedingRecipe>> FEEDING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicFreezingRecipe>> FREEZING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicHydraulicExtractingRecipe>> HYDRAULIC_EXTRACTING;

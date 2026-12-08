@@ -1,0 +1,25 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:creeper"
+      },
+      {
+        "item": "mekut:baby_creeper"
+      },
+      {
+        "item": "mekut:charged_creeper"
+      },
+      {
+        "item": "mekut:charged_baby_creeper"
+      }
+    ],
+    "count": 1
+  },
+  "main_output": {
+    "count": 3,
+    "id": "minecraft:gunpowder"
+  }
+}

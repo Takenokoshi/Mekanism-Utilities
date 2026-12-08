@@ -1,10 +1,15 @@
 package takenokoshi.mekal.common;
 
+import java.util.function.BiPredicate;
+import java.util.function.Predicate;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import mekanism.api.chemical.IChemicalTank;
 import mekanism.common.lib.Version;
+import mekanism.common.tile.component.config.DataType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -35,5 +40,13 @@ public class MekAL {
 
     public static MekALPacketHandler packetHandler() {
         return instance.packetHandler;
+    }
+
+    /**
+     * Ejector用
+     */
+    public static BiPredicate<DataType, IChemicalTank> convertPredicate(
+            Predicate<IChemicalTank> predicate) {
+        return predicate == null ? null : (dataType, tank) -> predicate.test(tank);
     }
 }

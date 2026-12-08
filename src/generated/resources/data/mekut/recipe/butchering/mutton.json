@@ -1,0 +1,11 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "tag": "mekut:sheared_sheeps"
+  },
+  "main_output": {
+    "count": 3,
+    "id": "minecraft:mutton"
+  }
+}

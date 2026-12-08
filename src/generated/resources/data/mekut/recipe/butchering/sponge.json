@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:elder_guardian"
+  },
+  "main_output": {
+    "count": 1,
+    "id": "minecraft:sponge"
+  },
+  "secondary_output": {
+    "count": 64,
+    "id": "minecraft:prismarine_shard"
+  }
+}

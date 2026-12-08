@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:rabbit"
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:rabbit"
+  },
+  "secondary_output": {
+    "count": 2,
+    "id": "minecraft:rabbit_hide"
+  }
+}

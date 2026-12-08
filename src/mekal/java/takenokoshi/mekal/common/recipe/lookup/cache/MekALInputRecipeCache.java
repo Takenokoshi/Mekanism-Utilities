@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToObjectRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 
 public class MekALInputRecipeCache {
     public static class ItemFluid<RECIPE extends MekanismRecipe<?> & BiPredicate<ItemStack, FluidStack>>
@@ -36,10 +37,15 @@ public class MekALInputRecipeCache {
 
     }
 
-    public static <RECIPE extends ItemStackItemStackToItemStackRecipe> InputRecipeCache.DoubleItem<RECIPE> doubleItem(
+    public static <RECIPE extends ItemStackItemStackToItemStackRecipe> InputRecipeCache.DoubleItem<RECIPE> doubleItemtoItem(
             MekanismRecipeType<?, RECIPE, ?> recipeType) {
         return new InputRecipeCache.DoubleItem<>(recipeType,
                 ItemStackItemStackToItemStackRecipe::getMainInput,
                 ItemStackItemStackToItemStackRecipe::getExtraInput);
+    }
+
+    public static <RECIPE extends ItemStackToDoubleItemStackRecipe> InputRecipeCache.SingleItem<RECIPE> itemToDoubleItem(
+            MekanismRecipeType<?, RECIPE, ?> recipeType) {
+        return new InputRecipeCache.SingleItem<>(recipeType, ItemStackToDoubleItemStackRecipe::getInput);
     }
 }

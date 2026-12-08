@@ -8,6 +8,7 @@ import mekanism.client.recipe_viewer.emi.recipe.ItemStackToItemStackEmiRecipe;
 import takenokoshi.mekal.client.recipe_viewer.emi.recipe.FluidToItemStackEmiRecipe;
 import takenokoshi.mekal.client.recipe_viewer.emi.recipe.ItemStackFluidToItemStackEmiRecipe;
 import takenokoshi.mekal.client.recipe_viewer.emi.recipe.ItemStackItemStackToItemStackEmiRecipe;
+import takenokoshi.mekal.client.recipe_viewer.emi.recipe.ItemStackToDoubleItemStackEmiRecipe;
 import takenokoshi.mekal.client.recipe_viewer.emi.recipe.MekALItemStackToFluidEmiRecipe;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 
@@ -22,6 +23,8 @@ public class MekUtEmi implements EmiPlugin {
     private void addCategories(EmiRegistry registry) {
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.BREEDING,
                 ItemStackItemStackToItemStackEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.BUTCHERING,
+                ItemStackToDoubleItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.FREEZING,
                 FluidToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.HYDRAULIC_EXTRACTING,

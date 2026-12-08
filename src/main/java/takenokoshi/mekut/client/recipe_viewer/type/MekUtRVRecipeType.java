@@ -6,6 +6,7 @@ import mekanism.client.recipe_viewer.type.RVRecipeTypeWrapper;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -15,6 +16,11 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.BREEDING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
             MekUtMachines.BREEDING_CHAMBER);
+
+    public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> BUTCHERING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.BUTCHERING, ItemStackToDoubleItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.BUTCHERING_MACHINE);
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,

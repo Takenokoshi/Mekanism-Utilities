@@ -1,5 +1,6 @@
 {
   "block.mekut.breeding_chamber": "Breeding Chamber",
+  "block.mekut.butchering_machine": "Butchering Machine",
   "block.mekut.feeding_chamber": "Feeding Chamber",
   "block.mekut.freezing_machine": "Freezing Machine",
   "block.mekut.hydraulic_extractor": "Hydraulic Extractor",
@@ -50,6 +51,7 @@
   "chemical.mekut.spent_glostone_solvent": "Spent Glostone Solvent",
   "constants.mekut.mod_name": "Mekanism: Utlities",
   "container.mekut.breeding_chamber": "Breeding Chamber",
+  "container.mekut.butchering_machine": "Butchering Machine",
   "container.mekut.feeding_chamber": "Feeding Chamber",
   "container.mekut.freezing_machine": "Freezing Machine",
   "container.mekut.hydraulic_extractor": "Hydraulic Extractor",

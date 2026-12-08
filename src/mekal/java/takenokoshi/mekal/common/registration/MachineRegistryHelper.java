@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
 import takenokoshi.mekal.common.tile.prefab.TileEntityFluidToItemStackMachine;
@@ -90,6 +91,18 @@ public class MachineRegistryHelper {
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
                         .addInput(recipeType, DoubleInputRecipeCache::containsInputA)
                         .addInput(recipeType, DoubleInputRecipeCache::containsInputB)
+                        .addOutput()
+                        .addEnergy()
+                        .build());
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemToDoubleItemMachine(
+            ItemRegistryObject<ITEM> itemHolder,
+            IMekanismRecipeTypeProvider<SingleRecipeInput, ItemStackToDoubleItemStackRecipe, SingleItem<ItemStackToDoubleItemStackRecipe>> recipeType) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addInput(recipeType, SingleInputRecipeCache::containsInput)
+                        .addOutput()
                         .addOutput()
                         .addEnergy()
                         .build());

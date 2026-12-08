@@ -40,6 +40,31 @@ public class MekALOutputHelper {
         };
     }
 
+    public static IOutputHandler<DoubleItemStackRecipeOutput> getOutputHandler(
+            IInventorySlot mainSlot, RecipeError mainNotEnoughSpaceError,
+            IInventorySlot secondarySlot, RecipeError secondaryNotEnoughSpaceError) {
+        return new IOutputHandler<DoubleItemStackRecipeOutput>() {
+
+            @Override
+            public void handleOutput(DoubleItemStackRecipeOutput output, int operations) {
+                MekALOutputHelper.handleOutput(mainSlot, output.main(), operations);
+                MekALOutputHelper.handleOutput(secondarySlot, output.secondary(), operations);
+            }
+
+            @Override
+            public void calculateOperationsCanSupport(OperationTracker tracker, DoubleItemStackRecipeOutput output) {
+                MekALOutputHelper.calculateOperationsCanSupport(tracker, mainNotEnoughSpaceError, mainSlot,
+                        output.main());
+                if (tracker.shouldContinueChecking()) {
+                    MekALOutputHelper.calculateOperationsCanSupport(tracker, secondaryNotEnoughSpaceError,
+                            secondarySlot,
+                            output.secondary());
+                }
+            }
+
+        };
+    }
+
     /**
      * Mathods under this memo were copied from
      * https://github.com/mekanism/Mekanism/blob/1.21.x/src/api/java/mekanism/api/recipes/outputs/OutputHelper.java

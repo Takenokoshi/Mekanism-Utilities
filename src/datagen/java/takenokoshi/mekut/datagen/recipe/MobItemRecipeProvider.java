@@ -10,12 +10,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.tags.MekUtTags;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackItemStackToItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToDoubleItemStackRecipeBuilder;
 
 public class MobItemRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
@@ -108,7 +112,7 @@ public class MobItemRecipeProvider {
                 .build(recipeOutput, MekUt.rl("nucleosynthesizing/baby_creeper"));
         NucleosynthesizingRecipeBuilder
                 .nucleosynthesizing(
-                        IngredientCreatorAccess.item().from(MekUtItems.GUARDIAN, 64),
+                        IngredientCreatorAccess.item().from(MekUtItems.GUARDIAN, 16),
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ANTIMATTER, 5),
                         MekUtItems.ELDER_GUARDIAN.asStack(1), 50, false)
                 .build(recipeOutput, MekUt.rl("nucleosynthesizing/elder_guardian"));
@@ -245,6 +249,98 @@ public class MobItemRecipeProvider {
                         IngredientCreatorAccess.item().from(Items.CHORUS_FRUIT, 8),
                         MekUtItems.ENDERMAN.asStack(1))
                 .build(recipeOutput, MekUt.rl("feeding/enderman"));
+
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.CHICKEN, 1),
+                        new ItemStack(Items.CHICKEN, 2),
+                        new ItemStack(Items.FEATHER, 2))
+                .build(recipeOutput, MekUt.rl("butchering/chicken"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.PIG, 1),
+                        new ItemStack(Items.PORKCHOP, 2),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/porkchop"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.COWS, 1),
+                        new ItemStack(Items.BEEF, 2),
+                        new ItemStack(Items.LEATHER, 2))
+                .build(recipeOutput, MekUt.rl("butchering/beef"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.RABBIT, 1),
+                        new ItemStack(Items.RABBIT, 2),
+                        new ItemStack(Items.RABBIT_HIDE, 2))
+                .build(recipeOutput, MekUt.rl("butchering/rabbit"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.HOGLIN, 1),
+                        new ItemStack(Items.PORKCHOP, 3),
+                        new ItemStack(Items.LEATHER, 2))
+                .build(recipeOutput, MekUt.rl("butchering/porkchop_from_hoglin"));
+        for (DyeColor color : DyeColor.values()) {
+            MekUtItemStackToDoubleItemStackRecipeBuilder
+                    .butchering(
+                            IngredientCreatorAccess.item().from(MekUtItems.SHEEPS.get(color), 1),
+                            new ItemStack(Items.MUTTON, 2),
+                            new ItemStack(getWool(color), 1))
+                    .build(recipeOutput, MekUt.rl("butchering/mutton_with_" + color.getName() + "_wool"));
+        }
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.SHEARED_SHEEPS, 1),
+                        new ItemStack(Items.MUTTON, 3),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/mutton"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.CREEPER,
+                                MekUtItems.BABY_CREEPER,
+                                MekUtItems.CHARGED_CREEPER,
+                                MekUtItems.CHARGED_BABY_CREEPER,
+                        }), 1),
+                        new ItemStack(Items.GUNPOWDER, 3),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/gunpowder"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.ENDERMAN,
+                                MekUtItems.BABY_ENDERMAN,
+                        }), 1),
+                        new ItemStack(Items.ENDER_PEARL, 2),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/ender_pearl"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.SHULKER, 1),
+                        new ItemStack(Items.SHULKER_SHELL, 2),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/shulker_shell"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.ZOMBIFIED_PIGLIN,
+                                MekUtItems.BABY_ZOMBIFIED_PIGLIN,
+                        }), 1),
+                        new ItemStack(Items.ROTTEN_FLESH, 2),
+                        new ItemStack(Items.GOLD_NUGGET,4))
+                .build(recipeOutput, MekUt.rl("butchering/rotten_flesh_and_gold_nugget"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.GUARDIAN, 1),
+                        new ItemStack(Items.PRISMARINE_CRYSTALS, 2),
+                        new ItemStack(Items.PRISMARINE_SHARD, 3))
+                .build(recipeOutput, MekUt.rl("butchering/prismarine_crystals"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.ELDER_GUARDIAN, 1),
+                        new ItemStack(Items.SPONGE, 1),
+                        new ItemStack(Items.PRISMARINE_SHARD, 64))
+                .build(recipeOutput, MekUt.rl("butchering/sponge"));
 
     }
 

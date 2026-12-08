@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackItemStackToItemStackMachine;
+import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
@@ -22,6 +23,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
+import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
@@ -35,6 +37,8 @@ public class MekUtClientRegistration {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.BREEDING_CHAMBER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityBreedingChamber, MekanismTileContainer<TileEntityBreedingChamber>>::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.BUTCHERING_MACHINE.getContainer(),
+                GuiItemStackToDoubleItemStackMachine<TileEntityButcheringMachine, MekanismTileContainer<TileEntityButcheringMachine>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FEEDING_CHAMBER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityFeedingChamber, MekanismTileContainer<TileEntityFeedingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FREEZING_MACHINE.getContainer(),

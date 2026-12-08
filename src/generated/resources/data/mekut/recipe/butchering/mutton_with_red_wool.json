@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:red_sheep"
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:mutton"
+  },
+  "secondary_output": {
+    "count": 1,
+    "id": "minecraft:red_wool"
+  }
+}

@@ -22,6 +22,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
+import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
@@ -42,6 +43,17 @@ public class MekUtMachines {
                     holder, MekUtRecipeType.BREEDING))
             .withSound(MekanismSounds.COMBINER)
             .withEnergyConfig(MekanismConfig.usage.combiner, MekanismConfig.storage.combiner)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
+
+    public static final SimpleMachineRegistryObject<TileEntityButcheringMachine> BUTCHERING_MACHINE = MACHINES
+            .registerSimple("butchering_machine",
+                    AttachedSideConfig.ELECTRIC_MACHINE,
+                    TileEntityButcheringMachine::new,
+                    TileEntityButcheringMachine.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToDoubleItemMachine(holder,
+                    MekUtRecipeType.BUTCHERING))
+            .withSound(MekanismSounds.PRECISION_SAWMILL)
+            .withEnergyConfig(MekanismConfig.usage.precisionSawmill, MekanismConfig.storage.precisionSawmill)
             .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
     public static final SimpleMachineRegistryObject<TileEntityFeedingChamber> FEEDING_CHAMBER = MACHINES

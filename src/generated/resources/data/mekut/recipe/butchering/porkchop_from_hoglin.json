@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:hoglin"
+  },
+  "main_output": {
+    "count": 3,
+    "id": "minecraft:porkchop"
+  },
+  "secondary_output": {
+    "count": 2,
+    "id": "minecraft:leather"
+  }
+}

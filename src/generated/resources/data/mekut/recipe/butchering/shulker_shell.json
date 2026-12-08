@@ -1,0 +1,11 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:shulker"
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:shulker_shell"
+  }
+}

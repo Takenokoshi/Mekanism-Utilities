@@ -6,14 +6,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import takenokoshi.mekal.common.recipe.serializer.MekALRecipeSerializer;
 import takenokoshi.mekut.api.recipes.MekUtRecipeSerializers;
-import takenokoshi.mekut.api.recipes.advanced.AdvancedMineralExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicBreedingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicFeedingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicFreezingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicHydraulicExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicLifeSynthesizingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicMineralExtractingRecipe;
-import takenokoshi.mekut.api.recipes.basic.BasicSqueezingRecipe;
+import takenokoshi.mekut.api.recipes.advanced.*;
+import takenokoshi.mekut.api.recipes.basic.*;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.recipe.serializer.MekUtRecipeSerializer;
 
@@ -26,6 +20,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.BREEDING = RECIPE_SERIALIZERS.register(
                 "breeding",
                 () -> MekALRecipeSerializer.itemItemToItem(BasicBreedingRecipe::new));
+        MekUtRecipeSerializers.BUTCHERING = RECIPE_SERIALIZERS.register(
+                "butchering",
+                () -> MekALRecipeSerializer.itemToDoubleItem(BasicButcheringRecipe::new));
         MekUtRecipeSerializers.FEEDING = RECIPE_SERIALIZERS.register(
                 "feeding",
                 () -> MekALRecipeSerializer.itemItemToItem(BasicFeedingRecipe::new));

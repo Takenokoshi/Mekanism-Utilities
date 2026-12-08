@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:guardian"
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:prismarine_crystals"
+  },
+  "secondary_output": {
+    "count": 3,
+    "id": "minecraft:prismarine_shard"
+  }
+}

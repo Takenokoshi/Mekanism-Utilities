@@ -1,0 +1,15 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "tag": "mekut:cows"
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:beef"
+  },
+  "secondary_output": {
+    "count": 2,
+    "id": "minecraft:leather"
+  }
+}

@@ -287,7 +287,7 @@ public class TileComponentEjectorTransformer implements ITransformer<ClassNode> 
         setCanTankEject.instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
         setCanTankEject.instructions.add(new MethodInsnNode(
                 Opcodes.INVOKESTATIC,
-                "takenokoshi/mekal/coremod/MekALCoreMod",
+                "takenokoshi/mekal/common/MekAL",
                 "convertPredicate",
                 "(Ljava/util/function/Predicate;)Ljava/util/function/BiPredicate;",
                 false));

@@ -21,6 +21,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
@@ -34,11 +35,15 @@ public class MekUtRecipeType {
 
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> BREEDING = register(
             MekUtRecipeTypes.NAME_BREEDING,
-            MekALInputRecipeCache::doubleItem);
+            MekALInputRecipeCache::doubleItemtoItem);
+
+    public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToDoubleItemStackRecipe, SingleItem<ItemStackToDoubleItemStackRecipe>> BUTCHERING = register(
+            MekUtRecipeTypes.NAME_BUTCHERING,
+            MekALInputRecipeCache::itemToDoubleItem);
 
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> FEEDING = register(
             MekUtRecipeTypes.NAME_FEEDING,
-            MekALInputRecipeCache::doubleItem);
+            MekALInputRecipeCache::doubleItemtoItem);
 
     public static final RecipeTypeRegistryObject<SingleFluidRecipeInput, FluidToItemStackRecipe, SingleFluid<FluidToItemStackRecipe>> FREEZING = register(
             MekUtRecipeTypes.NAME_FREEZING,
@@ -50,7 +55,7 @@ public class MekUtRecipeType {
 
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> LIFE_SYNTHESIZING = register(
             MekUtRecipeTypes.NAME_LIFE_SYNTHESIZING,
-            MekALInputRecipeCache::doubleItem);
+            MekALInputRecipeCache::doubleItemtoItem);
 
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> MINERAL_EXTRACTING = register(
             MekUtRecipeTypes.NAME_MINERAL_EXTRACTING,

@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -34,6 +35,12 @@ public class MekUtItemTagProvider extends ItemTagsProvider {
             tag(metalType.clumpTag).add(MekUtItems.METAL_CLUMPS.get(metalType).value());
             tag(metalType.dirtyDustTag).add(MekUtItems.METAL_DIRTY_DUSTS.get(metalType).value());
         }
+        tag(MekUtTags.Items.COWS).add(new Item[] {
+                MekUtItems.COW.value(),
+                MekUtItems.MOOSHROOM.value(),
+                MekUtItems.BROWN_MOOSHROOM.value(),
+        });
+        tag(MekUtTags.Items.SHEEPS).add(MekUtItems.SHEEPS.values().stream().map(Holder::value).toArray(Item[]::new));
         tag(MekUtTags.Items.ENDERMAN_HOLDABLE).add(new Item[] {
                 Items.ALLIUM,
                 Items.AZURE_BLUET,

@@ -9,11 +9,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekut.common.MekUt;
 
 public class MekUtRecipeTypes {
     public static final ResourceLocation NAME_BREEDING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "breeding");
+    public static final ResourceLocation NAME_BUTCHERING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "butchering");
     public static final ResourceLocation NAME_FEEDING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "feeding");
     public static final ResourceLocation NAME_FREEZING = ResourceLocation
@@ -31,6 +34,8 @@ public class MekUtRecipeTypes {
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_BREEDING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_BREEDING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToDoubleItemStackRecipe>> TYPE_BUTCHERING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_BUTCHERING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_FEEDING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_FEEDING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<FluidToItemStackRecipe>> TYPE_FREEZING = DeferredHolder
