@@ -9,6 +9,7 @@ import takenokoshi.mekal.datagen.recipe.builder.ItemStackItemStackToItemStackRec
 import takenokoshi.mekut.api.recipes.basic.BasicBreedingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicFeedingRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicLifeSynthesizingRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicSpawningRecipe;
 
 public class MekUtItemStackItemStackToItemStackRecipeBuilder extends ItemStackItemStackToItemStackRecipeBuilder {
 
@@ -33,6 +34,12 @@ public class MekUtItemStackItemStackToItemStackRecipeBuilder extends ItemStackIt
     public static MekUtItemStackItemStackToItemStackRecipeBuilder lifeSynthesizing(ItemStackIngredient mainInput,
             ItemStackIngredient extraInput, ItemStack output) {
         return new MekUtItemStackItemStackToItemStackRecipeBuilder(BasicLifeSynthesizingRecipe::new, mainInput,
+                extraInput, output);
+    }
+
+    public static MekUtItemStackItemStackToItemStackRecipeBuilder spawning(ItemStackIngredient mainInput,
+            ItemStackIngredient extraInput, ItemStack output) {
+        return new MekUtItemStackItemStackToItemStackRecipeBuilder(BasicSpawningRecipe::new, mainInput,
                 extraInput, output);
     }
 

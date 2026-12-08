@@ -1,0 +1,15 @@
+{
+  "type": "mekut:spawning",
+  "extra_input": {
+    "count": 1,
+    "item": "mekut:baby_zombie"
+  },
+  "input": {
+    "count": 2,
+    "item": "mekanism:reprocessed_fissile_fragment"
+  },
+  "output": {
+    "count": 4,
+    "id": "mekut:baby_zombie"
+  }
+}

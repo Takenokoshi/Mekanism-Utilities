@@ -37,6 +37,8 @@ public class MekUtEmi implements EmiPlugin {
                 ItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SHEARING,
                 ItemStackToDoubleItemStackEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SPAWNING,
+                ItemStackItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SQUEEZING,
                 MekALItemStackToFluidEmiRecipe::new);
     }

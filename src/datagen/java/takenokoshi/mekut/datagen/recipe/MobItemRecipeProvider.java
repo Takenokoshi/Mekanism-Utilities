@@ -1,9 +1,13 @@
 package takenokoshi.mekut.datagen.recipe;
 
+import mekanism.api.datagen.recipe.builder.CombinerRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.NucleosynthesizingRecipeBuilder;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
 import mekanism.common.registries.MekanismChemicals;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.resource.PrimaryResource;
+import mekanism.common.resource.ResourceType;
+import mekanism.common.tags.MekanismTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -99,6 +103,39 @@ public class MobItemRecipeProvider {
                         IngredientCreatorAccess.item().from(Items.COD, 16),
                         MekUtItems.GUARDIAN.asStack(1))
                 .build(recipeOutput, MekUt.rl("life_synthesizing/guardian"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.ZOMBIE_HEAD, 1),
+                        IngredientCreatorAccess.item().from(Items.ROTTEN_FLESH, 16),
+                        MekUtItems.ZOMBIE.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/zombie"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.ZOMBIE_HEAD, 1),
+                        IngredientCreatorAccess.item().from(Items.IRON_INGOT, 64),
+                        MekUtItems.BABY_ZOMBIE.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/baby_zombie"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.SKELETON_SKULL, 1),
+                        IngredientCreatorAccess.item().from(Items.BONE, 16),
+                        MekUtItems.SKELETON.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/skeleton"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.SKELETON_SKULL, 1),
+                        IngredientCreatorAccess.item()
+                                .from(MekanismTags.Items.PROCESSED_RESOURCES.get(ResourceType.INGOT,
+                                        PrimaryResource.LEAD), 64),
+                        MekUtItems.BABY_SKELETON.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/baby_skeleton"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.BLAZE_ROD, 16),
+                        IngredientCreatorAccess.item().from(Items.BLAZE_POWDER, 32),
+                        MekUtItems.BLAZE.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/blaze"));
+
         NucleosynthesizingRecipeBuilder
                 .nucleosynthesizing(
                         IngredientCreatorAccess.item().from(MekUtItems.PIG, 1),
@@ -117,6 +154,18 @@ public class MobItemRecipeProvider {
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ANTIMATTER, 5),
                         MekUtItems.ELDER_GUARDIAN.asStack(1), 50, false)
                 .build(recipeOutput, MekUt.rl("nucleosynthesizing/elder_guardian"));
+        NucleosynthesizingRecipeBuilder
+                .nucleosynthesizing(
+                        IngredientCreatorAccess.item().from(MekUtItems.SKELETON, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ANTIMATTER, 1),
+                        MekUtItems.WITHER_SKELETON.asStack(1), 50, false)
+                .build(recipeOutput, MekUt.rl("nucleosynthesizing/wither_skeleton"));
+        NucleosynthesizingRecipeBuilder
+                .nucleosynthesizing(
+                        IngredientCreatorAccess.item().from(MekUtItems.BABY_SKELETON, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ANTIMATTER, 1),
+                        MekUtItems.BABY_WITHER_SKELETON.asStack(1), 50, false)
+                .build(recipeOutput, MekUt.rl("nucleosynthesizing/baby_wither_skeleton"));
 
         MekUtItemStackItemStackToItemStackRecipeBuilder
                 .breeding(
@@ -342,6 +391,39 @@ public class MobItemRecipeProvider {
                         new ItemStack(Items.SPONGE, 1),
                         new ItemStack(Items.PRISMARINE_SHARD, 64))
                 .build(recipeOutput, MekUt.rl("butchering/sponge"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.ZOMBIE,
+                                MekUtItems.BABY_ZOMBIE
+                        }), 1),
+                        new ItemStack(Items.ROTTEN_FLESH, 2),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/rotten_flesh"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.SKELETON,
+                                MekUtItems.BABY_SKELETON
+                        }), 1),
+                        new ItemStack(Items.BONE, 2),
+                        new ItemStack(Items.ARROW, 2))
+                .build(recipeOutput, MekUt.rl("butchering/bone"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.WITHER_SKELETON,
+                                MekUtItems.BABY_WITHER_SKELETON
+                        }), 1),
+                        new ItemStack(Items.BONE, 2),
+                        new ItemStack(Items.COAL, 2))
+                .build(recipeOutput, MekUt.rl("butchering/bone_and_coal"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.BLAZE, 1),
+                        new ItemStack(Items.BLAZE_ROD, 2),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/blaze_rod"));
 
         MekUtItemStackToDoubleItemStackRecipeBuilder
                 .shearing(
@@ -394,6 +476,80 @@ public class MobItemRecipeProvider {
                         IngredientCreatorAccess.item().from(MekUtItems.BROWN_MOOSHROOM, 1),
                         MekUtItems.MOOSHROOM.asStack(1))
                 .build(recipeOutput, MekUt.rl("charging/mooshroom"));
+
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(Items.FIRE_CHARGE, 1),
+                        IngredientCreatorAccess.item().from(Items.OBSIDIAN, 64),
+                        MekUtItems.ZOMBIFIED_PIGLIN.asStack(1))
+                .build(recipeOutput, MekUt.rl("spawning/zombified_piglin"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(MekanismItems.REPROCESSED_FISSILE_FRAGMENT, 1),
+                        IngredientCreatorAccess.item().from(MekUtItems.ZOMBIE, 1),
+                        MekUtItems.ZOMBIE.asStack(4))
+                .build(recipeOutput, MekUt.rl("spawning/zombie"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(MekanismItems.REPROCESSED_FISSILE_FRAGMENT, 1),
+                        IngredientCreatorAccess.item().from(MekUtItems.SKELETON, 1),
+                        MekUtItems.SKELETON.asStack(4))
+                .build(recipeOutput, MekUt.rl("spawning/skeleton"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(MekanismItems.REPROCESSED_FISSILE_FRAGMENT, 2),
+                        IngredientCreatorAccess.item().from(MekUtItems.BABY_ZOMBIE, 1),
+                        MekUtItems.BABY_ZOMBIE.asStack(4))
+                .build(recipeOutput, MekUt.rl("spawning/baby_zombie"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(MekanismItems.REPROCESSED_FISSILE_FRAGMENT, 1),
+                        IngredientCreatorAccess.item().from(MekUtItems.BABY_SKELETON, 1),
+                        MekUtItems.BABY_SKELETON.asStack(4))
+                .build(recipeOutput, MekUt.rl("spawning/baby_skeleton"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .spawning(
+                        IngredientCreatorAccess.item().from(MekanismItems.REPROCESSED_FISSILE_FRAGMENT, 1),
+                        IngredientCreatorAccess.item().from(MekUtItems.BLAZE, 1),
+                        MekUtItems.BLAZE.asStack(4))
+                .build(recipeOutput, MekUt.rl("spawning/blaze"));
+
+        CombinerRecipeBuilder
+                .combining(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.ZOMBIE,
+                                MekUtItems.BABY_ZOMBIE,
+                        }), 1),
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.CHARGED_CREEPER,
+                                MekUtItems.CHARGED_BABY_CREEPER,
+                        }), 1),
+                        new ItemStack(Items.ZOMBIE_HEAD, 1))
+                .build(recipeOutput, MekUt.rl("combining/zombie_head"));
+        CombinerRecipeBuilder
+                .combining(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.SKELETON,
+                                MekUtItems.BABY_SKELETON,
+                        }), 1),
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.CHARGED_CREEPER,
+                                MekUtItems.CHARGED_BABY_CREEPER,
+                        }), 1),
+                        new ItemStack(Items.SKELETON_SKULL, 1))
+                .build(recipeOutput, MekUt.rl("combining/skeleton_skull"));
+        CombinerRecipeBuilder
+                .combining(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.WITHER_SKELETON,
+                                MekUtItems.BABY_WITHER_SKELETON,
+                        }), 1),
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.CHARGED_CREEPER,
+                                MekUtItems.CHARGED_BABY_CREEPER,
+                        }), 1),
+                        new ItemStack(Items.WITHER_SKELETON_SKULL, 1))
+                .build(recipeOutput, MekUt.rl("combining/wither_skeleton_skull"));
 
     }
 

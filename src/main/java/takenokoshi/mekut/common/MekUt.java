@@ -14,6 +14,7 @@ import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtCreativeTabs;
+import takenokoshi.mekut.common.registries.MekUtCustomIngredientTypes;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
@@ -42,6 +43,7 @@ public class MekUt {
         MekUtMachines.MACHINES.register(modEventBus);
         MekUtBlocks.BLOCKS.register(modEventBus);
         MekUtItems.ITEMS.register(modEventBus);
+        MekUtCustomIngredientTypes.INGREDIENT_TYPES.register(modEventBus);
         MekUtRecipeType.RECIPE_TYPES.register(modEventBus);
         MekUtRecipeSerializersInternal.RECIPE_SERIALIZERS.register(modEventBus);
         MekUtCreativeTabs.CREATIVE_TABS.register(modEventBus);

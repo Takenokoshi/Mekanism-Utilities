@@ -47,6 +47,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.SPALLATION = RECIPE_SERIALIZERS.register(
                 "spallation",
                 MekUtRecipeSerializer::spallation);
+        MekUtRecipeSerializers.SPAWNING = RECIPE_SERIALIZERS.register(
+                "spawning",
+                () -> MekALRecipeSerializer.itemItemToItem(BasicSpawningRecipe::new));
         MekUtRecipeSerializers.SQUEEZING = RECIPE_SERIALIZERS.register(
                 "squeezing",
                 () -> MekALRecipeSerializer.itemToFluid(BasicSqueezingRecipe::new, BasicSqueezingRecipe::getOutputRaw));

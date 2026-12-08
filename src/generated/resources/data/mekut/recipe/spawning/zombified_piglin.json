@@ -1,0 +1,15 @@
+{
+  "type": "mekut:spawning",
+  "extra_input": {
+    "count": 64,
+    "item": "minecraft:obsidian"
+  },
+  "input": {
+    "count": 1,
+    "item": "minecraft:fire_charge"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:zombified_piglin"
+  }
+}

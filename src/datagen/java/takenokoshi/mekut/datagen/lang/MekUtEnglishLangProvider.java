@@ -9,6 +9,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.MekUtLang;
 import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
+import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -22,6 +23,7 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
     protected void addTranslations() {
         MekUtMachines.MACHINES.getMachines().forEach(this::addMachine);
         MekUtBlocks.BLOCKS.getPrimaryEntries().forEach(this::addBlock);
+        MekUtFluids.FLUIDS.getBlockEntries().forEach(this::addBlock);
         MekUtItems.ITEMS.getEntries().forEach(this::addItem);
         List.of(new DeferredChemical[] {
                 MekUtChemicals.GLOWSTONE,

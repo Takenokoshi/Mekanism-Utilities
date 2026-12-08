@@ -109,6 +109,20 @@ public class MobItemRenderer extends BlockEntityWithoutLevelRenderer {
                 new MobItemDefinition(EntityType.ELDER_GUARDIAN, false, DyeColor.WHITE, false));
         mobItemMap.put(MekUtItems.GUARDIAN.value(),
                 new MobItemDefinition(EntityType.GUARDIAN, false, DyeColor.CYAN, false));
+        mobItemMap.put(MekUtItems.ZOMBIE.value(),
+                new MobItemDefinition(EntityType.ZOMBIE, false, DyeColor.CYAN, false));
+        mobItemMap.put(MekUtItems.BABY_ZOMBIE.value(),
+                new MobItemDefinition(EntityType.ZOMBIE, true, DyeColor.CYAN, false));
+        mobItemMap.put(MekUtItems.SKELETON.value(),
+                new MobItemDefinition(EntityType.SKELETON, false, DyeColor.LIGHT_GRAY, false));
+        mobItemMap.put(MekUtItems.BABY_SKELETON.value(),
+                new MobItemDefinition(AdditionsEntityTypes.BABY_SKELETON.value(), true, DyeColor.LIGHT_GRAY, false));
+        mobItemMap.put(MekUtItems.WITHER_SKELETON.value(),
+                new MobItemDefinition(EntityType.WITHER_SKELETON, false, DyeColor.BLACK, false));
+        mobItemMap.put(MekUtItems.BABY_WITHER_SKELETON.value(),
+                new MobItemDefinition(AdditionsEntityTypes.BABY_WITHER_SKELETON.value(), true, DyeColor.BLACK, false));
+        mobItemMap.put(MekUtItems.BLAZE.value(),
+                new MobItemDefinition(EntityType.BLAZE, false, DyeColor.ORANGE, false));
     }
 
     @Override

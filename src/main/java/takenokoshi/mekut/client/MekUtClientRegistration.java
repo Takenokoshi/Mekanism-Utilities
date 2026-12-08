@@ -45,6 +45,8 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.MINERAL_EXTRACTOR.getContainer());
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SHEARING_MACHINE.getContainer(),
                 GuiItemStackToDoubleItemStackMachine<TileEntityShearingMachine, MekanismTileContainer<TileEntityShearingMachine>>::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SPAWNING_CHAMBER.getContainer(),
+                GuiItemStackItemStackToItemStackMachine<TileEntitySpawningChamber, MekanismTileContainer<TileEntitySpawningChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SQUEEZER.getContainer(),
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
@@ -87,6 +89,13 @@ public class MekUtClientRegistration {
         items.add(MekUtItems.BABY_ZOMBIFIED_PIGLIN.value());
         items.add(MekUtItems.ELDER_GUARDIAN.value());
         items.add(MekUtItems.GUARDIAN.value());
+        items.add(MekUtItems.ZOMBIE.value());
+        items.add(MekUtItems.BABY_ZOMBIE.value());
+        items.add(MekUtItems.SKELETON.value());
+        items.add(MekUtItems.BABY_SKELETON.value());
+        items.add(MekUtItems.WITHER_SKELETON.value());
+        items.add(MekUtItems.BABY_WITHER_SKELETON.value());
+        items.add(MekUtItems.BLAZE.value());
         return items.toArray(Item[]::new);
     }
 }

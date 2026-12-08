@@ -30,6 +30,7 @@ import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
 import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityShearingMachine;
+import takenokoshi.mekut.common.tile.machine.TileEntitySpawningChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
 import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
 
@@ -141,6 +142,18 @@ public class MekUtMachines {
                     MekUtRecipeType.SHEARING))
             .withSound(MekanismSounds.PRECISION_SAWMILL)
             .withEnergyConfig(MekanismConfig.usage.precisionSawmill, MekanismConfig.storage.precisionSawmill)
+            .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
+
+    public static final SimpleMachineRegistryObject<TileEntitySpawningChamber> SPAWNING_CHAMBER = MACHINES
+            .registerSimple("spawning_chamber",
+                    AttachedSideConfig.EXTRA_MACHINE,
+                    TileEntitySpawningChamber::new,
+                    TileEntitySpawningChamber.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemItemToItemMachine(
+                    holder, MekUtRecipeType.SPAWNING))
+            .withSound(MekanismSounds.COMBINER)
+            .withEnergyConfig(MekanismConfig.usage.antiprotonicNucleosynthesizer,
+                    MekanismConfig.storage.antiprotonicNucleosynthesizer)
             .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
     public static final SimpleMachineRegistryObject<TileEntitySqueezer> SQUEEZER = MACHINES

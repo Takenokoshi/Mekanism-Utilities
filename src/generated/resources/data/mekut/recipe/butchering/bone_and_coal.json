@@ -1,0 +1,23 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:wither_skeleton"
+      },
+      {
+        "item": "mekut:baby_wither_skeleton"
+      }
+    ],
+    "count": 1
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:bone"
+  },
+  "secondary_output": {
+    "count": 2,
+    "id": "minecraft:coal"
+  }
+}

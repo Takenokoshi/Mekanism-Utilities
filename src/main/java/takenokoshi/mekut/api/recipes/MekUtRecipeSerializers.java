@@ -16,6 +16,7 @@ public class MekUtRecipeSerializers {
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicLifeSynthesizingRecipe>> LIFE_SYNTHESIZING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicShearingRecipe>> SHEARING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSpallationRecipe>> SPALLATION;
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSpawningRecipe>> SPAWNING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSqueezingRecipe>> SQUEEZING;
 
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AdvancedMineralExtractingRecipe>> ADVANCED_MINERAL_EXTRACTING;

@@ -81,6 +81,13 @@ public class MekUtItemModelProvider extends ItemModelProvider {
                 MekUtItems.BABY_ZOMBIFIED_PIGLIN,
                 MekUtItems.ELDER_GUARDIAN,
                 MekUtItems.GUARDIAN,
+                MekUtItems.ZOMBIE,
+                MekUtItems.BABY_ZOMBIE,
+                MekUtItems.SKELETON,
+                MekUtItems.BABY_SKELETON,
+                MekUtItems.WITHER_SKELETON,
+                MekUtItems.BABY_WITHER_SKELETON,
+                MekUtItems.BLAZE,
         }).forEach(this::mobItem);
         MekUtItems.SHEEPS.values().forEach(this::mobItem);
         MekUtItems.BABY_SHEEPS.values().forEach(this::mobItem);

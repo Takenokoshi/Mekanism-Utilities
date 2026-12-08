@@ -73,6 +73,10 @@ public class MekUtRecipeType {
             MekUtRecipeTypes.NAME_SPALLATION,
             recipeType -> new SingleChemical<>(recipeType, SpallationRecipe::getInput));
 
+    public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> SPAWNING = register(
+            MekUtRecipeTypes.NAME_SPAWNING,
+            MekALInputRecipeCache::doubleItemtoItem);
+
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToFluidRecipe, SingleItem<ItemStackToFluidRecipe>> SQUEEZING = register(
             MekUtRecipeTypes.NAME_SQUEEZING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToFluidRecipe::getInput));

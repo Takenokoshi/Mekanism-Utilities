@@ -1,0 +1,31 @@
+{
+  "type": "mekanism:combining",
+  "extra_input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:charged_creeper"
+      },
+      {
+        "item": "mekut:charged_baby_creeper"
+      }
+    ],
+    "count": 1
+  },
+  "main_input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:wither_skeleton"
+      },
+      {
+        "item": "mekut:baby_wither_skeleton"
+      }
+    ],
+    "count": 1
+  },
+  "output": {
+    "count": 1,
+    "id": "minecraft:wither_skeleton_skull"
+  }
+}

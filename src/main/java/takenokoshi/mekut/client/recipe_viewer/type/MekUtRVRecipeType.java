@@ -57,6 +57,11 @@ public class MekUtRVRecipeType {
             -28, -16, 144, 54,
             MekUtMachines.SHEARING_MACHINE);
 
+    public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> SPAWNING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.SPAWNING, ItemStackItemStackToItemStackRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.SPAWNING_CHAMBER);
+
     public static final RVRecipeTypeWrapper<?, ItemStackToFluidRecipe, ?> SQUEEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SQUEEZING, ItemStackToFluidRecipe.class,
             -28, -16, 144, 54,

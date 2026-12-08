@@ -3,12 +3,14 @@ package takenokoshi.mekut.datagen.lang;
 import java.util.EnumMap;
 import java.util.Map;
 
+import mekanism.api.text.IHasTranslationKey;
 import mekanism.common.registration.impl.DeferredChemical;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
+import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
@@ -21,11 +23,31 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        addMachine(MekUtMachines.BREEDING_CHAMBER, "繫殖室");
+        addMachine(MekUtMachines.BUTCHERING_MACHINE, "屠畜機");
+        addMachine(MekUtMachines.CHARGING_MACHINE, "帯電機");
+        addMachine(MekUtMachines.FEEDING_CHAMBER, "給餌室");
         addMachine(MekUtMachines.FREEZING_MACHINE, "凍結機");
         addMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "水圧抽出機");
+        addMachine(MekUtMachines.LIFE_SYNTHESIZER, "生命合成機");
         addMachine(MekUtMachines.MINERAL_EXTRACTOR, "鉱物抽出機");
+        addMachine(MekUtMachines.SHEARING_MACHINE, "刈取機");
         addMachine(MekUtMachines.SQUEEZER, "圧搾機");
         addMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "副素材変換機");
+
+        addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry, "モブに食料を与えて繫殖させる機械です。");
+        addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry, "モブからドロップアイテムを入手する機械です。");
+        addLang(MekUtMachines.CHARGING_MACHINE.descriptionEntry, "アイテムに電気を帯びさせる機械です。");
+        addLang(MekUtMachines.FEEDING_CHAMBER.descriptionEntry, "モブに食料を与えて成長や回復を促す機械です。");
+        addLang(MekUtMachines.FREEZING_MACHINE.descriptionEntry, "液体を冷やしてアイテムにする機械です。");
+        addLang(MekUtMachines.HYDRAULIC_EXTRACTOR.descriptionEntry, "水を消費して鉱石からより多くの素材を入手する機械です。");
+        addLang(MekUtMachines.LIFE_SYNTHESIZER.descriptionEntry, "モブを作り出す機械です。");
+        addLang(MekUtMachines.MINERAL_EXTRACTOR.descriptionEntry, "鉱石からより多くの鉱物を得られる機械です。");
+        addLang(MekUtMachines.SHEARING_MACHINE.descriptionEntry, "モブから刈り取る機械です。");
+        addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
+        addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
+
+        addBlock(MekUtFluids.GLOWSTONE_SOLVENT::getBlock, "グロウストーン溶媒");
 
         addItem(MekUtItems.STANDARD_CONTROL_CIRCUIT, "標準制御回路");
         addItem(MekUtItems.EXTENDED_CONTROL_CIRCUIT, "拡張制御回路");
@@ -85,6 +107,12 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         typeTranslations.put(MekUtMetalType.PLATINUM, "白金");
         typeTranslations.put(MekUtMetalType.REDSTONE, "レッドストーン");
 
+        MekUtChemicals.METAL_DIRTY_SLURRIES.forEach((type, chemical) -> {
+            addChemical(chemical, "汚れた" + typeTranslations.get(type) + "の懸濁液");
+        });
+        MekUtChemicals.METAL_CLEAN_SLURRIES.forEach((type, chemical) -> {
+            addChemical(chemical, "純粋な" + typeTranslations.get(type) + "の懸濁液");
+        });
         MekUtItems.METAL_CRYSTALS.forEach((type, item) -> {
             addItem(item, typeTranslations.get(type) + "の結晶");
         });
@@ -97,6 +125,10 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         MekUtItems.METAL_DIRTY_DUSTS.forEach((type, item) -> {
             addItem(item, "汚れた" + typeTranslations.get(type) + "の粉");
         });
+    }
+
+    protected void addLang(IHasTranslationKey langEntry, String translation) {
+        add(langEntry.getTranslationKey(), translation);
     }
 
 }

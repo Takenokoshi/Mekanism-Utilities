@@ -93,5 +93,12 @@ public class MekUtItems {
     public static final ItemRegistryObject<Item> BABY_ZOMBIFIED_PIGLIN = ITEMS.register("baby_zombified_piglin");
     public static final ItemRegistryObject<Item> ELDER_GUARDIAN = ITEMS.register("elder_guardian");
     public static final ItemRegistryObject<Item> GUARDIAN = ITEMS.register("guardian");
+    public static final ItemRegistryObject<Item> ZOMBIE = ITEMS.register("zombie");
+    public static final ItemRegistryObject<Item> BABY_ZOMBIE = ITEMS.register("baby_zombie");
+    public static final ItemRegistryObject<Item> SKELETON = ITEMS.register("skeleton");
+    public static final ItemRegistryObject<Item> BABY_SKELETON = ITEMS.register("baby_skeleton");
+    public static final ItemRegistryObject<Item> WITHER_SKELETON = ITEMS.register("wither_skeleton");
+    public static final ItemRegistryObject<Item> BABY_WITHER_SKELETON = ITEMS.register("baby_wither_skeleton");
+    public static final ItemRegistryObject<Item> BLAZE = ITEMS.register("blaze");
 
 }

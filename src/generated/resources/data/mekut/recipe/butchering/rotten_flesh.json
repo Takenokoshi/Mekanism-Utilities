@@ -1,0 +1,19 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:zombie"
+      },
+      {
+        "item": "mekut:baby_zombie"
+      }
+    ],
+    "count": 1
+  },
+  "main_output": {
+    "count": 2,
+    "id": "minecraft:rotten_flesh"
+  }
+}

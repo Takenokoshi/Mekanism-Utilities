@@ -33,6 +33,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "shearing");
     public static final ResourceLocation NAME_SPALLATION = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "spallation");
+    public static final ResourceLocation NAME_SPAWNING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "spawning");
     public static final ResourceLocation NAME_SQUEEZING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "squeezing");
 
@@ -56,6 +58,8 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_SHEARING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<SpallationRecipe>> TYPE_SPALLATION = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_SPALLATION);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_SPAWNING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_SPAWNING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToFluidRecipe>> TYPE_SQUEEZING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_SQUEEZING);
 }

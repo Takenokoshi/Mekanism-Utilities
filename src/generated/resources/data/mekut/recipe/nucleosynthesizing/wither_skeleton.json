@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:nucleosynthesizing",
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekanism:antimatter"
+  },
+  "duration": 50,
+  "item_input": {
+    "count": 1,
+    "item": "mekut:skeleton"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:wither_skeleton"
+  },
+  "per_tick_usage": false
+}

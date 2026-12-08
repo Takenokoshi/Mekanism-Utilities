@@ -48,6 +48,7 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
+                new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.SPAWNING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
         });
     }
@@ -73,6 +74,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.SPAWNING, MekUtRVRecipeType.SPAWNING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SQUEEZING, MekUtRecipeType.SQUEEZING);
     }
 
@@ -88,6 +91,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
                 MekUtRVRecipeType.SHEARING,
+                MekUtRVRecipeType.SPAWNING,
                 MekUtRVRecipeType.SQUEEZING,
         });
         CatalystRegistryHelper.register(registry, MekanismJEI.recipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),
