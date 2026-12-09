@@ -4,7 +4,6 @@ import java.util.concurrent.CompletableFuture;
 
 import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
-import mekanism.common.tags.MekanismTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -40,7 +39,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
                 .build(recipeOutput, MekUt.rl("enriching/enriched_glowstone"));
         ItemStackToItemStackRecipeBuilder
                 .enriching(
-                        IngredientCreatorAccess.item().from(MekanismTags.Items.DUSTS_EMERALD, 1),
+                        IngredientCreatorAccess.item().from(Tags.Items.GEMS_EMERALD, 1),
                         MekUtItems.ENRICHED_EMERALD.asStack(1))
                 .build(recipeOutput, MekUt.rl("enriching/enriched_emerald"));
         MekUtItemStackToItemStackRecipeBuilder

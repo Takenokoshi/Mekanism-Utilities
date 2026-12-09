@@ -27,6 +27,8 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         basicMachine(MekUtMachines.LIFE_SYNTHESIZER, "block/machine/life_synthesizer");
         basicMachine(MekUtMachines.MINERAL_EXTRACTOR, "block/machine/mineral_extractor");
         basicMachine(MekUtMachines.SCULK_EXTRACTOR, "block/machine/sculk_extractor");
+        basicMachine(MekUtMachines.SHEARING_MACHINE, "block/machine/shearing_machine");
+        basicMachine(MekUtMachines.SPAWNING_CHAMBER, "block/machine/spawning_chamber");
         basicMachine(MekUtMachines.SQUEEZER, "block/machine/squeezer");
         basicMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "block/machine/submaterial_converter");
     }
