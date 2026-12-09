@@ -35,6 +35,7 @@ import takenokoshi.mekut.datagen.recipe.MekUtRecipeProvider;
 import takenokoshi.mekut.datagen.tag.MekUtBlockTagProvider;
 import takenokoshi.mekut.datagen.tag.MekUtItemTagProvider;
 
+@SuppressWarnings("removal")
 @EventBusSubscriber(modid = MekUt.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class MekUtDatagen {
 
