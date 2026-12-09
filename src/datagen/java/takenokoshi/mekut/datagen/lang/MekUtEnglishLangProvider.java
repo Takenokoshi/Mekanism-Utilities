@@ -28,6 +28,7 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
         List.of(new DeferredChemical[] {
                 MekUtChemicals.GLOWSTONE,
                 MekUtChemicals.EMERALD,
+                MekUtChemicals.SCULK,
                 MekUtChemicals.GLOWSTONE_SOLVENT,
                 MekUtChemicals.SPENT_GLOWSTONE_SOLVENT,
                 MekUtChemicals.ACETYLENE,

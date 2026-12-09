@@ -29,6 +29,7 @@ import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
 import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
+import takenokoshi.mekut.common.tile.machine.TileEntitySculkExtractor;
 import takenokoshi.mekut.common.tile.machine.TileEntityShearingMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntitySpawningChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
@@ -132,6 +133,20 @@ public class MekUtMachines {
             .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
                     MekanismConfig.storage.enrichmentChamber)
             .with(AttributeSideConfig.ELECTRIC_MACHINE);
+
+    public static final SimpleMachineRegistryObject<TileEntitySculkExtractor> SCULK_EXTRACTOR = MACHINES
+            .registerSimple("sculk_extractor",
+                    AttachedSideConfig.CHEMICAL_OUT_MACHINE,
+                    TileEntitySculkExtractor::new,
+                    TileEntitySculkExtractor.class)
+            .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToChemicalMachine(holder,
+                    MekUtRecipeType.SCULK_EXTRACTING))
+            .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
+            .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
+                    MekanismConfig.storage.enrichmentChamber)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+            });
 
     public static final SimpleMachineRegistryObject<TileEntityShearingMachine> SHEARING_MACHINE = MACHINES
             .registerSimple("shearing_machine",

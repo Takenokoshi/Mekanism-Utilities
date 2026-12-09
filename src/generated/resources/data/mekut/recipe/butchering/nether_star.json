@@ -1,0 +1,11 @@
+{
+  "type": "mekut:butchering",
+  "input": {
+    "count": 1,
+    "item": "mekut:wither"
+  },
+  "main_output": {
+    "count": 1,
+    "id": "minecraft:nether_star"
+  }
+}

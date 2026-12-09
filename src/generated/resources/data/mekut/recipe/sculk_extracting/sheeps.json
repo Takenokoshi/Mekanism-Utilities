@@ -1,0 +1,11 @@
+{
+  "type": "mekut:sculk_extracting",
+  "input": {
+    "count": 1,
+    "tag": "mekut:sheeps"
+  },
+  "output": {
+    "amount": 30,
+    "id": "mekut:sculk"
+  }
+}

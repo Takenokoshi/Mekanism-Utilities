@@ -100,5 +100,6 @@ public class MekUtItems {
     public static final ItemRegistryObject<Item> WITHER_SKELETON = ITEMS.register("wither_skeleton");
     public static final ItemRegistryObject<Item> BABY_WITHER_SKELETON = ITEMS.register("baby_wither_skeleton");
     public static final ItemRegistryObject<Item> BLAZE = ITEMS.register("blaze");
+    public static final ItemRegistryObject<Item> WITHER = ITEMS.register("wither");
 
 }

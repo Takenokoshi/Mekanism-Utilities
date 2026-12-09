@@ -1,16 +1,16 @@
 package takenokoshi.mekut.client.recipe_viewer.jei;
 
-import java.util.List;
-
 import mekanism.client.recipe_viewer.jei.CatalystRegistryHelper;
 import mekanism.client.recipe_viewer.jei.MekanismJEI;
 import mekanism.client.recipe_viewer.jei.RecipeRegistryHelper;
+import mekanism.client.recipe_viewer.jei.machine.ItemStackToChemicalRecipeCategory;
 import mekanism.client.recipe_viewer.jei.machine.ItemStackToItemStackRecipeCategory;
 import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
 import mekanism.client.recipe_viewer.type.RecipeViewerRecipeType;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -47,6 +47,7 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
+                new ItemStackToChemicalRecipeCategory<>(guiHelper, MekUtRVRecipeType.SCULK_EXTRACTING, false),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.SPAWNING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
@@ -72,6 +73,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.MINERAL_EXTRACTING, MekUtRecipeType.MINERAL_EXTRACTING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.SCULK_EXTRACTING, MekUtRecipeType.SCULK_EXTRACTING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SPAWNING, MekUtRVRecipeType.SPAWNING);
@@ -90,12 +93,14 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
+                MekUtRVRecipeType.SCULK_EXTRACTING,
                 MekUtRVRecipeType.SHEARING,
                 MekUtRVRecipeType.SPAWNING,
                 MekUtRVRecipeType.SQUEEZING,
         });
-        CatalystRegistryHelper.register(registry, MekanismJEI.recipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),
-                List.of(MekUtMachines.SUBMATERIAL_CONVERTER));
+        registry.addRecipeCatalyst(MekUtMachines.SUBMATERIAL_CONVERTER, new RecipeType[] {
+                MekanismJEI.genericRecipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),
+        });
     }
 
 }

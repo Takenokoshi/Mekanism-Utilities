@@ -1,0 +1,28 @@
+{
+  "type": "mekut:sculk_extracting",
+  "input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:chicken"
+      },
+      {
+        "item": "mekut:pig"
+      },
+      {
+        "item": "mekut:rabbit"
+      },
+      {
+        "item": "mekut:hoglin"
+      },
+      {
+        "item": "mekut:baby_hoglin"
+      }
+    ],
+    "count": 1
+  },
+  "output": {
+    "amount": 30,
+    "id": "mekut:sculk"
+  }
+}

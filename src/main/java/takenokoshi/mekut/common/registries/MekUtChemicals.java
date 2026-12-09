@@ -6,17 +6,21 @@ import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalBuilder;
 import mekanism.common.registration.impl.ChemicalDeferredRegister;
 import mekanism.common.registration.impl.DeferredChemical;
+import net.minecraft.resources.ResourceLocation;
 import takenokoshi.mekut.common.MekUt;
 
 public class MekUtChemicals {
     public static final ChemicalDeferredRegister CHEMICALS = new ChemicalDeferredRegister(MekUt.MODID);
-    
+
     public static final DeferredChemical<?> GLOWSTONE = CHEMICALS.registerInfuse("glowstone", 0xFFBC5E);
     public static final DeferredChemical<?> EMERALD = CHEMICALS.registerInfuse("emerald", 0x56F16B);
+    public static final DeferredChemical<?> SCULK = CHEMICALS.register("sculk",
+            ResourceLocation.withDefaultNamespace("block/sculk"), 0x123B40);
 
     public static final DeferredChemical<?> GLOWSTONE_SOLVENT = CHEMICALS.registerPigment("glostone_solvent", 0xFFBC5E);
-    public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glostone_solvent", 0xCF8C2E);
-    
+    public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glostone_solvent",
+            0xCF8C2E);
+
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
     public static final DeferredChemical<?> BENZENE = CHEMICALS.register("benzene", 0xB8C7D8);
     public static final DeferredChemical<?> CYCLOHEXANE = CHEMICALS.register("cyclohexane", 0x9FBFC2);

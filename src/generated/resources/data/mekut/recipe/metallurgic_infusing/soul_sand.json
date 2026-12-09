@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:metallurgic_infusing",
+  "chemical_input": {
+    "amount": 40,
+    "chemical": "mekut:sculk"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:sands"
+  },
+  "output": {
+    "count": 1,
+    "id": "minecraft:soul_sand"
+  },
+  "per_tick_usage": false
+}

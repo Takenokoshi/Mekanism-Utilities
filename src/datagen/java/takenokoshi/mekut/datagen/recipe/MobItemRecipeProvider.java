@@ -20,9 +20,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.tags.MekUtTags;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackItemStackToItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToChemicalRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToDoubleItemStackRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
@@ -135,6 +137,15 @@ public class MobItemRecipeProvider {
                         IngredientCreatorAccess.item().from(Items.BLAZE_POWDER, 32),
                         MekUtItems.BLAZE.asStack(1))
                 .build(recipeOutput, MekUt.rl("life_synthesizing/blaze"));
+        MekUtItemStackItemStackToItemStackRecipeBuilder
+                .lifeSynthesizing(
+                        IngredientCreatorAccess.item().from(Items.WITHER_SKELETON_SKULL, 3),
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                Items.SOUL_SAND,
+                                Items.SOUL_SOIL,
+                        }), 4),
+                        MekUtItems.WITHER.asStack(1))
+                .build(recipeOutput, MekUt.rl("life_synthesizing/wither"));
 
         NucleosynthesizingRecipeBuilder
                 .nucleosynthesizing(
@@ -424,6 +435,12 @@ public class MobItemRecipeProvider {
                         new ItemStack(Items.BLAZE_ROD, 2),
                         ItemStack.EMPTY)
                 .build(recipeOutput, MekUt.rl("butchering/blaze_rod"));
+        MekUtItemStackToDoubleItemStackRecipeBuilder
+                .butchering(
+                        IngredientCreatorAccess.item().from(MekUtItems.WITHER, 1),
+                        new ItemStack(Items.NETHER_STAR, 1),
+                        ItemStack.EMPTY)
+                .build(recipeOutput, MekUt.rl("butchering/nether_star"));
 
         MekUtItemStackToDoubleItemStackRecipeBuilder
                 .shearing(
@@ -550,6 +567,58 @@ public class MobItemRecipeProvider {
                         }), 1),
                         new ItemStack(Items.WITHER_SKELETON_SKULL, 1))
                 .build(recipeOutput, MekUt.rl("combining/wither_skeleton_skull"));
+
+        MekUtItemStackToChemicalRecipeBuilder
+                .sculkExtracting(
+                        IngredientCreatorAccess.item().from(
+                                Ingredient.of(new ItemLike[] {
+                                        MekUtItems.CHICKEN,
+                                        MekUtItems.PIG,
+                                        MekUtItems.RABBIT,
+                                        MekUtItems.HOGLIN,
+                                        MekUtItems.BABY_HOGLIN,
+                                }), 1),
+                        MekUtChemicals.SCULK.asStack(30L))
+                .build(recipeOutput, MekUt.rl("sculk_extracting/basic_animals"));
+        MekUtItemStackToChemicalRecipeBuilder
+                .sculkExtracting(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.COWS, 1),
+                        MekUtChemicals.SCULK.asStack(30L))
+                .build(recipeOutput, MekUt.rl("sculk_extracting/cows"));
+        MekUtItemStackToChemicalRecipeBuilder
+                .sculkExtracting(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.SHEEPS, 1),
+                        MekUtChemicals.SCULK.asStack(30L))
+                .build(recipeOutput, MekUt.rl("sculk_extracting/sheeps"));
+        MekUtItemStackToChemicalRecipeBuilder
+                .sculkExtracting(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.SHEARED_SHEEPS, 1),
+                        MekUtChemicals.SCULK.asStack(30L))
+                .build(recipeOutput, MekUt.rl("sculk_extracting/sheared_sheeps"));
+        MekUtItemStackToChemicalRecipeBuilder
+                .sculkExtracting(
+                        IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
+                                MekUtItems.CREEPER,
+                                MekUtItems.BABY_CREEPER,
+                                MekUtItems.CHARGED_CREEPER,
+                                MekUtItems.CHARGED_BABY_CREEPER,
+                                MekUtItems.ENDERMAN,
+                                MekUtItems.BABY_ENDERMAN,
+                                MekUtItems.SHULKER,
+                                MekUtItems.ZOMBIFIED_PIGLIN,
+                                MekUtItems.BABY_ZOMBIFIED_PIGLIN,
+                                MekUtItems.ELDER_GUARDIAN,
+                                MekUtItems.GUARDIAN,
+                                MekUtItems.ZOMBIE,
+                                MekUtItems.BABY_ZOMBIE,
+                                MekUtItems.SKELETON,
+                                MekUtItems.BABY_SKELETON,
+                                MekUtItems.WITHER_SKELETON,
+                                MekUtItems.BABY_WITHER_SKELETON,
+                                MekUtItems.BLAZE,
+                        }), 1),
+                        MekUtChemicals.SCULK.asStack(50L))
+                .build(recipeOutput, MekUt.rl("sculk_extracting/basic_monstars"));
 
     }
 

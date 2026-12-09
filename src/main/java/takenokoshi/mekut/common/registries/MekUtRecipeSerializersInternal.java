@@ -1,5 +1,6 @@
 package takenokoshi.mekut.common.registries;
 
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.common.recipe.serializer.MekanismRecipeSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -41,6 +42,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "mineral_extracting",
                 () -> MekanismRecipeSerializer.itemToItem(BasicMineralExtractingRecipe::new));
+        MekUtRecipeSerializers.SCULK_EXTRACTING = RECIPE_SERIALIZERS.register(
+                "sculk_extracting", () -> MekanismRecipeSerializer.itemToChemical(BasicSculkExtractingRecipe::new,
+                        ChemicalStack.MAP_CODEC, ChemicalStack.STREAM_CODEC));
         MekUtRecipeSerializers.SHEARING = RECIPE_SERIALIZERS.register(
                 "shearing",
                 () -> MekALRecipeSerializer.itemToDoubleItem(BasicShearingRecipe::new));

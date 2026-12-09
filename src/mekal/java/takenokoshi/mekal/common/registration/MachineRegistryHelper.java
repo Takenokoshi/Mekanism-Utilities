@@ -1,9 +1,11 @@
 package takenokoshi.mekal.common.registration;
 
+import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.api.recipes.vanilla_input.SingleFluidRecipeInput;
 import mekanism.common.attachments.containers.ContainerType;
+import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
@@ -105,6 +107,20 @@ public class MachineRegistryHelper {
                         .addOutput()
                         .addOutput()
                         .addEnergy()
+                        .build());
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemToChemicalMachine(
+            ItemRegistryObject<ITEM> itemHolder,
+            IMekanismRecipeTypeProvider<SingleRecipeInput, ItemStackToChemicalRecipe, SingleItem<ItemStackToChemicalRecipe>> recipeType) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addInput(recipeType, SingleInputRecipeCache::containsInput)
+                        .addChemicalDrainSlot(0)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(10_000L)
                         .build());
     }
 }

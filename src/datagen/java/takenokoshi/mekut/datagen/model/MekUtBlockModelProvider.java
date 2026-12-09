@@ -18,9 +18,15 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        basicMachine(MekUtMachines.BREEDING_CHAMBER, "block/machine/breeding_chamber");
+        basicMachine(MekUtMachines.BUTCHERING_MACHINE, "block/machine/butchering_machine");
+        basicMachine(MekUtMachines.CHARGING_MACHINE, "block/machine/charging_machine");
+        basicMachine(MekUtMachines.FEEDING_CHAMBER, "block/machine/feeding_chamber");
         basicMachine(MekUtMachines.FREEZING_MACHINE, "block/machine/freezing_machine");
+        basicMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "block/machine/hydraulic_extractor");
         basicMachine(MekUtMachines.LIFE_SYNTHESIZER, "block/machine/life_synthesizer");
         basicMachine(MekUtMachines.MINERAL_EXTRACTOR, "block/machine/mineral_extractor");
+        basicMachine(MekUtMachines.SCULK_EXTRACTOR, "block/machine/sculk_extractor");
         basicMachine(MekUtMachines.SQUEEZER, "block/machine/squeezer");
         basicMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "block/machine/submaterial_converter");
     }

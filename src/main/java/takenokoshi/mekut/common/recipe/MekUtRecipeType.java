@@ -2,6 +2,7 @@ package takenokoshi.mekut.common.recipe;
 
 import java.util.function.Function;
 
+import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.api.recipes.MekanismRecipe;
@@ -64,6 +65,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> MINERAL_EXTRACTING = register(
             MekUtRecipeTypes.NAME_MINERAL_EXTRACTING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
+
+    public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToChemicalRecipe, SingleItem<ItemStackToChemicalRecipe>> SCULK_EXTRACTING = register(
+            MekUtRecipeTypes.NAME_SCULK_EXTRACTING,
+            recipeType -> new SingleItem<>(recipeType, ItemStackToChemicalRecipe::getInput));
 
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToDoubleItemStackRecipe, SingleItem<ItemStackToDoubleItemStackRecipe>> SHEARING = register(
             MekUtRecipeTypes.NAME_SHEARING,

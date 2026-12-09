@@ -1,0 +1,23 @@
+{
+  "type": "mekut:life_synthesizing",
+  "extra_input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "minecraft:soul_sand"
+      },
+      {
+        "item": "minecraft:soul_soil"
+      }
+    ],
+    "count": 4
+  },
+  "input": {
+    "count": 3,
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:wither"
+  }
+}

@@ -88,6 +88,7 @@ public class MekUtItemModelProvider extends ItemModelProvider {
                 MekUtItems.WITHER_SKELETON,
                 MekUtItems.BABY_WITHER_SKELETON,
                 MekUtItems.BLAZE,
+                MekUtItems.WITHER,
         }).forEach(this::mobItem);
         MekUtItems.SHEEPS.values().forEach(this::mobItem);
         MekUtItems.BABY_SHEEPS.values().forEach(this::mobItem);

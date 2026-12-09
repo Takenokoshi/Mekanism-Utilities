@@ -1,0 +1,28 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/machine/feeding_chamber/front",
+		"1": "mekut:block/machine/feeding_chamber/back",
+		"2": "mekut:block/machine/feeding_chamber/left",
+		"3": "mekut:block/machine/feeding_chamber/right",
+		"4": "mekut:block/machine/feeding_chamber/top",
+		"5": "mekut:block/machine/feeding_chamber/bottom",
+		"particle": "mekut:block/machine/feeding_chamber/front"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#4"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#5"}
+			}
+		}
+	]
+}

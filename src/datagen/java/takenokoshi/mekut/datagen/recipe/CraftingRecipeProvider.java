@@ -49,7 +49,7 @@ public class CraftingRecipeProvider {
                 .define('S', MekanismBlocks.COMBINER)
                 .define('C', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
                 .define('A', MekUtItems.ORANGE_ALLOY)
-                .define('B', Tags.Items.BUCKETS_MILK)
+                .define('B', Tags.Items.NETHER_STARS)
                 .pattern("ACA")
                 .pattern("BSB")
                 .pattern("ACA")

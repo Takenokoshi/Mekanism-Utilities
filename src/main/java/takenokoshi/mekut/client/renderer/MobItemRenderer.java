@@ -123,6 +123,8 @@ public class MobItemRenderer extends BlockEntityWithoutLevelRenderer {
                 new MobItemDefinition(AdditionsEntityTypes.BABY_WITHER_SKELETON.value(), true, DyeColor.BLACK, false));
         mobItemMap.put(MekUtItems.BLAZE.value(),
                 new MobItemDefinition(EntityType.BLAZE, false, DyeColor.ORANGE, false));
+        mobItemMap.put(MekUtItems.WITHER.value(),
+                new MobItemDefinition(EntityType.WITHER, false, DyeColor.BLACK, false));
     }
 
     @Override

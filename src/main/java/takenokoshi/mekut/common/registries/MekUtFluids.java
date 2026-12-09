@@ -12,5 +12,5 @@ public class MekUtFluids {
             "glowstone_solvent", props -> props.texture(
                     ResourceLocation.withDefaultNamespace("block/lava_still"),
                     ResourceLocation.withDefaultNamespace("block/lava_flow"))
-                    .tint(0xFFBC5E));
+                    .tint(0x80FFBC5E));
 }

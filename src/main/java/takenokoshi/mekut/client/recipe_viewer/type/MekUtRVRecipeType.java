@@ -1,5 +1,6 @@
 package takenokoshi.mekut.client.recipe_viewer.type;
 
+import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.client.recipe_viewer.type.RVRecipeTypeWrapper;
@@ -51,6 +52,11 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.MINERAL_EXTRACTING, ItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
             MekUtMachines.MINERAL_EXTRACTOR);
+
+    public static final RVRecipeTypeWrapper<?, ItemStackToChemicalRecipe, ?> SCULK_EXTRACTING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.SCULK_EXTRACTING, ItemStackToChemicalRecipe.class,
+            -28, -16, 144, 54,
+            MekUtMachines.SCULK_EXTRACTOR);
 
     public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> SHEARING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SHEARING, ItemStackToDoubleItemStackRecipe.class,

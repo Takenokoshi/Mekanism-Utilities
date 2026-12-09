@@ -67,7 +67,12 @@ public abstract class TileEntityItemStackItemStackToItemStackMachine
 
     protected TileEntityItemStackItemStackToItemStackMachine(Holder<Block> blockProvider, BlockPos pos,
             BlockState state) {
-        super(blockProvider, pos, state, TRACKED_ERROR_TYPES, BASE_TICKS_REQUIRED);
+        this(blockProvider, pos, state, BASE_TICKS_REQUIRED);
+    }
+
+    protected TileEntityItemStackItemStackToItemStackMachine(Holder<Block> blockProvider, BlockPos pos,
+            BlockState state, int baseTicksRequired) {
+        super(blockProvider, pos, state, TRACKED_ERROR_TYPES, baseTicksRequired);
         configComponent.setupItemIOExtraConfig(mainInputSlot, outputSlot, extraInputSlot, energySlot);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
 

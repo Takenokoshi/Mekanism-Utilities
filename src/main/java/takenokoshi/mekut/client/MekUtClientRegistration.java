@@ -5,27 +5,42 @@ import java.util.List;
 
 import mekanism.client.ClientRegistrationUtil;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackItemStackToItemStackMachine;
+import takenokoshi.mekal.client.gui.machine.GuiItemStackToChemicalMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tile.machine.*;
 
-@EventBusSubscriber(modid = MekUt.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = MekUt.MODID, value = { Dist.CLIENT })
 public class MekUtClientRegistration {
+
+    @SubscribeEvent
+    public static void init(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (Holder<Fluid> fluid : MekUtFluids.FLUIDS.getFluidEntries()) {
+                ItemBlockRenderTypes.setRenderLayer(fluid.value(), RenderType.translucent());
+            }
+        });
+    }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
@@ -43,6 +58,8 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.LIFE_SYNTHESIZER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityLifeSynthesizer, MekanismTileContainer<TileEntityLifeSynthesizer>>::new);
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.MINERAL_EXTRACTOR.getContainer());
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SCULK_EXTRACTOR.getContainer(),
+                GuiItemStackToChemicalMachine<TileEntitySculkExtractor, MekanismTileContainer<TileEntitySculkExtractor>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SHEARING_MACHINE.getContainer(),
                 GuiItemStackToDoubleItemStackMachine<TileEntityShearingMachine, MekanismTileContainer<TileEntityShearingMachine>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SPAWNING_CHAMBER.getContainer(),
@@ -56,6 +73,7 @@ public class MekUtClientRegistration {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new MobItemClientExtensions(), getMobItems());
+        ClientRegistrationUtil.registerFluidExtensions(event, MekUtFluids.FLUIDS);
     }
 
     private static Item[] getMobItems() {
@@ -96,6 +114,7 @@ public class MekUtClientRegistration {
         items.add(MekUtItems.WITHER_SKELETON.value());
         items.add(MekUtItems.BABY_WITHER_SKELETON.value());
         items.add(MekUtItems.BLAZE.value());
+        items.add(MekUtItems.WITHER.value());
         return items.toArray(Item[]::new);
     }
 }

@@ -37,5 +37,10 @@ public class ChemicalConversionRecipeProvider {
                         IngredientCreatorAccess.item().from(MekUtItems.ENRICHED_EMERALD, 1),
                         MekUtChemicals.EMERALD.asStack(80L))
                 .build(recipeOutput, MekUt.rl("chemical_conversion/emerald/from_enriched"));
+        ItemStackToChemicalRecipeBuilder
+                .chemicalConversion(
+                        IngredientCreatorAccess.item().from(Items.SCULK, 1),
+                        MekUtChemicals.SCULK.asStack(10L))
+                .build(recipeOutput, MekUt.rl("chemical_conversion/sculk"));
     }
 }

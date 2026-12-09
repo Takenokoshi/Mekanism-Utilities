@@ -64,6 +64,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
 
         addChemical(MekUtChemicals.GLOWSTONE, "グロウストーン");
         addChemical(MekUtChemicals.EMERALD, "エメラルド");
+        addChemical(MekUtChemicals.SCULK, "スカルク");
         addChemical(MekUtChemicals.GLOWSTONE_SOLVENT, "グロウストーン溶媒");
         addChemical(MekUtChemicals.SPENT_GLOWSTONE_SOLVENT, "使用済グロウストーン溶媒");
 

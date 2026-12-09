@@ -1,0 +1,67 @@
+{
+  "type": "mekut:sculk_extracting",
+  "input": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "mekut:creeper"
+      },
+      {
+        "item": "mekut:baby_creeper"
+      },
+      {
+        "item": "mekut:charged_creeper"
+      },
+      {
+        "item": "mekut:charged_baby_creeper"
+      },
+      {
+        "item": "mekut:enderman"
+      },
+      {
+        "item": "mekut:baby_enderman"
+      },
+      {
+        "item": "mekut:shulker"
+      },
+      {
+        "item": "mekut:zombified_piglin"
+      },
+      {
+        "item": "mekut:baby_zombified_piglin"
+      },
+      {
+        "item": "mekut:elder_guardian"
+      },
+      {
+        "item": "mekut:guardian"
+      },
+      {
+        "item": "mekut:zombie"
+      },
+      {
+        "item": "mekut:baby_zombie"
+      },
+      {
+        "item": "mekut:skeleton"
+      },
+      {
+        "item": "mekut:baby_skeleton"
+      },
+      {
+        "item": "mekut:wither_skeleton"
+      },
+      {
+        "item": "mekut:baby_wither_skeleton"
+      },
+      {
+        "item": "mekut:blaze"
+      }
+    ],
+    "count": 1
+  },
+  "output": {
+    "amount": 50,
+    "id": "mekut:sculk"
+  }
+}

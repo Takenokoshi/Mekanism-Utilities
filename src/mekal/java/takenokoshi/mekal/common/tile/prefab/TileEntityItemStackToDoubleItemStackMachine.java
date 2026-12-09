@@ -56,7 +56,11 @@ public abstract class TileEntityItemStackToDoubleItemStackMachine
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
 
     protected TileEntityItemStackToDoubleItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
-        super(blockProvider, pos, state, TRACKED_ERROR_TYPES, TileEntityPrecisionSawmill.BASE_TICKS_REQUIRED);
+        this(blockProvider, pos, state, TileEntityPrecisionSawmill.BASE_TICKS_REQUIRED);
+    }
+
+    protected TileEntityItemStackToDoubleItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,int baseTicksRequired) {
+        super(blockProvider, pos, state, TRACKED_ERROR_TYPES, baseTicksRequired);
         configComponent.setupItemIOConfig(Collections.singletonList(inputSlot),
                 List.of(outputSlot, secondaryOutputSlot), energySlot, false);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
