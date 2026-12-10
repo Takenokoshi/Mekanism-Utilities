@@ -16,18 +16,22 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import takenokoshi.mekal.client.gui.factory.GuiItemStackToItemStackFactory;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackItemStackToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToChemicalMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
+import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
+import takenokoshi.mekut.common.tier.MekUtFactoryTier;
+import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
 import takenokoshi.mekut.common.tile.machine.*;
 
 @EventBusSubscriber(modid = MekUt.MODID, value = { Dist.CLIENT })
@@ -68,6 +72,11 @@ public class MekUtClientRegistration {
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
                 GuiSubMaterialConverter::new);
+
+        for (MekUtFactoryTier tier : MekUtFactoryTier.values()) {
+            ClientRegistrationUtil.registerScreen(event, MekUtMachines.CHARGING_FACTORIES.get(tier).getContainer(),
+                    GuiItemStackToItemStackFactory<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>>::new);
+        }
     }
 
     @SubscribeEvent

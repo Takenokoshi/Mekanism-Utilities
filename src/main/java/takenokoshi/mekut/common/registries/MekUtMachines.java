@@ -1,5 +1,9 @@
 package takenokoshi.mekut.common.registries;
 
+import java.util.EnumMap;
+import java.util.Map;
+
+import mekanism.common.MekanismLang;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
@@ -15,12 +19,16 @@ import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
+import takenokoshi.mekal.common.registration.GuiSizedMachineRegistryObject;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
 import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
+import takenokoshi.mekal.common.util.MekALMathUtils;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
+import takenokoshi.mekut.common.tier.MekUtFactoryTier;
+import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityChargingMachine;
@@ -205,5 +213,27 @@ public class MekUtMachines {
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                         .addBasic(TileEntitySubMaterialConverter.MAX_CHEMICAL)
                         .build());
+    }
+
+    public static final Map<MekUtFactoryTier, GuiSizedMachineRegistryObject<TileEntityChargingFactory>> CHARGING_FACTORIES = new EnumMap<>(
+            MekUtFactoryTier.class);
+
+    static {
+        for (MekUtFactoryTier tier : MekUtFactoryTier.values()) {
+            CHARGING_FACTORIES.put(tier, MACHINES
+                    .registerGuiSized(tier.name + "_charging_factory",
+                            AttachedSideConfig.ELECTRIC_MACHINE,
+                            TileEntityChargingFactory::new,
+                            TileEntityChargingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper
+                            .addAttachmentOnlyContainersItemToItemFactory(holder, tier.processes))
+                    .with(tier.attribute())
+                    .withSound(MekanismSounds.SPS)
+                    .withEnergyConfig(MekanismConfig.usage.chemicalInjectionChamber,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
+                                    tier.processes))
+                    .with(AttributeSideConfig.ELECTRIC_MACHINE));
+        }
     }
 }

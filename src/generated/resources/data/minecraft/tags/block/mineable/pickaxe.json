@@ -12,6 +12,10 @@
     "mekut:shearing_machine",
     "mekut:spawning_chamber",
     "mekut:squeezer",
-    "mekut:submaterial_converter"
+    "mekut:submaterial_converter",
+    "mekut:basic_standard_charging_factory",
+    "mekut:advanced_extended_charging_factory",
+    "mekut:elite_precision_charging_factory",
+    "mekut:ultimate_multilayer_charging_factory"
   ]
 }
