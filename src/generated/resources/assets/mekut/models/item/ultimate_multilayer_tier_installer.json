@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mekut:item/ultimate_multilayer_tier_installer"
+  }
+}

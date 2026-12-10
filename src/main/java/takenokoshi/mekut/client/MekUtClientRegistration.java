@@ -30,7 +30,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
-import takenokoshi.mekut.common.tier.MekUtFactoryTier;
+import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
 import takenokoshi.mekut.common.tile.machine.*;
 
@@ -73,7 +73,7 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
                 GuiSubMaterialConverter::new);
 
-        for (MekUtFactoryTier tier : MekUtFactoryTier.values()) {
+        for (MekUtTier tier : MekUtTier.values()) {
             ClientRegistrationUtil.registerScreen(event, MekUtMachines.CHARGING_FACTORIES.get(tier).getContainer(),
                     GuiItemStackToItemStackFactory<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>>::new);
         }

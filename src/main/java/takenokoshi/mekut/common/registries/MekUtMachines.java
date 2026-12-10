@@ -8,6 +8,7 @@ import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
+import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeSideConfig;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.config.MekanismConfig;
@@ -27,7 +28,7 @@ import takenokoshi.mekal.common.util.MekALMathUtils;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
-import takenokoshi.mekut.common.tier.MekUtFactoryTier;
+import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
@@ -215,11 +216,11 @@ public class MekUtMachines {
                         .build());
     }
 
-    public static final Map<MekUtFactoryTier, GuiSizedMachineRegistryObject<TileEntityChargingFactory>> CHARGING_FACTORIES = new EnumMap<>(
-            MekUtFactoryTier.class);
+    public static final Map<MekUtTier, GuiSizedMachineRegistryObject<TileEntityChargingFactory>> CHARGING_FACTORIES = new EnumMap<>(
+            MekUtTier.class);
 
     static {
-        for (MekUtFactoryTier tier : MekUtFactoryTier.values()) {
+        for (MekUtTier tier : MekUtTier.values()) {
             CHARGING_FACTORIES.put(tier, MACHINES
                     .registerGuiSized(tier.name + "_charging_factory",
                             AttachedSideConfig.ELECTRIC_MACHINE,
@@ -227,13 +228,16 @@ public class MekUtMachines {
                             TileEntityChargingFactory.class,
                             MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
-                            .addAttachmentOnlyContainersItemToItemFactory(holder, tier.processes))
-                    .with(tier.attribute())
+                            .addAttachmentOnlyContainersItemToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.SPS)
                     .withEnergyConfig(MekanismConfig.usage.chemicalInjectionChamber,
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
-                                    tier.processes))
-                    .with(AttributeSideConfig.ELECTRIC_MACHINE));
+                                    tier.factoryProcesses))
+                    .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
+            if (tier != MekUtTier.ULTIMATE_MULTILAYER) {
+                CHARGING_FACTORIES.get(tier).with(MekUtTier.createAttributeUpgradeable(tier, CHARGING_FACTORIES));
+            }
         }
+        CHARGING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, CHARGING_FACTORIES));
     }
 }

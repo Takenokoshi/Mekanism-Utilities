@@ -31,6 +31,7 @@ import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.ItemRecipeLookupHandler;
 import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
+import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.prefab.TileEntityElectricMachine;
 import mekanism.common.upgrade.IUpgradeData;
@@ -185,6 +186,29 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
     public IUpgradeData getUpgradeData(Provider provider) {
         return new MachineUpgradeData(provider, redstone, getControlType(), energyContainer, progress, energySlot,
                 List.of(inputSlots), List.of(outputSlots), sorting, getComponents());
+    }
+
+    @Override
+    public void parseUpgradeData(Provider provider, @NotNull IUpgradeData updradeData) {
+        if (!(updradeData instanceof MachineUpgradeData data)) {
+            super.parseUpgradeData(provider, updradeData);
+            return;
+        }
+        redstone = data.redstone;
+        setControlType(data.controlType);
+        getEnergyContainer().setEnergy(data.energyContainer.getEnergy());
+        sorting = data.sorting;
+        energySlot.deserializeNBT(provider, data.energySlot.serializeNBT(provider));
+        System.arraycopy(data.progress, 0, progress, 0, data.progress.length);
+        for (int i = 0; i < data.inputSlots.size(); i++) {
+            inputSlots[i].deserializeNBT(provider, data.inputSlots.get(i).serializeNBT(provider));
+        }
+        for (int i = 0; i < data.outputSlots.size(); i++) {
+            outputSlots[i].setStack(data.outputSlots.get(i).getStack());
+        }
+        for (ITileComponent component : getComponents()) {
+            component.read(data.components, provider);
+        }
     }
 
     @Override

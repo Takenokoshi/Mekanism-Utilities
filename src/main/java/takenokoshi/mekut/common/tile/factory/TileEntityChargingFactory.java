@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.common.tile.factory.TileEntityMekALItemStackToItemStackFactory;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
-import takenokoshi.mekut.common.tier.MekUtFactoryTier;
+import takenokoshi.mekut.common.tier.MekUtTier;
 
 public class TileEntityChargingFactory extends TileEntityMekALItemStackToItemStackFactory {
 
@@ -24,7 +24,7 @@ public class TileEntityChargingFactory extends TileEntityMekALItemStackToItemSta
 
     @Override
     protected int getInitialProcesses() {
-        return Attribute.get(getBlockHolder(), MekUtFactoryTier.AttributeMekUtFactoryTier.class).tier().processes;
+        return Attribute.get(getBlockHolder(), MekUtTier.AttributeMekUtTier.class).tier().factoryProcesses;
     }
 
     @Override

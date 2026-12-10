@@ -5,6 +5,7 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import mekanism.api.Upgrade;
@@ -47,11 +48,12 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** レジストリ易化のためのラッパー */
 public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends BlockTileModel<BE, Machine<BE>>, CONTAINER extends MekanismTileContainer<BE>, ITEM extends BlockItem, T extends MachineRegistryObject<BE, BLOCK, CONTAINER, ITEM, T>>
-        implements INamedEntry, ItemLike, IHasTextComponent, IHasTranslationKey {
+        implements INamedEntry, ItemLike, IHasTextComponent, IHasTranslationKey, Supplier<Block> {
 
     private final BlockRegistryObject<BLOCK, ITEM> blockRegistryObject;
     private final TileEntityTypeRegistryObject<BE> tileRegistryObject;
@@ -136,6 +138,11 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
 
     public BlockRegistryObject<BLOCK, ITEM> getBlock() {
         return blockRegistryObject;
+    }
+
+    @Override
+    public BLOCK get() {
+        return blockRegistryObject.get();
     }
 
     public TileEntityTypeRegistryObject<BE> getTile() {

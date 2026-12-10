@@ -3,7 +3,7 @@
     "package": "takenokoshi.mekut.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "RecipeManagerMixin"
+        "minecraft.RecipeManagerMixin"
     ],
     "injectors": {
         "defaultRequire": 1

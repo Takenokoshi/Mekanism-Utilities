@@ -8,6 +8,8 @@ import mekanism.common.registration.impl.ItemRegistryObject;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.item.ItemMekUtTierInstaller;
+import takenokoshi.mekut.common.tier.MekUtTier;
 
 public class MekUtItems {
     public static final ItemDeferredRegister ITEMS = new ItemDeferredRegister(MekUt.MODID);
@@ -20,6 +22,27 @@ public class MekUtItems {
             .register("precision_control_circuit", EnumColor.BRIGHT_GREEN);
     public static final ItemRegistryObject<Item> MULTILAYER_CONTROL_CIRCUIT = ITEMS
             .register("multilayer_control_circuit", EnumColor.ORANGE);
+
+    public static final ItemRegistryObject<ItemMekUtTierInstaller> BASIC_STANDARD_TIER_INSTALLER = ITEMS
+            .registerItem(
+                    "basic_standard_tier_installer",
+                    props -> new ItemMekUtTierInstaller(props, null, MekUtTier.BASIC_STANDARD));
+    public static final ItemRegistryObject<ItemMekUtTierInstaller> ADVANCED_EXTENDED_TIER_INSTALLER = ITEMS
+            .registerItem(
+                    "advanced_extended_tier_installer",
+                    props -> new ItemMekUtTierInstaller(props, MekUtTier.BASIC_STANDARD, MekUtTier.ADVANCED_EXTENDED));
+    public static final ItemRegistryObject<ItemMekUtTierInstaller> ELITE_PRECISION_TIER_INSTALLER = ITEMS
+            .registerItem(
+                    "elite_precision_tier_installer",
+                    props -> new ItemMekUtTierInstaller(props, MekUtTier.ADVANCED_EXTENDED, MekUtTier.ELITE_PRECISION));
+    public static final ItemRegistryObject<ItemMekUtTierInstaller> ULTIMATE_MULTILAYER_TIER_INSTALLER = ITEMS
+            .registerItem(
+                    "ultimate_multilayer_tier_installer",
+                    props -> new ItemMekUtTierInstaller(props, MekUtTier.ELITE_PRECISION, MekUtTier.ULTIMATE_MULTILAYER));
+    public static final ItemRegistryObject<ItemMekUtTierInstaller> ULTIMATE_MULTILAYER_DIRECT_INSTALLER = ITEMS
+            .registerItem(
+                    "ultimate_multilayer_direct_installer",
+                    props -> new ItemMekUtTierInstaller(props, null, MekUtTier.ULTIMATE_MULTILAYER));
 
     public static final ItemRegistryObject<Item> ENRICHED_GLOWSTONE = ITEMS.register("enriched_glowstone");
     public static final ItemRegistryObject<Item> ENRICHED_EMERALD = ITEMS.register("enriched_emerald");

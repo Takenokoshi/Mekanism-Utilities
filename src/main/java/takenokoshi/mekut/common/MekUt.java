@@ -1,5 +1,9 @@
 package takenokoshi.mekut.common;
 
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
 import mekanism.common.Mekanism;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.EventPriority;
@@ -24,6 +28,8 @@ import takenokoshi.mekut.common.registries.MekUtRecipeSerializersInternal;
 @Mod(value = MekUt.MODID)
 public class MekUt {
     public static final String MODID = "mekut";
+
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     private RecipeTypeReloadListener recipeCacheManager;
 

@@ -1,4 +1,4 @@
-package takenokoshi.mekut.mixin;
+package takenokoshi.mekut.mixin.minecraft;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

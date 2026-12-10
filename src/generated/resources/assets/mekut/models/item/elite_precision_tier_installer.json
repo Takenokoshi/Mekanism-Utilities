@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mekut:item/elite_precision_tier_installer"
+  }
+}
