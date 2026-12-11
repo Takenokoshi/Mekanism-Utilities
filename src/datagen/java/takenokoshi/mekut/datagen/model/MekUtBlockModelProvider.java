@@ -1,5 +1,7 @@
 package takenokoshi.mekut.datagen.model;
 
+import java.util.Map;
+
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -7,10 +9,15 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
+import takenokoshi.mekal.datagen.model.CompositeModelAdvancedBuilder;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
+import takenokoshi.mekut.common.tier.MekUtTier;
 
 public class MekUtBlockModelProvider extends BlockStateProvider {
+
+    private static final String PARTICLE = "particle";
 
     public MekUtBlockModelProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, MekUt.MODID, exFileHelper);
@@ -31,6 +38,10 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         basicMachine(MekUtMachines.SPAWNING_CHAMBER, "block/machine/spawning_chamber");
         basicMachine(MekUtMachines.SQUEEZER, "block/machine/squeezer");
         basicMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "block/machine/submaterial_converter");
+
+        for (MekUtFactoryType<?, ?> factoryType : MekUtFactoryType.values()) {
+            factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");
+        }
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
@@ -45,6 +56,27 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 });
         simpleBlockItem(machineRegistryObject.getBlock().value(),
                 models().getExistingFile(MekUt.rl(path)));
+    }
+
+    private void factory(Map<MekUtTier, ? extends MachineRegistryObject<?, ?, ?, ?, ?>> factoryMap, String name) {
+        factoryMap.forEach((tier, machineRegistryObject) -> {
+            var model = models().getBuilder("block/factory/" + name + "/" + tier.name)
+                    .texture(PARTICLE, modLoc("block/factory/" + name + "/bottom"))
+                    .customLoader(CompositeModelAdvancedBuilder::begin)
+                    .existingChild("base", modLoc("block/factory/" + name + "/base"))
+                    .existingChild("led", modLoc("block/factory/led/" + tier.name))
+                    .itemRenderOrder("base", "led")
+                    .block()
+                    .end();
+            getVariantBuilder(machineRegistryObject.getBlock().value()).forAllStates(state -> {
+                Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                return ConfiguredModel.builder()
+                        .modelFile(model)
+                        .rotationY(((int) facing.toYRot() + 180) % 360)
+                        .build();
+            });
+            simpleBlockItem(machineRegistryObject.getBlock().value(), model);
+        });
     }
 
 }

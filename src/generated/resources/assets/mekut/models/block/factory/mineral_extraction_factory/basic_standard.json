@@ -1,0 +1,19 @@
+{
+  "parent": "block/block",
+  "children": {
+    "base": {
+      "parent": "mekut:block/factory/mineral_extraction_factory/base"
+    },
+    "led": {
+      "parent": "mekut:block/factory/led/basic_standard"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "led"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekut:block/factory/mineral_extraction_factory/bottom"
+  }
+}

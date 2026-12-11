@@ -27,11 +27,13 @@ import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
 import takenokoshi.mekut.common.tile.machine.*;
 
 @EventBusSubscriber(modid = MekUt.MODID, value = { Dist.CLIENT })
@@ -74,8 +76,10 @@ public class MekUtClientRegistration {
                 GuiSubMaterialConverter::new);
 
         for (MekUtTier tier : MekUtTier.values()) {
-            ClientRegistrationUtil.registerScreen(event, MekUtMachines.CHARGING_FACTORIES.get(tier).getContainer(),
+            ClientRegistrationUtil.registerScreen(event, MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING,tier).getContainer(),
                     GuiItemStackToItemStackFactory<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event, MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION,tier).getContainer(),
+                    GuiItemStackToItemStackFactory<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>>::new);
         }
     }
 

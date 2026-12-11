@@ -62,11 +62,16 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
     protected final IOutputHandler<ItemStack>[] outputHandlers;
     protected final int[] inputRequiredPerRecipe;
 
-    @SuppressWarnings("unchecked")
     public TileEntityMekALItemStackToItemStackFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
+        this(blockProvider, pos, state, TileEntityElectricMachine.BASE_TICKS_REQUIRED);
+    }
+
+    @SuppressWarnings("unchecked")
+    public TileEntityMekALItemStackToItemStackFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state,
+            int baseTicksRequired) {
         super(blockProvider, pos, state,
                 TRACKED_ERROR_TYPES, GLOBAL_ERROR_TYPES,
-                TileEntityElectricMachine.BASE_TICKS_REQUIRED);
+                baseTicksRequired);
         configComponent.setupItemIOConfig(List.of(inputSlots), List.of(outputSlots), energySlot, false);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         ejectorComponent = new TileComponentEjector(this);

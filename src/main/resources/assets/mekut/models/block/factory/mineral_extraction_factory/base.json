@@ -1,0 +1,55 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/factory/mineral_extraction_factory/front",
+		"1": "mekut:block/factory/mineral_extraction_factory/bottom",
+		"2": "mekut:block/factory/mineral_extraction_factory/left",
+		"3": "mekut:block/factory/mineral_extraction_factory/top",
+		"4": "mekut:block/factory/mineral_extraction_factory/right",
+		"5": "mekut:block/factory/mineral_extraction_factory/back",
+		"particle": "mekut:block/factory/mineral_extraction_factory/front"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 15, 16],
+			"faces": {
+				"north": {"uv": [0, 1, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 1, 16, 16], "texture": "#4"},
+				"south": {"uv": [0, 1, 16, 16], "texture": "#5"},
+				"west": {"uv": [0, 1, 16, 16], "texture": "#2"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"from": [0, 15, 1],
+			"to": [16, 16, 16],
+			"faces": {
+				"east": {"uv": [0, 0, 15, 1], "texture": "#4"},
+				"south": {"uv": [0, 0, 16, 1], "texture": "#5"},
+				"west": {"uv": [1, 0, 16, 1], "texture": "#2"},
+				"up": {"uv": [0, 1, 16, 16], "texture": "#3"}
+			}
+		},
+		{
+			"from": [0, 15, 0],
+			"to": [5, 16, 1],
+			"faces": {
+				"north": {"uv": [11, 0, 16, 1], "texture": "#0"},
+				"west": {"uv": [0, 0, 1, 1], "texture": "#2"},
+				"up": {"uv": [0, 0, 5, 1], "texture": "#3"}
+			}
+		},
+		{
+			"from": [11, 15, 0],
+			"to": [16, 16, 1],
+			"faces": {
+				"north": {"uv": [0, 0, 5, 1], "texture": "#0"},
+				"east": {"uv": [15, 0, 16, 1], "texture": "#4"},
+				"up": {"uv": [11, 0, 16, 1], "texture": "#3"}
+			}
+		}
+	]
+}

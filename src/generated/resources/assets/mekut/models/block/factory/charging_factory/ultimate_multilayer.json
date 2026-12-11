@@ -1,0 +1,19 @@
+{
+  "parent": "block/block",
+  "children": {
+    "base": {
+      "parent": "mekut:block/factory/charging_factory/base"
+    },
+    "led": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "led"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekut:block/factory/charging_factory/bottom"
+  }
+}

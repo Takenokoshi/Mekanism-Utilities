@@ -1,8 +1,5 @@
 package takenokoshi.mekut.common.registries;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import mekanism.common.MekanismLang;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
@@ -20,7 +17,6 @@ import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
-import takenokoshi.mekal.common.registration.GuiSizedMachineRegistryObject;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
 import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
@@ -28,8 +24,10 @@ import takenokoshi.mekal.common.util.MekALMathUtils;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
+import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityChargingMachine;
@@ -216,12 +214,12 @@ public class MekUtMachines {
                         .build());
     }
 
-    public static final Map<MekUtTier, GuiSizedMachineRegistryObject<TileEntityChargingFactory>> CHARGING_FACTORIES = new EnumMap<>(
+    public static final MekUtFactoryRegistryTable<MekUtTier> FACTORIES = new MekUtFactoryRegistryTable<>(
             MekUtTier.class);
 
     static {
         for (MekUtTier tier : MekUtTier.values()) {
-            CHARGING_FACTORIES.put(tier, MACHINES
+            FACTORIES.put(MekUtFactoryType.CHARGING, tier, MACHINES
                     .registerGuiSized(tier.name + "_charging_factory",
                             AttachedSideConfig.ELECTRIC_MACHINE,
                             TileEntityChargingFactory::new,
@@ -234,10 +232,26 @@ public class MekUtMachines {
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
                                     tier.factoryProcesses))
                     .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
+            FACTORIES.put(MekUtFactoryType.MINERAL_EXTRACTION, tier, MACHINES
+                    .registerGuiSized(tier.name + "_mineral_extraction_factory",
+                            AttachedSideConfig.ELECTRIC_MACHINE,
+                            TileEntityMineralExtractionFactory::new,
+                            TileEntityMineralExtractionFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper
+                            .addAttachmentOnlyContainersItemToItemFactory(holder, tier.factoryProcesses))
+                    .withSound(MekanismSounds.SPS)
+                    .withEnergyConfig(MekanismConfig.usage.chemicalInjectionChamber,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
+                                    tier.factoryProcesses))
+                    .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
             if (tier != MekUtTier.ULTIMATE_MULTILAYER) {
-                CHARGING_FACTORIES.get(tier).with(MekUtTier.createAttributeUpgradeable(tier, CHARGING_FACTORIES));
+                for (MekUtFactoryType<?, ?> type : MekUtFactoryType.values()) {
+                    FACTORIES.get(type, tier).with(MekUtTier.createAttributeUpgradeable(tier, FACTORIES.getMap(type)));
+                }
             }
         }
-        CHARGING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, CHARGING_FACTORIES));
+        CHARGING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.CHARGING)));
+        MINERAL_EXTRACTOR.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.MINERAL_EXTRACTION)));
     }
 }

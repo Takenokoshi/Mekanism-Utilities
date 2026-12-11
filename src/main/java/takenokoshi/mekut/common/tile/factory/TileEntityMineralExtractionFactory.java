@@ -16,9 +16,9 @@ import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.tier.MekUtTier;
 
-public class TileEntityMineralExtractingFactory extends TileEntityMekALItemStackToItemStackFactory {
+public class TileEntityMineralExtractionFactory extends TileEntityMekALItemStackToItemStackFactory {
 
-    public TileEntityMineralExtractingFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
+    public TileEntityMineralExtractionFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state);
     }
 
