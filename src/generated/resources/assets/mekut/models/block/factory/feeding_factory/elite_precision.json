@@ -1,0 +1,19 @@
+{
+  "parent": "block/block",
+  "children": {
+    "base": {
+      "parent": "mekut:block/factory/feeding_factory/base"
+    },
+    "led": {
+      "parent": "mekut:block/factory/led/elite_precision"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "led"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekut:block/factory/feeding_factory/bottom"
+  }
+}

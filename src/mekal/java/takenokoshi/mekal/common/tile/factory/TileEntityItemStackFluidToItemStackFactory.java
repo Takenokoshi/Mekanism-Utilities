@@ -22,10 +22,7 @@ import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import mekanism.api.recipes.outputs.OutputHelper;
-import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.fluid.BasicFluidTank;
-import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
-import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.capabilities.holder.fluid.FluidTankHelper;
 import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
@@ -83,7 +80,6 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
     protected int baseTotalUsage;
     protected final int[] usedSoFar;
 
-    protected MachineEnergyContainer<TileEntityItemStackFluidToItemStackFactory> energyContainer;
     protected IInventorySlot[] inputSlots, outputSlots;
     protected IExtendedFluidTank fluidTank;
     protected EnergyInventorySlot energySlot;
@@ -142,19 +138,6 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
 
     @NotNull
     @Override
-    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
-        EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
-        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, () -> {
-            listener.onContentsChanged();
-            for (FactoryRecipeCacheLookupMonitor<?> cacheLookupMonitor : recipeCacheLookupMonitors) {
-                cacheLookupMonitor.unpause();
-            }
-        }));
-        return builder.build();
-    }
-
-    @NotNull
-    @Override
     protected IFluidTankHolder getInitialFluidTanks(IContentsListener listener) {
         FluidTankHelper builder = FluidTankHelper.forSideWithConfig(this);
         builder.addTank(fluidTank = BasicFluidTank.input(getInitialFluidTankCapacity(),
@@ -186,13 +169,13 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
                     },
                     getXpos(i), 13, i));
         }
-        builder.addSlot(fluidSlot = FluidInventorySlot.fill(fluidTank, listener, BASE_WIDTH + getExtraWidth() + 4, 51));
+        builder.addSlot(fluidSlot = FluidInventorySlot.fill(fluidTank, listener, BASE_WIDTH + getExtraWidth() + 4, 71));
         this.outputSlots = new IInventorySlot[processes];
         for (int i = 0; i < processes; i++) {
             builder.addSlot(outputSlots[i] = createOutputSlot(recipeCacheLookupMonitors[i]::unpause,
                     getXpos(i), 57, i));
         }
-        builder.addSlot(bucketSlot = OutputInventorySlot.at(listener, BASE_WIDTH + getExtraWidth() + 4, 82));
+        builder.addSlot(bucketSlot = OutputInventorySlot.at(listener, BASE_WIDTH + getExtraWidth() + 4, 102));
         builder.addSlot(
                 energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 7, 13));
         return builder.build();
@@ -290,10 +273,6 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
                 baseTotalUsage = MathUtils.clampToInt(MekanismUtils.getBaseUsage(this, baseTicksRequired));
             }
         }
-    }
-
-    public MachineEnergyContainer<TileEntityItemStackFluidToItemStackFactory> getEnergyContainer() {
-        return energyContainer;
     }
 
     public IExtendedFluidTank getFluidTank() {

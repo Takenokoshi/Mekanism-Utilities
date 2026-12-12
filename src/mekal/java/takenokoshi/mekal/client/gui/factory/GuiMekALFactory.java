@@ -14,12 +14,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import takenokoshi.mekal.client.gui.tab.GuiMekALFactorySortingTab;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
-import takenokoshi.mekal.common.tile.factory.TileEntityMekALItemStackToItemStackFactory;
+import takenokoshi.mekal.common.tile.factory.TileEntityMekALFactory;
 
-public class GuiItemStackToItemStackFactory<TILE extends TileEntityMekALItemStackToItemStackFactory, CONTAINER extends MekALDynamicSizedContainer<TILE>>
+public class GuiMekALFactory<TILE extends TileEntityMekALFactory<?>, CONTAINER extends MekALDynamicSizedContainer<TILE>>
         extends GuiConfigurableTile<TILE, CONTAINER> {
 
-    public GuiItemStackToItemStackFactory(CONTAINER container, Inventory inv, Component title) {
+    public GuiMekALFactory(CONTAINER container, Inventory inv, Component title) {
         super(container, inv, title);
         titleLabelY = 4;
         dynamicSlots = true;
@@ -38,7 +38,7 @@ public class GuiItemStackToItemStackFactory<TILE extends TileEntityMekALItemStac
         for (int i = 0; i < tile.processes; i++) {
             int index = i;
             addRenderableWidget(new GuiProgress(() -> tile.getScaledProgress(1, index),
-                    ProgressType.DOWN, this, tile.getXpos(index) + 4, 33))
+                    ProgressType.DOWN, this, tile.getXpos(index) + 4, tile.getProgressHeight()))
                     .recipeViewerCategory(tile)
                     .warning(WarningType.INPUT_DOESNT_PRODUCE_OUTPUT,
                             tile.getWarningCheck(RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT, i));

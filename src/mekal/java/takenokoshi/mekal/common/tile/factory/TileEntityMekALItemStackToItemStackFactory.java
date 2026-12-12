@@ -19,9 +19,6 @@ import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import mekanism.api.recipes.outputs.OutputHelper;
-import mekanism.common.capabilities.energy.MachineEnergyContainer;
-import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
-import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
@@ -30,7 +27,6 @@ import mekanism.common.inventory.slot.OutputInventorySlot;
 import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.ItemRecipeLookupHandler;
-import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
 import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.prefab.TileEntityElectricMachine;
@@ -54,7 +50,6 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
     public static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(RecipeError.NOT_ENOUGH_ENERGY);
 
-    protected MachineEnergyContainer<TileEntityMekALItemStackToItemStackFactory> energyContainer;
     protected IInventorySlot[] inputSlots, outputSlots;
     protected EnergyInventorySlot energySlot;
 
@@ -83,19 +78,6 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
             inputHandlers[i] = InputHelper.getInputHandler(inputSlots[i], RecipeError.NOT_ENOUGH_INPUT);
             outputHandlers[i] = OutputHelper.getOutputHandler(outputSlots[i], RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
         }
-    }
-
-    @NotNull
-    @Override
-    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
-        EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
-        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, () -> {
-            listener.onContentsChanged();
-            for (FactoryRecipeCacheLookupMonitor<ItemStackToItemStackRecipe> cacheLookupMonitor : recipeCacheLookupMonitors) {
-                cacheLookupMonitor.unpause();
-            }
-        }));
-        return builder.build();
     }
 
     @Override
@@ -271,10 +253,6 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
                 emptyLineIndex++;
             }
         }
-    }
-
-    public MachineEnergyContainer<TileEntityMekALItemStackToItemStackFactory> getEnergyContainer() {
-        return energyContainer;
     }
 
 }

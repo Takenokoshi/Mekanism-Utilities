@@ -19,10 +19,7 @@ import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import mekanism.api.recipes.outputs.OutputHelper;
-import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.fluid.BasicFluidTank;
-import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
-import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.capabilities.holder.fluid.FluidTankHelper;
 import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
@@ -32,7 +29,6 @@ import mekanism.common.inventory.slot.OutputInventorySlot;
 import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.FluidRecipeLookupHandler;
-import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
 import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
@@ -63,7 +59,6 @@ public abstract class TileEntityFluidToItemStackFactory
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
     public static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(RecipeError.NOT_ENOUGH_ENERGY);
 
-    protected MachineEnergyContainer<TileEntityFluidToItemStackFactory> energyContainer;
     protected IExtendedFluidTank[] inputTanks;
     protected IInventorySlot[] outputSlots;
     protected EnergyInventorySlot energySlot;
@@ -101,19 +96,6 @@ public abstract class TileEntityFluidToItemStackFactory
             inputHandlers[i] = InputHelper.getInputHandler(inputTanks[i], RecipeError.NOT_ENOUGH_INPUT);
             outputHandlers[i] = OutputHelper.getOutputHandler(outputSlots[i], RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
         }
-    }
-
-    @NotNull
-    @Override
-    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
-        EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
-        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, () -> {
-            listener.onContentsChanged();
-            for (FactoryRecipeCacheLookupMonitor<FluidToItemStackRecipe> cacheLookupMonitor : recipeCacheLookupMonitors) {
-                cacheLookupMonitor.unpause();
-            }
-        }));
-        return builder.build();
     }
 
     @Override
@@ -243,13 +225,14 @@ public abstract class TileEntityFluidToItemStackFactory
         }
     }
 
-    public MachineEnergyContainer<TileEntityFluidToItemStackFactory> getEnergyContainer() {
-        return energyContainer;
-    }
-
     @Override
     public int getExtraHeight() {
         return 10;
+    }
+
+    @Override
+    public int getProgressHeight() {
+        return 43;
     }
 
     @Override

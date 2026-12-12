@@ -10,27 +10,36 @@ import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.tile.base.TileEntityMekanism;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
-import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityHydraulicExtractionFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
+import takenokoshi.mekut.common.tile.factory.*;
 
 public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends MekanismTileContainer<TILE>> {
 
     private static int TYPES = 0;
     private static MekUtFactoryType<?, ?>[] VALUES;
 
+    public static final MekUtFactoryType<TileEntityBreedingFactory, MekALDynamicSizedContainer<TileEntityBreedingFactory>> BREEDING = new MekUtFactoryType<>(
+            "breeding",
+            TileEntityBreedingFactory.class);
     public static final MekUtFactoryType<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>> CHARGING = new MekUtFactoryType<>(
             "charging",
             TileEntityChargingFactory.class);
+    public static final MekUtFactoryType<TileEntityFeedingFactory, MekALDynamicSizedContainer<TileEntityFeedingFactory>> FEEDING = new MekUtFactoryType<>(
+            "feeding",
+            TileEntityFeedingFactory.class);
     public static final MekUtFactoryType<TileEntityFreezingFactory, MekALDynamicSizedContainer<TileEntityFreezingFactory>> FREEZING = new MekUtFactoryType<>(
             "freezing",
             TileEntityFreezingFactory.class);
     public static final MekUtFactoryType<TileEntityHydraulicExtractionFactory, MekALDynamicSizedContainer<TileEntityHydraulicExtractionFactory>> HYDRAULIC_EXTRACTION = new MekUtFactoryType<>(
             "hydraulic_extraction", TileEntityHydraulicExtractionFactory.class);
+    public static final MekUtFactoryType<TileEntityLifeSynthesisFactory, MekALDynamicSizedContainer<TileEntityLifeSynthesisFactory>> LIFE_SYNTHESIS = new MekUtFactoryType<>(
+            "life_synthesis",
+            TileEntityLifeSynthesisFactory.class);
     public static final MekUtFactoryType<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>> MINERAL_EXTRACTION = new MekUtFactoryType<>(
             "mineral_extraction",
             TileEntityMineralExtractionFactory.class);
+    public static final MekUtFactoryType<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>> SPAWNING = new MekUtFactoryType<>(
+            "spawning",
+            TileEntitySpawningFactory.class);
     public final String name;
     public final int ordinal;
     public final Class<TILE> tileClass;

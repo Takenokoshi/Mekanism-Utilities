@@ -156,6 +156,16 @@ public class MachineRegistryHelper {
                         .build());
     }
 
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemItemToItemFactory(
+            ItemRegistryObject<ITEM> itemHolder, int processes) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(processes + 1)
+                        .addOutput(processes)
+                        .addEnergy()
+                        .build());
+    }
+
     public static <ITEM extends Item> void addAttachmentOnlyContainersItemToDoubleItemMachine(
             ItemRegistryObject<ITEM> itemHolder,
             IMekanismRecipeTypeProvider<SingleRecipeInput, ItemStackToDoubleItemStackRecipe, SingleItem<ItemStackToDoubleItemStackRecipe>> recipeType) {

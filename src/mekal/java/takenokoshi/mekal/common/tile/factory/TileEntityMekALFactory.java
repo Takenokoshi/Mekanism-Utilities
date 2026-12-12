@@ -9,11 +9,15 @@ import org.jetbrains.annotations.NotNull;
 
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
+import mekanism.api.IContentsListener;
 import mekanism.api.SerializationConstants;
 import mekanism.api.Upgrade;
 import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.common.block.attribute.Attribute;
+import mekanism.common.capabilities.energy.MachineEnergyContainer;
+import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
+import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.sync.SyncableBoolean;
 import mekanism.common.inventory.container.sync.SyncableInt;
@@ -50,7 +54,7 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
         extends TileEntityConfigurableMachine
         implements IRecipeLookupHandler<RECIPE>, IHasGuiSizeOffset, ISortableFactory {
 
-    public static final int BASE_WIDTH = 176, BASE_HEIGHT = 166;
+    public static final int BASE_WIDTH = 176, BASE_HEIGHT = 166, BASE_PROGRESS_HEIGHT = 33;
 
     protected FactoryRecipeCacheLookupMonitor<RECIPE>[] recipeCacheLookupMonitors;
     protected BooleanSupplier[] recheckAllRecipeErrors;
@@ -67,6 +71,8 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
     protected boolean sorting;
     protected boolean sortingNeeded = true;
     protected long lastUsage = 0L;
+
+    protected MachineEnergyContainer<TileEntityMekALFactory<RECIPE>> energyContainer;
 
     public TileEntityMekALFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             List<RecipeError> errorTypes, Set<RecipeError> globalErrorTypes,
@@ -105,6 +111,19 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
      */
     protected int getInitialProcesses() {
         return Attribute.getTier(getBlockHolder(), FactoryTier.class).processes;
+    }
+
+    @NotNull
+    @Override
+    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
+        EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
+        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, () -> {
+            listener.onContentsChanged();
+            for (FactoryRecipeCacheLookupMonitor<RECIPE> cacheLookupMonitor : recipeCacheLookupMonitors) {
+                cacheLookupMonitor.unpause();
+            }
+        }));
+        return builder.build();
     }
 
     public BooleanSupplier getWarningCheck(RecipeError error, int processIndex) {
@@ -265,6 +284,14 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
         boolean sendUpdatePacket = super.onUpdateServer();
         sortIfNeeded();
         return sendUpdatePacket;
+    }
+
+    public MachineEnergyContainer<TileEntityMekALFactory<RECIPE>> getEnergyContainer() {
+        return energyContainer;
+    }
+
+    public int getProgressHeight(){
+        return BASE_PROGRESS_HEIGHT;
     }
 
     /**
