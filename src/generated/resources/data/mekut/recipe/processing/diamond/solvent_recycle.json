@@ -2,7 +2,7 @@
   "type": "mekanism:washing",
   "chemical_input": {
     "amount": 1,
-    "chemical": "mekut:spent_glostone_solvent"
+    "chemical": "mekut:spent_glowstone_solvent"
   },
   "fluid_input": {
     "amount": 1,

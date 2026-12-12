@@ -2,7 +2,7 @@
   "type": "mekanism:washing",
   "chemical_input": {
     "amount": 1,
-    "chemical": "mekut:dirty_iridium_sulrry"
+    "chemical": "mekut:dirty_iridium_slurry"
   },
   "fluid_input": {
     "amount": 5,
@@ -10,6 +10,6 @@
   },
   "output": {
     "amount": 1,
-    "id": "mekut:clean_iridium_sulrry"
+    "id": "mekut:clean_iridium_slurry"
   }
 }

@@ -79,14 +79,14 @@ public class ItemStackConstantFluidToObjectCachedRecipe<OUTPUT, RECIPE extends I
             if (!tracker.shouldContinueChecking()) {
                 return;
             }
-            itemInputHandler.calculateOperationsCanSupport(tracker, recipeItem);
-            if (!recipeFluid.isEmpty() && tracker.shouldContinueChecking()) {
-                fluidInputHandler.calculateOperationsCanSupport(tracker, recipeFluid, fluidUsageMultiplier);
-            }
-            if (tracker.shouldContinueChecking()) {
-                output = recipe.getOutput(recipeItem, recipeFluid);
-                outputHandler.calculateOperationsCanSupport(tracker, output);
-            }
+        }
+        itemInputHandler.calculateOperationsCanSupport(tracker, recipeItem);
+        if (!recipeFluid.isEmpty() && tracker.shouldContinueChecking()) {
+            fluidInputHandler.calculateOperationsCanSupport(tracker, recipeFluid, fluidUsageMultiplier);
+        }
+        if (tracker.shouldContinueChecking()) {
+            output = recipe.getOutput(recipeItem, recipeFluid);
+            outputHandler.calculateOperationsCanSupport(tracker, output);
         }
 
     }

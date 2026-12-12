@@ -2,7 +2,7 @@
   "type": "mekanism:washing",
   "chemical_input": {
     "amount": 1,
-    "chemical": "mekut:dirty_platinum_sulrry"
+    "chemical": "mekut:dirty_platinum_slurry"
   },
   "fluid_input": {
     "amount": 5,
@@ -10,6 +10,6 @@
   },
   "output": {
     "amount": 1,
-    "id": "mekut:clean_platinum_sulrry"
+    "id": "mekut:clean_platinum_slurry"
   }
 }

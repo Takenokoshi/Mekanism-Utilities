@@ -6,7 +6,7 @@
   },
   "chemical_output": {
     "amount": 2000,
-    "id": "mekut:spent_glostone_solvent"
+    "id": "mekut:spent_glowstone_solvent"
   },
   "duration": 400,
   "fluid_input": {
