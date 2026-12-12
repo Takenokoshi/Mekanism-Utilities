@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import mekanism.api.Action;
 import mekanism.api.IContentsListener;
+import mekanism.api.RelativeSide;
 import mekanism.api.SerializationConstants;
 import mekanism.api.Upgrade;
 import mekanism.api.fluid.IExtendedFluidTank;
@@ -34,13 +35,21 @@ import mekanism.common.inventory.slot.FluidInventorySlot;
 import mekanism.common.inventory.slot.InputInventorySlot;
 import mekanism.common.inventory.slot.OutputInventorySlot;
 import mekanism.common.inventory.warning.WarningTracker.WarningType;
+import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
+import mekanism.common.tile.component.ITileComponent;
+import mekanism.common.tile.component.TileComponentEjector;
+import mekanism.common.tile.component.config.ConfigInfo;
+import mekanism.common.tile.component.config.DataType;
+import mekanism.common.tile.component.config.slot.InventorySlotInfo;
 import mekanism.common.tile.interfaces.IHasDumpButton;
+import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.StatUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +62,7 @@ import takenokoshi.mekal.api.recipes.cache.MekALTwoInputCachedRecipe;
 import takenokoshi.mekal.common.recipe.lookup.ItemFluidRecipeLookupHandler;
 import takenokoshi.mekal.common.recipe.lookup.monitor.ItemStackConstantFluidFactoryRecipeLookupMonitor;
 import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackFluidToItemStackMachine;
+import takenokoshi.mekal.common.upgrade.ItemStackFluidToItemStackMachineUpgradeData;
 import takenokoshi.mekal.common.util.MekALUpgradeUtils;
 
 public abstract class TileEntityItemStackFluidToItemStackFactory
@@ -93,6 +103,15 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
     public TileEntityItemStackFluidToItemStackFactory(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             int baseTicksRequired) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES, GLOBAL_ERROR_TYPES, baseTicksRequired);
+
+        ConfigInfo itemConfig = configComponent.setupItemIOConfig(List.of(inputSlots), List.of(outputSlots), energySlot,
+                false);
+        itemConfig.addSlotInfo(DataType.EXTRA, new InventorySlotInfo(true, true, fluidSlot));
+        itemConfig.setDataType(DataType.EXTRA, RelativeSide.BOTTOM);
+        configComponent.setupInputConfig(TransmissionType.FLUID, fluidTank);
+        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
+        ejectorComponent = new TileComponentEjector(this);
+        ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM);
         usedSoFar = new int[processes];
         if (useStatisticalMechanics()) {
             fluidUsageMultiplier = (usedSoFar, operatingTicks) -> StatUtils.inversePoisson(fluidPerTickMeanMultiplier);
@@ -305,6 +324,40 @@ public abstract class TileEntityItemStackFluidToItemStackFactory
     public void saveAdditional(@NotNull CompoundTag nbtTags, @NotNull HolderLookup.Provider provider) {
         super.saveAdditional(nbtTags, provider);
         nbtTags.putIntArray(SerializationConstants.USED_SO_FAR, Arrays.copyOf(usedSoFar, usedSoFar.length));
+    }
+
+    @Override
+    public IUpgradeData getUpgradeData(Provider provider) {
+        return new ItemStackFluidToItemStackMachineUpgradeData(provider, redstone, getControlType(), energyContainer,
+                progress, usedSoFar, fluidTank, fluidSlot, bucketSlot, energySlot, List.of(inputSlots),
+                List.of(outputSlots), sorting, getComponents());
+    }
+
+    @Override
+    public void parseUpgradeData(Provider provider, @NotNull IUpgradeData upgradeData) {
+        if (upgradeData instanceof ItemStackFluidToItemStackMachineUpgradeData data) {
+            this.redstone = data.redstone;
+            setControlType(data.controlType);
+            getEnergyContainer().setEnergy(data.energyContainer.getEnergy());
+            this.sorting = data.sorting;
+            this.energySlot.deserializeNBT(provider, data.energySlot.serializeNBT(provider));
+            System.arraycopy(data.progress, 0, this.progress, 0, data.progress.length);
+            for (int i = 0; i < data.inputSlots.size(); i++) {
+                inputSlots[i].deserializeNBT(provider, data.inputSlots.get(i).serializeNBT(provider));
+            }
+            for (int i = 0; i < data.outputSlots.size(); i++) {
+                outputSlots[i].setStack(data.outputSlots.get(i).getStack());
+            }
+            this.fluidTank.deserializeNBT(provider, data.stored.serializeNBT(provider));
+            this.fluidSlot.deserializeNBT(provider, data.fluidSlot.serializeNBT(provider));
+            this.bucketSlot.deserializeNBT(provider, data.bucketSlot.serializeNBT(provider));
+            System.arraycopy(data.usedSoFar, 0, this.usedSoFar, 0, data.usedSoFar.length);
+            for (ITileComponent component : getComponents()) {
+                component.read(data.components, provider);
+            }
+        } else {
+            super.parseUpgradeData(provider, upgradeData);
+        }
     }
 
     @Override
