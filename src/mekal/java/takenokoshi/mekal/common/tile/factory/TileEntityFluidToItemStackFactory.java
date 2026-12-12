@@ -143,21 +143,7 @@ public abstract class TileEntityFluidToItemStackFactory
     protected boolean onUpdateServer() {
         boolean sendUpdatePacket = super.onUpdateServer();
         energySlot.fillContainerOrConvert();
-        long prev = energyContainer.getEnergy();
-        for (int i = 0; i < recipeCacheLookupMonitors.length; i++) {
-            if (!recipeCacheLookupMonitors[i].updateAndProcess()) {
-                activeStates[i] = false;
-            }
-        }
-        boolean isActive = false;
-        for (boolean state : activeStates) {
-            if (state) {
-                isActive = true;
-                break;
-            }
-        }
-        setActive(isActive);
-        lastUsage = isActive ? prev - energyContainer.getEnergy() : 0L;
+        monitorsUpdateAndProcess();
         return sendUpdatePacket;
     }
 
@@ -231,7 +217,7 @@ public abstract class TileEntityFluidToItemStackFactory
     }
 
     @Override
-    public int getProgressHeight() {
+    public int getProgressYpos() {
         return 43;
     }
 

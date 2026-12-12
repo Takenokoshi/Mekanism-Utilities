@@ -286,11 +286,29 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
         return sendUpdatePacket;
     }
 
+    protected void monitorsUpdateAndProcess(){
+        long prev = energyContainer.getEnergy();
+        for (int i = 0; i < recipeCacheLookupMonitors.length; i++) {
+            if (!recipeCacheLookupMonitors[i].updateAndProcess()) {
+                activeStates[i] = false;
+            }
+        }
+        boolean isActive = false;
+        for (boolean state : activeStates) {
+            if (state) {
+                isActive = true;
+                break;
+            }
+        }
+        setActive(isActive);
+        lastUsage = isActive ? prev - energyContainer.getEnergy() : 0L;
+    }
+
     public MachineEnergyContainer<TileEntityMekALFactory<RECIPE>> getEnergyContainer() {
         return energyContainer;
     }
 
-    public int getProgressHeight(){
+    public int getProgressYpos(){
         return BASE_PROGRESS_HEIGHT;
     }
 

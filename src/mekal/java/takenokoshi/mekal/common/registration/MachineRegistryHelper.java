@@ -1,6 +1,7 @@
 package takenokoshi.mekal.common.registration;
 
 import java.util.function.IntSupplier;
+import java.util.function.LongSupplier;
 
 import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
@@ -190,5 +191,23 @@ public class MachineRegistryHelper {
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                         .addBasic(10_000L)
                         .build());
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemToChemicalFactory(
+            ItemRegistryObject<ITEM> itemHolder,
+            LongSupplier capacity,
+            int processes) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(processes + 1)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> {
+                    ChemicalTanksBuilder builder = ChemicalTanksBuilder.builder();
+                    for (int i = 0; i < processes; i++) {
+                        builder.addBasic(capacity);
+                    }
+                    return builder.build();
+                });
     }
 }

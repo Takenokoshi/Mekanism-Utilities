@@ -37,6 +37,9 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
     public static final MekUtFactoryType<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>> MINERAL_EXTRACTION = new MekUtFactoryType<>(
             "mineral_extraction",
             TileEntityMineralExtractionFactory.class);
+    public static final MekUtFactoryType<TileEntitySculkExtractionFactory, MekALDynamicSizedContainer<TileEntitySculkExtractionFactory>> SCULK_EXTRACTION = new MekUtFactoryType<>(
+            "sculk_extraction",
+            TileEntitySculkExtractionFactory.class);
     public static final MekUtFactoryType<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>> SPAWNING = new MekUtFactoryType<>(
             "spawning",
             TileEntitySpawningFactory.class);

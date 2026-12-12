@@ -33,6 +33,7 @@ import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityHydraulicExtractionFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityLifeSynthesisFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntitySculkExtractionFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntitySpawningFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
@@ -229,7 +230,8 @@ public class MekUtMachines {
                     .registerGuiSized(tier.name + "_breeding_factory",
                             AttachedSideConfig.EXTRA_MACHINE,
                             TileEntityBreedingFactory::new,
-                            TileEntityBreedingFactory.class)
+                            TileEntityBreedingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.COMBINER)
@@ -254,7 +256,8 @@ public class MekUtMachines {
                     .registerGuiSized(tier.name + "_feeding_factory",
                             AttachedSideConfig.EXTRA_MACHINE,
                             TileEntityFeedingFactory::new,
-                            TileEntityFeedingFactory.class)
+                            TileEntityFeedingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.COMBINER)
@@ -266,7 +269,8 @@ public class MekUtMachines {
                     .registerGuiSized(tier.name + "_freezing_factory",
                             MekALAttachedSideConfig.FLUID_TO_ITEM_MACHINE,
                             TileEntityFreezingFactory::new,
-                            TileEntityFreezingFactory.class)
+                            TileEntityFreezingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersFluidToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.ROTARY_CONDENSENTRATOR)
@@ -281,7 +285,8 @@ public class MekUtMachines {
                     .registerGuiSized(tier.name + "_hydraulic_extraction_factory",
                             MekALAttachedSideConfig.ITEM_FLUID_TO_ITEM_MACHINE,
                             TileEntityHydraulicExtractionFactory::new,
-                            TileEntityHydraulicExtractionFactory.class)
+                            TileEntityHydraulicExtractionFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersItemFluidToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.PURIFICATION_CHAMBER)
@@ -296,7 +301,8 @@ public class MekUtMachines {
                     .registerGuiSized(tier.name + "_life_synthesis_factory",
                             AttachedSideConfig.EXTRA_MACHINE,
                             TileEntityLifeSynthesisFactory::new,
-                            TileEntityLifeSynthesisFactory.class)
+                            TileEntityLifeSynthesisFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.COMBINER)
@@ -317,11 +323,28 @@ public class MekUtMachines {
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
                                     tier.factoryProcesses))
                     .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
+            FACTORIES.put(MekUtFactoryType.SCULK_EXTRACTION, tier, MACHINES
+                    .registerGuiSized(tier.name + "_sculk_extraction_factory",
+                            AttachedSideConfig.CHEMICAL_OUT_MACHINE,
+                            TileEntitySculkExtractionFactory::new,
+                            TileEntitySculkExtractionFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToChemicalFactory(
+                            holder, () -> 10_000L, tier.factoryProcesses))
+                    .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
+                    .withEnergyConfig(MekanismConfig.usage.enrichmentChamber,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.enrichmentChamber,
+                                    tier.factoryProcesses))
+                    .withSideConfig(new TransmissionType[] {
+                            TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+                    })
+                    .with(tier.attribute()));
             FACTORIES.put(MekUtFactoryType.SPAWNING, tier, MACHINES
                     .registerGuiSized(tier.name + "_spawning_factory",
                             AttachedSideConfig.EXTRA_MACHINE,
                             TileEntitySpawningFactory::new,
-                            TileEntitySpawningFactory.class)
+                            TileEntitySpawningFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
                     .forItemHolder(holder -> MachineRegistryHelper
                             .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
                     .withSound(MekanismSounds.COMBINER)
@@ -346,6 +369,7 @@ public class MekUtMachines {
                 .with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.LIFE_SYNTHESIS)));
         MINERAL_EXTRACTOR.with(
                 MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.MINERAL_EXTRACTION)));
+        SCULK_EXTRACTOR.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SCULK_EXTRACTION)));
         SPAWNING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SPAWNING)));
     }
 }

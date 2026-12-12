@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import takenokoshi.mekal.client.gui.factory.GuiFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackFluidToItemStackFactory;
+import takenokoshi.mekal.client.gui.factory.GuiItemStackToChemicalFactory;
 import takenokoshi.mekal.client.gui.factory.GuiMekALFactory;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
@@ -98,6 +99,9 @@ public class MekUtClientRegistration {
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION, tier).getContainer(),
                     GuiMekALFactory<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.SCULK_EXTRACTION, tier).getContainer(),
+                    GuiItemStackToChemicalFactory<TileEntitySculkExtractionFactory, MekALDynamicSizedContainer<TileEntitySculkExtractionFactory>>::new);
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier).getContainer(),
                     GuiMekALFactory<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>>::new);

@@ -33,12 +33,13 @@ public class GuiMekALFactory<TILE extends TileEntityMekALFactory<?>, CONTAINER e
     protected void addGuiElements() {
         super.addGuiElements();
         addRenderableWidget(new GuiMekALFactorySortingTab<>(this, tile));
-        addRenderableWidget(new GuiVerticalPowerBar(this, tile.getEnergyContainer(), imageWidth - 12, 16, 52));
+        addRenderableWidget(new GuiVerticalPowerBar(this, tile.getEnergyContainer(), imageWidth - 12, 16,
+                52 + tile.getExtraHeight()));
         addRenderableWidget(new GuiEnergyTab(this, tile.getEnergyContainer(), tile::getLastUsage));
         for (int i = 0; i < tile.processes; i++) {
             int index = i;
             addRenderableWidget(new GuiProgress(() -> tile.getScaledProgress(1, index),
-                    ProgressType.DOWN, this, tile.getXpos(index) + 4, tile.getProgressHeight()))
+                    ProgressType.DOWN, this, tile.getXpos(index) + 4, tile.getProgressYpos()))
                     .recipeViewerCategory(tile)
                     .warning(WarningType.INPUT_DOESNT_PRODUCE_OUTPUT,
                             tile.getWarningCheck(RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT, i));
