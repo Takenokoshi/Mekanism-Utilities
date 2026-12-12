@@ -103,7 +103,12 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         this.inputSlots = new IInventorySlot[processes];
         for (int i = 0; i < processes; i++) {
-            builder.addSlot(inputSlots[i] = createInputSlot(this::containsRecipe, recipeCacheLookupMonitors[i],
+            int index = i;
+            builder.addSlot(inputSlots[i] = createInputSlot(this::containsRecipe,
+                    () -> {
+                        recipeCacheLookupMonitors[index].onContentsChanged();
+                        sortingNeeded = true;
+                    },
                     getXpos(i), 13, i));
         }
         this.outputSlots = new IInventorySlot[processes];

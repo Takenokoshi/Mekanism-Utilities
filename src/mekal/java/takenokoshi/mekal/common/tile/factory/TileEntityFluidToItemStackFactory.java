@@ -121,7 +121,12 @@ public abstract class TileEntityFluidToItemStackFactory
         FluidTankHelper builder = FluidTankHelper.forSideWithConfig(this);
         inputTanks = new IExtendedFluidTank[processes];
         for (int i = 0; i < processes; i++) {
-            builder.addTank(inputTanks[i] = createInputTank(this::containsRecipe, recipeCacheLookupMonitors[i], i));
+            int index = i;
+            builder.addTank(inputTanks[i] = createInputTank(this::containsRecipe,
+                    () -> {
+                        recipeCacheLookupMonitors[index].onContentsChanged();
+                        sortingNeeded = true;
+                    }, i));
         }
         return builder.build();
     }
@@ -244,7 +249,7 @@ public abstract class TileEntityFluidToItemStackFactory
 
     @Override
     public int getExtraHeight() {
-        return super.getExtraHeight() + 10;
+        return 10;
     }
 
     @Override

@@ -1,0 +1,16 @@
+{
+  "type": "mekut:hydraulic_extracting",
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:water"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ores/quartz"
+  },
+  "output": {
+    "count": 4,
+    "id": "minecraft:quartz"
+  },
+  "per_tick_usage": true
+}

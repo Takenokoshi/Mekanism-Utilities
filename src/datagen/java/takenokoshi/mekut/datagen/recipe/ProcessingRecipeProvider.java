@@ -31,6 +31,7 @@ import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackFluidToItemStackRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackIngredientRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
@@ -310,6 +311,15 @@ public class ProcessingRecipeProvider {
                         IngredientCreatorAccess.item().from(MekUtItems.NETHERITE_CRYSTAL, 1),
                         MekanismItems.DIRTY_NETHERITE_SCRAP.asStack(1))
                 .build(recipeOutput, MekUt.rl("processing/netherite/crystal_to_dirty_scrap"));
+
+        // Quartz
+        MekUtItemStackFluidToItemStackRecipeBuilder
+                .hydraulicExtracting(
+                        IngredientCreatorAccess.item().from(Tags.Items.ORES_QUARTZ, 1),
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
+                        new ItemStack(Items.QUARTZ, 4),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/quartz/from_ore"));
 
     }
 }

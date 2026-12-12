@@ -91,8 +91,12 @@ public abstract class TileEntityMekALFactory<RECIPE extends MekanismRecipe<?>>
         recipeCacheLookupMonitors = new FactoryRecipeCacheLookupMonitor[processes];
         Runnable setSortingNeeded = () -> sortingNeeded = true;
         for (int i = 0; i < recipeCacheLookupMonitors.length; i++) {
-            recipeCacheLookupMonitors[i] = new FactoryRecipeCacheLookupMonitor<>(this, i, setSortingNeeded);
+            recipeCacheLookupMonitors[i] = createNewCacheMonitor(i, setSortingNeeded);
         }
+    }
+
+    protected FactoryRecipeCacheLookupMonitor<RECIPE> createNewCacheMonitor(int index, Runnable setSortingNeeded) {
+        return new FactoryRecipeCacheLookupMonitor<>(this, index, setSortingNeeded);
     }
 
     /**

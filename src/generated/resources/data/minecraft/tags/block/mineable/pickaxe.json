@@ -15,15 +15,19 @@
     "mekut:submaterial_converter",
     "mekut:basic_standard_charging_factory",
     "mekut:basic_standard_freezing_factory",
+    "mekut:basic_standard_hydraulic_extraction_factory",
     "mekut:basic_standard_mineral_extraction_factory",
     "mekut:advanced_extended_charging_factory",
     "mekut:advanced_extended_freezing_factory",
+    "mekut:advanced_extended_hydraulic_extraction_factory",
     "mekut:advanced_extended_mineral_extraction_factory",
     "mekut:elite_precision_charging_factory",
     "mekut:elite_precision_freezing_factory",
+    "mekut:elite_precision_hydraulic_extraction_factory",
     "mekut:elite_precision_mineral_extraction_factory",
     "mekut:ultimate_multilayer_charging_factory",
     "mekut:ultimate_multilayer_freezing_factory",
+    "mekut:ultimate_multilayer_hydraulic_extraction_factory",
     "mekut:ultimate_multilayer_mineral_extraction_factory"
   ]
 }

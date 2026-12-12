@@ -117,7 +117,7 @@ public class ItemStackConstantFluidToObjectCachedRecipe<OUTPUT, RECIPE extends I
         int toUse = operations * fluidUsageMultiplier;
         fluidInputHandler.use(recipeFluid, toUse);
         fluidUsedSoFar += toUse;
-        fluidUsedSoFarChanged.accept(toUse);
+        fluidUsedSoFarChanged.accept(fluidUsedSoFar);
     }
 
     @Override

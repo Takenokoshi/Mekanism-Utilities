@@ -18,7 +18,7 @@ public class MekUtChemicals {
             ResourceLocation.withDefaultNamespace("block/sculk"), 0x123B40);
 
     public static final DeferredChemical<?> GLOWSTONE_SOLVENT = CHEMICALS.registerPigment("glostone_solvent", 0xFFBC5E);
-    public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glostone_solvent",
+    public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glowstone_solvent",
             0xCF8C2E);
 
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
@@ -37,7 +37,7 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> PROPYLENE = CHEMICALS.register("propylene", 0xD4B8A6);
     public static final DeferredChemical<?> POLYPROPYLENE = CHEMICALS.register("polypropylene", 0xE0D2B8);
     public static final DeferredChemical<?> HYDROGEN_CHLORIDE_OXIGEN_MIXED_GAS = CHEMICALS
-            .register("hydrogen_chloride-oxigen_mixed_gas", 0xB8B6C8);
+            .register("hydrogen_chloride-oxygen_mixed_gas", 0xB8B6C8);
     public static final DeferredChemical<?> CARBON_MONOXIDE = CHEMICALS.register("carbon_monoxide", 0x6E7278);
     public static final DeferredChemical<?> METHANOL = CHEMICALS.register("methanol", 0xAFC8D8);
 
@@ -49,10 +49,10 @@ public class MekUtChemicals {
     static {
         for (final MekUtMetalType metalType : MekUtMetalType.values()) {
             METAL_DIRTY_SLURRIES.put(metalType, CHEMICALS.register(
-                    "dirty_" + metalType.name + "_sulrry",
+                    "dirty_" + metalType.name + "_slurry",
                     () -> new Chemical(ChemicalBuilder.dirtySlurry().tint(metalType.color))));
             METAL_CLEAN_SLURRIES.put(metalType, CHEMICALS.register(
-                    "clean_" + metalType.name + "_sulrry",
+                    "clean_" + metalType.name + "_slurry",
                     () -> new Chemical(ChemicalBuilder.cleanSlurry().tint(metalType.color))));
         }
     }
