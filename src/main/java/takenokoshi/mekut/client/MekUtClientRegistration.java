@@ -16,6 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import takenokoshi.mekal.client.gui.factory.GuiFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackToItemStackFactory;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
@@ -33,6 +34,7 @@ import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
 import takenokoshi.mekut.common.tile.machine.*;
 
@@ -76,9 +78,14 @@ public class MekUtClientRegistration {
                 GuiSubMaterialConverter::new);
 
         for (MekUtTier tier : MekUtTier.values()) {
-            ClientRegistrationUtil.registerScreen(event, MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING,tier).getContainer(),
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING, tier).getContainer(),
                     GuiItemStackToItemStackFactory<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>>::new);
-            ClientRegistrationUtil.registerScreen(event, MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION,tier).getContainer(),
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.FREEZING, tier).getContainer(),
+                    GuiFluidToItemStackFactory<TileEntityFreezingFactory, MekALDynamicSizedContainer<TileEntityFreezingFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION, tier).getContainer(),
                     GuiItemStackToItemStackFactory<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>>::new);
         }
     }

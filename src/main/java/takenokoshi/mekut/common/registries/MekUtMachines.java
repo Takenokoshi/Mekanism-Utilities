@@ -27,6 +27,7 @@ import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
 import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
@@ -218,7 +219,7 @@ public class MekUtMachines {
             MekUtTier.class);
 
     static {
-        for (MekUtTier tier : MekUtTier.values()) {
+        for (final MekUtTier tier : MekUtTier.values()) {
             FACTORIES.put(MekUtFactoryType.CHARGING, tier, MACHINES
                     .registerGuiSized(tier.name + "_charging_factory",
                             AttachedSideConfig.ELECTRIC_MACHINE,
@@ -232,6 +233,21 @@ public class MekUtMachines {
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
                                     tier.factoryProcesses))
                     .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
+            FACTORIES.put(MekUtFactoryType.FREEZING, tier, MACHINES
+                    .registerGuiSized(tier.name + "_freezing_factory",
+                            MekALAttachedSideConfig.FLUID_TO_ITEM_MACHINE,
+                            TileEntityFreezingFactory::new,
+                            TileEntityFreezingFactory.class)
+                    .forItemHolder(holder -> MachineRegistryHelper
+                            .addAttachmentOnlyContainersFluidToItemFactory(holder, tier.factoryProcesses))
+                    .withSound(MekanismSounds.ROTARY_CONDENSENTRATOR)
+                    .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalOxidizer,
+                                    tier.factoryProcesses))
+                    .withSideConfig(new TransmissionType[] {
+                            TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
+                    })
+                    .with(tier.attribute()));
             FACTORIES.put(MekUtFactoryType.MINERAL_EXTRACTION, tier, MACHINES
                     .registerGuiSized(tier.name + "_mineral_extraction_factory",
                             AttachedSideConfig.ELECTRIC_MACHINE,
@@ -252,6 +268,8 @@ public class MekUtMachines {
             }
         }
         CHARGING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.CHARGING)));
-        MINERAL_EXTRACTOR.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.MINERAL_EXTRACTION)));
+        FREEZING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.FREEZING)));
+        MINERAL_EXTRACTOR.with(
+                MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.MINERAL_EXTRACTION)));
     }
 }

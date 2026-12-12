@@ -1,5 +1,7 @@
 package takenokoshi.mekal.common.registration;
 
+import java.util.function.IntSupplier;
+
 import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
@@ -86,14 +88,38 @@ public class MachineRegistryHelper {
             IMekanismRecipeTypeProvider<SingleFluidRecipeInput, FluidToItemStackRecipe, SingleFluid<FluidToItemStackRecipe>> recipeType) {
         itemHolder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                        .addBasic(1)
-                        .addOutput(2)
+                        .addOutput(1)
                         .addEnergy()
                         .build())
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
                         .addBasic(TileEntityFluidToItemStackMachine.MAX_FLUID,
                                 fluid -> recipeType.getInputCache().containsInput(null, fluid))
                         .build());
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersFluidToItemFactory(
+            ItemRegistryObject<ITEM> itemHolder,
+            IntSupplier capacity,
+            int processes) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addOutput(processes)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> {
+                    FluidTanksBuilder builder = FluidTanksBuilder.builder();
+                    for (int i = 0; i < processes; i++) {
+                        builder.addBasic(capacity);
+                    }
+                    return builder.build();
+                });
+    }
+
+    public static <ITEM extends Item> void addAttachmentOnlyContainersFluidToItemFactory(
+            ItemRegistryObject<ITEM> itemHolder,
+            int processes) {
+        addAttachmentOnlyContainersFluidToItemFactory(itemHolder, () -> TileEntityFluidToItemStackMachine.MAX_FLUID,
+                processes);
     }
 
     public static <ITEM extends Item> void addAttachmentOnlyContainersItemItemToItemMachine(

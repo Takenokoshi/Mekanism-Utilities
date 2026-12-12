@@ -32,7 +32,7 @@ public class GuiItemStackToItemStackFactory<TILE extends TileEntityMekALItemStac
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-        addRenderableWidget(new GuiMekALFactorySortingTab<TILE>(this, tile));
+        addRenderableWidget(new GuiMekALFactorySortingTab<>(this, tile));
         addRenderableWidget(new GuiVerticalPowerBar(this, tile.getEnergyContainer(), imageWidth - 12, 16, 52));
         addRenderableWidget(new GuiEnergyTab(this, tile.getEnergyContainer(), tile::getLastUsage));
         for (int i = 0; i < tile.processes; i++) {

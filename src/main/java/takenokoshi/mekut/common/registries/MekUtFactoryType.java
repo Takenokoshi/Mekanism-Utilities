@@ -11,6 +11,7 @@ import mekanism.common.tile.base.TileEntityMekanism;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
+import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
 import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
 
 public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends MekanismTileContainer<TILE>> {
@@ -21,10 +22,12 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
     public static final MekUtFactoryType<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>> CHARGING = new MekUtFactoryType<>(
             "charging",
             TileEntityChargingFactory.class);
+    public static final MekUtFactoryType<TileEntityFreezingFactory, MekALDynamicSizedContainer<TileEntityFreezingFactory>> FREEZING = new MekUtFactoryType<>(
+            "freezing",
+            TileEntityFreezingFactory.class);
     public static final MekUtFactoryType<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>> MINERAL_EXTRACTION = new MekUtFactoryType<>(
-            "mineral_extraction", 
+            "mineral_extraction",
             TileEntityMineralExtractionFactory.class);
-
     public final String name;
     public final int ordinal;
     public final Class<TILE> tileClass;

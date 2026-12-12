@@ -55,7 +55,7 @@ public class MekUtRVRecipeType {
 
     public static final RVRecipeTypeWrapper<?, ItemStackToChemicalRecipe, ?> SCULK_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SCULK_EXTRACTING, ItemStackToChemicalRecipe.class,
-            -28, -16, 144, 54,
+            -20, -12, 132, 62,
             MekUtMachines.SCULK_EXTRACTOR);
 
     public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> SHEARING = new RVRecipeTypeWrapper<>(
@@ -70,6 +70,6 @@ public class MekUtRVRecipeType {
 
     public static final RVRecipeTypeWrapper<?, ItemStackToFluidRecipe, ?> SQUEEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SQUEEZING, ItemStackToFluidRecipe.class,
-            -28, -16, 144, 54,
+            -20, -12, 132, 62,
             MekUtMachines.SQUEEZER);
 }

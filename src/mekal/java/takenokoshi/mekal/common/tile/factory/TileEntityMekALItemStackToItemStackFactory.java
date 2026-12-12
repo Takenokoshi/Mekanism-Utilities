@@ -168,7 +168,7 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
                         inputHandlers[cacheIndex], outputHandlers[cacheIndex])
                 .setErrorsChanged(errors -> errorTracker.onErrorsChanged(errors, cacheIndex))
                 .setCanHolderFunction(this::canFunction)
-                .setActive(this::setActive)
+                .setActive(state -> setActiveState(state, cacheIndex))
                 .setEnergyRequirements(energyContainer::getEnergyPerTick, energyContainer)
                 .setRequiredTicks(this::getTicksRequired)
                 .setOnFinish(this::markForSave)
@@ -241,17 +241,30 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
         int operationsPerLine = targetOperations / (emptyLines + 1);
         int extraOperations = targetOperations % (emptyLines + 1);
         ItemStack sortingItem = inputSlots[targetIndex].getStack();
-        inputSlots[targetIndex].shrinkStack(
-                (operationsPerLine * emptyLines + extraOperations - 1) * inputRequiredPerRecipe[targetIndex],
-                Action.EXECUTE);
-        int emptyLineIndex = 0;
-        for (int i = 0; i < processes; i++) {
-            if (!inputSlots[i].isEmpty()) {
-                continue;
+        if (extraOperations == 0) {
+            inputSlots[targetIndex].shrinkStack(
+                    (operationsPerLine * emptyLines) * inputRequiredPerRecipe[targetIndex],
+                    Action.EXECUTE);
+            for (int i = 0; i < processes; i++) {
+                if (!inputSlots[i].isEmpty()) {
+                    continue;
+                }
+                inputSlots[i]
+                        .setStack(sortingItem.copyWithCount(inputRequiredPerRecipe[targetIndex] * operationsPerLine));
             }
-            int operations = emptyLineIndex < extraOperations - 1 ? operationsPerLine + 1 : operationsPerLine;
-            inputSlots[i].setStack(sortingItem.copyWithCount(inputRequiredPerRecipe[targetIndex] * operations));
-            emptyLineIndex++;
+        } else {
+            inputSlots[targetIndex].shrinkStack(
+                    (operationsPerLine * emptyLines + extraOperations - 1) * inputRequiredPerRecipe[targetIndex],
+                    Action.EXECUTE);
+            int emptyLineIndex = 0;
+            for (int i = 0; i < processes; i++) {
+                if (!inputSlots[i].isEmpty()) {
+                    continue;
+                }
+                int operations = emptyLineIndex < extraOperations - 1 ? operationsPerLine + 1 : operationsPerLine;
+                inputSlots[i].setStack(sortingItem.copyWithCount(inputRequiredPerRecipe[targetIndex] * operations));
+                emptyLineIndex++;
+            }
         }
     }
 

@@ -6,9 +6,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import mekanism.api.IContentsListener;
+import mekanism.api.RelativeSide;
 import mekanism.api.fluid.IExtendedFluidTank;
 import mekanism.api.recipes.cache.CachedRecipe;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
+import mekanism.api.recipes.inputs.IInputHandler;
+import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import mekanism.api.recipes.outputs.OutputHelper;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
@@ -19,25 +22,27 @@ import mekanism.common.capabilities.holder.fluid.FluidTankHelper;
 import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
-import mekanism.common.inventory.container.slot.SlotOverlay;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
-import mekanism.common.inventory.slot.FluidInventorySlot;
 import mekanism.common.inventory.slot.OutputInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.FluidRecipeLookupHandler;
 import mekanism.common.tile.component.TileComponentEjector;
+import mekanism.common.tile.component.config.ConfigInfo;
+import mekanism.common.tile.component.config.DataType;
+import mekanism.common.tile.component.config.slot.InventorySlotInfo;
 import mekanism.common.tile.prefab.TileEntityProgressMachine;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.cache.MekALOneInputCachedRecipe;
-import takenokoshi.mekal.api.recipes.inputs.AdvancedFluidInputHandler;
-import takenokoshi.mekal.common.inventory.slot.AdvancedFluidInputSlot;
+import takenokoshi.mekal.common.upgrade.FluidToItemStackMachineUpgradeData;
 
 public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgressMachine<FluidToItemStackRecipe>
         implements
@@ -54,23 +59,27 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
 
     public IExtendedFluidTank fluidTank;
     protected final IOutputHandler<ItemStack> outputHandler;
-    protected final AdvancedFluidInputHandler inputHandler;
+    protected final IInputHandler<FluidStack> inputHandler;
 
     protected MachineEnergyContainer<TileEntityFluidToItemStackMachine> energyContainer;
-    protected FluidInventorySlot inputSlot;
-    protected OutputInventorySlot outputSlot, bucketSlot;
+    protected OutputInventorySlot outputSlot;
     protected EnergyInventorySlot energySlot;
 
     protected TileEntityFluidToItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             int baseTicksRequired) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES, baseTicksRequired);
-        configComponent.setupItemIOExtraConfig(inputSlot, outputSlot, bucketSlot, energySlot);
+        ConfigInfo itemConfig = configComponent.getConfig(TransmissionType.ITEM);
+        itemConfig.addSlotInfo(DataType.OUTPUT, new InventorySlotInfo(false, true, outputSlot));
+        itemConfig.addSlotInfo(DataType.ENERGY, new InventorySlotInfo(true, true, energySlot));
+        itemConfig.setDataType(DataType.OUTPUT, RelativeSide.RIGHT);
+        itemConfig.setDataType(DataType.ENERGY, RelativeSide.BACK);
+        itemConfig.setCanEject(true);
         configComponent.setupInputConfig(TransmissionType.FLUID, fluidTank);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM);
 
-        inputHandler = AdvancedFluidInputHandler.create(fluidTank, RecipeError.NOT_ENOUGH_INPUT);
+        inputHandler = InputHelper.getInputHandler(fluidTank, RecipeError.NOT_ENOUGH_INPUT);
         outputHandler = OutputHelper.getOutputHandler(outputSlot, RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
     }
 
@@ -102,27 +111,16 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener,
             IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
-        builder.addSlot(inputSlot = AdvancedFluidInputSlot.create(fluidTank, () -> {
-            listener.onContentsChanged();
-            this.onInputSlotChanged();
-        }, 8, 34));
         builder.addSlot(outputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 129, 57));
-        builder.addSlot(bucketSlot = OutputInventorySlot.at(listener, 8, 65));
         builder.addSlot(
                 energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 152, 5));
-        inputSlot.setSlotOverlay(SlotOverlay.PLUS);
         return builder.build();
-    }
-
-    private void onInputSlotChanged() {
-        inputHandler.setSuppliedByItem(inputSlot.getStack());
     }
 
     @Override
     protected boolean onUpdateServer() {
         boolean sendUpdatePacket = super.onUpdateServer();
         energySlot.fillContainerOrConvert();
-        inputSlot.fillTank(bucketSlot);
         recipeCacheLookupMonitor.updateAndProcess();
         return sendUpdatePacket;
     }
@@ -156,6 +154,12 @@ public abstract class TileEntityFluidToItemStackMachine extends TileEntityProgre
 
     public IExtendedFluidTank getFluidTank() {
         return fluidTank;
+    }
+
+    @Override
+    public FluidToItemStackMachineUpgradeData getUpgradeData(Provider provider) {
+        return new FluidToItemStackMachineUpgradeData(provider, redstone, getControlType(), energyContainer,
+                getOperatingTicks(), energySlot, fluidTank, outputSlot, getComponents());
     }
 
     public long getEnergyUsage() {
