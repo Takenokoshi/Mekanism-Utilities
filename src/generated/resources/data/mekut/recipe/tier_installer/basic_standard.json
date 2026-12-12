@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/basic"
+    },
+    "B": {
+      "tag": "c:dusts/redstone"
+    },
+    "C": {
+      "tag": "c:circuits/basic"
+    },
+    "D": {
+      "item": "mekut:standard_control_circuit"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "BDB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:basic_standard_tier_installer"
+  }
+}

@@ -3,12 +3,16 @@ package takenokoshi.mekut.datagen.recipe;
 import java.util.function.Function;
 
 import mekanism.common.registries.MekanismBlocks;
+import mekanism.common.resource.PrimaryResource;
+import mekanism.common.resource.ResourceType;
 import mekanism.common.tags.MekanismTags;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
@@ -88,5 +92,66 @@ public class CraftingRecipeProvider {
                 .pattern("AGA")
                 .unlockedBy("unlock", has.apply(MekUtItems.PINK_ALLOY))
                 .save(recipeOutput, MekUt.rl("crafting/submaterial_converter"));
+
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtItems.BASIC_STANDARD_TIER_INSTALLER)
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('C', MekanismTags.Items.CIRCUITS_BASIC)
+                .define('A', MekanismTags.Items.ALLOYS_BASIC)
+                .define('D', MekUtItems.STANDARD_CONTROL_CIRCUIT)
+                .define('B', Tags.Items.DUSTS_REDSTONE)
+                .pattern("ACA")
+                .pattern("IPI")
+                .pattern("BDB")
+                .unlockedBy("unlock", has.apply(MekUtItems.STANDARD_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("tier_installer/basic_standard"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtItems.ADVANCED_EXTENDED_TIER_INSTALLER)
+                .define('P', ItemTags.PLANKS)
+                .define('I', MekanismTags.Items.PROCESSED_RESOURCES.get(ResourceType.INGOT, PrimaryResource.OSMIUM))
+                .define('C', MekanismTags.Items.CIRCUITS_ADVANCED)
+                .define('A', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('D', MekUtItems.EXTENDED_CONTROL_CIRCUIT)
+                .define('B', MekUtItems.PINK_ALLOY)
+                .pattern("ACA")
+                .pattern("IPI")
+                .pattern("BDB")
+                .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("tier_installer/advanced_extended"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtItems.ELITE_PRECISION_TIER_INSTALLER)
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.INGOTS_GOLD)
+                .define('C', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('A', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('D', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .define('B', MekUtItems.GREEN_ALLOY)
+                .pattern("ACA")
+                .pattern("IPI")
+                .pattern("BDB")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("tier_installer/elite_precision"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER)
+                .define('P', ItemTags.PLANKS)
+                .define('I', Tags.Items.GEMS_DIAMOND)
+                .define('C', MekanismTags.Items.CIRCUITS_ULTIMATE)
+                .define('A', MekanismTags.Items.ALLOYS_ATOMIC)
+                .define('D', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .define('B', MekUtItems.ORANGE_ALLOY)
+                .pattern("ACA")
+                .pattern("IPI")
+                .pattern("BDB")
+                .unlockedBy("unlock", has.apply(MekUtItems.MULTILAYER_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("tier_installer/ultimate_multilayer"));
+        ShapelessRecipeBuilder
+                .shapeless(RecipeCategory.REDSTONE, MekUtItems.ULTIMATE_MULTILAYER_DIRECT_INSTALLER)
+                .requires(MekUtItems.BASIC_STANDARD_TIER_INSTALLER)
+                .requires(MekUtItems.ADVANCED_EXTENDED_TIER_INSTALLER)
+                .requires(MekUtItems.ELITE_PRECISION_TIER_INSTALLER)
+                .requires(MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER)
+                .unlockedBy("unlock", has.apply(MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER))
+                .save(recipeOutput, MekUt.rl("tier_installer/direct"));
     }
 }

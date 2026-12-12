@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/atomic"
+    },
+    "B": {
+      "item": "mekut:orange_alloy"
+    },
+    "C": {
+      "tag": "c:circuits/ultimate"
+    },
+    "D": {
+      "item": "mekut:multilayer_control_circuit"
+    },
+    "I": {
+      "tag": "c:gems/diamond"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "BDB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:ultimate_multilayer_tier_installer"
+  }
+}

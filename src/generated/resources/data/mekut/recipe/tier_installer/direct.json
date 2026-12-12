@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "mekut:basic_standard_tier_installer"
+    },
+    {
+      "item": "mekut:advanced_extended_tier_installer"
+    },
+    {
+      "item": "mekut:elite_precision_tier_installer"
+    },
+    {
+      "item": "mekut:ultimate_multilayer_tier_installer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:ultimate_multilayer_direct_installer"
+  }
+}
