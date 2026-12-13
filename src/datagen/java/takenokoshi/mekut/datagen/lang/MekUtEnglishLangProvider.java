@@ -52,9 +52,36 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
         add(MekUtChemicals.KA_OIL.getTranslationKey(), "KA Oil");
         add(MekUtChemicals.I_II_DICHLOROETHANE.getTranslationKey(), "1,2-Dichloroethane");
         add(MekUtChemicals.HYDROGEN_CHLORIDE_OXIGEN_MIXED_GAS.getTranslationKey(),
-                "Hydrogen Chloride-Oxigen Mixed Gas");
+                "Hydrogen Chloride-Oxygen Mixed Gas");
 
         addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
+
+        addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry,
+                "A machine that feeds mobs to make them breed.");
+        addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry,
+                "A machine that obtains drops from mobs.");
+        addLang(MekUtMachines.CHARGING_MACHINE.descriptionEntry,
+                "A machine that electrifies items.");
+        addLang(MekUtMachines.FEEDING_CHAMBER.descriptionEntry,
+                "A machine that feeds mobs to promote their growth and recovery.");
+        addLang(MekUtMachines.FREEZING_MACHINE.descriptionEntry,
+                "A machine that freezes fluids into items.");
+        addLang(MekUtMachines.HYDRAULIC_EXTRACTOR.descriptionEntry,
+                "A machine that uses water to extract more materials from ores.");
+        addLang(MekUtMachines.LIFE_SYNTHESIZER.descriptionEntry,
+                "A machine that creates mobs.");
+        addLang(MekUtMachines.MINERAL_EXTRACTOR.descriptionEntry,
+                "A machine that extracts more minerals from ores.");
+        addLang(MekUtMachines.SCULK_EXTRACTOR.descriptionEntry,
+                "A machine that produces sculk using mobs as raw materials.");
+        addLang(MekUtMachines.SHEARING_MACHINE.descriptionEntry,
+                "A machine that shears mobs.");
+        addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry,
+                "A machine that summons mobs.");
+        addLang(MekUtMachines.SQUEEZER.descriptionEntry,
+                "A machine that squeezes fluids out of items.");
+        addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry,
+                "A machine that independently converts secondary materials for use in Metallurgic Infusers and Osmium Compressors.");
     }
 
 }

@@ -10,10 +10,12 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
+import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
+import takenokoshi.mekut.common.tier.MekUtTier;
 
 public class MekUtJapaneseLangProvider extends LanguageProvider {
 
@@ -31,9 +33,37 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "水圧抽出機");
         addMachine(MekUtMachines.LIFE_SYNTHESIZER, "生命合成機");
         addMachine(MekUtMachines.MINERAL_EXTRACTOR, "鉱物抽出機");
+        addMachine(MekUtMachines.SCULK_EXTRACTOR, "スカルク抽出機");
         addMachine(MekUtMachines.SHEARING_MACHINE, "刈取機");
+        addMachine(MekUtMachines.SPAWNING_CHAMBER, "召喚室");
         addMachine(MekUtMachines.SQUEEZER, "圧搾機");
         addMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "副素材変換機");
+
+        final Map<MekUtTier, String> tierNames = new EnumMap<>(MekUtTier.class);
+        tierNames.put(MekUtTier.BASIC_STANDARD, "基本標準");
+        tierNames.put(MekUtTier.ADVANCED_EXTENDED, "発展拡張");
+        tierNames.put(MekUtTier.ELITE_PRECISION, "精鋭精密");
+        tierNames.put(MekUtTier.ULTIMATE_MULTILAYER, "究極複層");
+
+        for (final MekUtTier tier : MekUtTier.values()) {
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.BREEDING, tier),
+                    tierNames.get(tier) + "繫殖ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING, tier),
+                    tierNames.get(tier) + "帯電ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.FEEDING, tier),
+                    tierNames.get(tier) + "給餌ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.FREEZING, tier),
+                    tierNames.get(tier) + "凍結ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.HYDRAULIC_EXTRACTION, tier),
+                    tierNames.get(tier) + "水圧抽出ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.LIFE_SYNTHESIS, tier),
+                    tierNames.get(tier) + "生命合成ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION, tier),
+                    tierNames.get(tier) + "鉱物抽出ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SCULK_EXTRACTION, tier),
+                    tierNames.get(tier) + "スカルク抽出ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier), tierNames.get(tier) + "召喚ファクトリー");
+        }
 
         addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry, "モブに食料を与えて繫殖させる機械です。");
         addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry, "モブからドロップアイテムを入手する機械です。");
@@ -43,7 +73,9 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.HYDRAULIC_EXTRACTOR.descriptionEntry, "水を消費して鉱石からより多くの素材を入手する機械です。");
         addLang(MekUtMachines.LIFE_SYNTHESIZER.descriptionEntry, "モブを作り出す機械です。");
         addLang(MekUtMachines.MINERAL_EXTRACTOR.descriptionEntry, "鉱石からより多くの鉱物を得られる機械です。");
+        addLang(MekUtMachines.SCULK_EXTRACTOR.descriptionEntry, "モブを原料にスカルクを生産する機械です。");
         addLang(MekUtMachines.SHEARING_MACHINE.descriptionEntry, "モブから刈り取る機械です。");
+        addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry, "モブを召喚する機械です。");
         addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
 

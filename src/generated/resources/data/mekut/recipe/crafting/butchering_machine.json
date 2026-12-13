@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:nether_stars"
+    },
+    "C": {
+      "item": "mekut:multilayer_control_circuit"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "TST",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:butchering_machine"
+  }
+}

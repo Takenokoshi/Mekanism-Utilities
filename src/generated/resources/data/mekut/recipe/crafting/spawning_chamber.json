@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/refined_obsidian"
+    },
+    "C": {
+      "item": "mekut:multilayer_control_circuit"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "type": "mekut:spawner_cardbord_box"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "TST",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:spawning_chamber"
+  }
+}

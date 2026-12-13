@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/bronze"
+    },
+    "C": {
+      "item": "mekut:precision_control_circuit"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "minecraft:golden_apple"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "TST",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:feeding_chamber"
+  }
+}

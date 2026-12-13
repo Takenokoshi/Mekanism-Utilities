@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/refined_glowstone"
+    },
+    "C": {
+      "item": "mekut:precision_control_circuit"
+    },
+    "G": {
+      "item": "minecraft:golden_apple"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "GSG",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:breeding_chamber"
+  }
+}

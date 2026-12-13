@@ -17,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.recipe.ingredient.SpawnerCardbordBoxIngredient;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -25,6 +26,50 @@ public class CraftingRecipeProvider {
     static void buildRecipes(
             RecipeOutput recipeOutput,
             Function<ItemLike, Criterion<InventoryChangeTrigger.TriggerInstance>> has) {
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.BREEDING_CHAMBER)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .define('A', MekanismTags.Items.INGOTS_REFINED_GLOWSTONE)
+                .define('G', Items.GOLDEN_APPLE)
+                .pattern("ACA")
+                .pattern("GSG")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/breeding_chamber"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.BUTCHERING_MACHINE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .define('T', Items.IRON_SWORD)
+                .define('A', Tags.Items.NETHER_STARS)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.MULTILAYER_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/butchering_machine"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.CHARGING_MACHINE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.EXTENDED_CONTROL_CIRCUIT)
+                .define('A', MekUtItems.PINK_ALLOY)
+                .define('T', Items.LIGHTNING_ROD)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/charging_machine"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.FEEDING_CHAMBER)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .define('A', MekanismTags.Items.INGOTS_BRONZE)
+                .define('T', Items.GOLDEN_APPLE)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/feeding_chamber"));
         ShapedRecipeBuilder
                 .shaped(RecipeCategory.REDSTONE, MekUtMachines.FREEZING_MACHINE)
                 .define('S', MekanismBlocks.STEEL_CASING)
@@ -70,6 +115,39 @@ public class CraftingRecipeProvider {
                 .pattern("ACA")
                 .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
                 .save(recipeOutput, MekUt.rl("crafting/mineral_extractor"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.SCULK_EXTRACTOR)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .define('A', MekanismTags.Items.INGOTS_REFINED_OBSIDIAN)
+                .define('T', Items.SCULK_CATALYST)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/sculk_extractor"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.SHEARING_MACHINE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .define('A', Tags.Items.INGOTS_GOLD)
+                .define('T', Items.SHEARS)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/shearing_machine"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.SPAWNING_CHAMBER)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .define('A', MekanismTags.Items.INGOTS_REFINED_OBSIDIAN)
+                .define('T', SpawnerCardbordBoxIngredient.INSTANCE.toVanilla())
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.MULTILAYER_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/spawning_chamber"));
         ShapedRecipeBuilder
                 .shaped(RecipeCategory.REDSTONE, MekUtMachines.SQUEEZER)
                 .define('S', MekanismBlocks.STEEL_CASING)
