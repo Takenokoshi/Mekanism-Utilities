@@ -182,7 +182,7 @@ public abstract class TileEntityMekALItemStackToItemStackFactory
             inputSlots[i].deserializeNBT(provider, data.inputSlots.get(i).serializeNBT(provider));
         }
         for (int i = 0; i < data.outputSlots.size(); i++) {
-            outputSlots[i].setStack(data.outputSlots.get(i).getStack());
+            outputSlots[i].deserializeNBT(provider, data.outputSlots.get(i).serializeNBT(provider));
         }
         for (ITileComponent component : getComponents()) {
             component.read(data.components, provider);

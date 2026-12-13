@@ -26,8 +26,10 @@ import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.ItemRecipeLookup
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.machine.TileEntityPrecisionSawmill;
 import mekanism.common.tile.prefab.TileEntityProgressMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,6 +37,7 @@ import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.cache.MekALOneInputCachedRecipe;
 import takenokoshi.mekal.api.recipes.outputs.DoubleItemStackRecipeOutput;
 import takenokoshi.mekal.api.recipes.outputs.MekALOutputHelper;
+import takenokoshi.mekal.common.upgrade.ItemStackToDoubleItemStackMachineUpgradeData;
 
 import static mekanism.common.tile.machine.TileEntityPrecisionSawmill.NOT_ENOUGH_SPACE_SECONDARY_OUTPUT_ERROR;
 
@@ -59,7 +62,8 @@ public abstract class TileEntityItemStackToDoubleItemStackMachine
         this(blockProvider, pos, state, TileEntityPrecisionSawmill.BASE_TICKS_REQUIRED);
     }
 
-    protected TileEntityItemStackToDoubleItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,int baseTicksRequired) {
+    protected TileEntityItemStackToDoubleItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,
+            int baseTicksRequired) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES, baseTicksRequired);
         configComponent.setupItemIOConfig(Collections.singletonList(inputSlot),
                 List.of(outputSlot, secondaryOutputSlot), energySlot, false);
@@ -126,6 +130,12 @@ public abstract class TileEntityItemStackToDoubleItemStackMachine
 
     public MachineEnergyContainer<TileEntityItemStackToDoubleItemStackMachine> getEnergyContainer() {
         return energyContainer;
+    }
+
+    @Override
+    public @Nullable IUpgradeData getUpgradeData(Provider provider) {
+        return new ItemStackToDoubleItemStackMachineUpgradeData(provider, redstone, getControlType(), energyContainer,
+                ticker, energySlot, inputSlot, outputSlot, secondaryOutputSlot, getComponents());
     }
 
 }

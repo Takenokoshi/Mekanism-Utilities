@@ -82,6 +82,9 @@ public class MekUtClientRegistration {
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.BREEDING, tier).getContainer(),
                     GuiMekALFactory<TileEntityBreedingFactory, MekALDynamicSizedContainer<TileEntityBreedingFactory>>::new);
             ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.BUTCHERING, tier).getContainer(),
+                    GuiMekALFactory<TileEntityButcheringFactory, MekALDynamicSizedContainer<TileEntityButcheringFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING, tier).getContainer(),
                     GuiMekALFactory<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>>::new);
             ClientRegistrationUtil.registerScreen(event,
@@ -102,6 +105,9 @@ public class MekUtClientRegistration {
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SCULK_EXTRACTION, tier).getContainer(),
                     GuiItemStackToChemicalFactory<TileEntitySculkExtractionFactory, MekALDynamicSizedContainer<TileEntitySculkExtractionFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.SHEARING, tier).getContainer(),
+                    GuiMekALFactory<TileEntityShearingFactory, MekALDynamicSizedContainer<TileEntityShearingFactory>>::new);
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier).getContainer(),
                     GuiMekALFactory<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>>::new);

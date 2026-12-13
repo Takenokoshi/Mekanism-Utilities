@@ -26,28 +26,8 @@ import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
-import takenokoshi.mekut.common.tile.factory.TileEntityBreedingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityChargingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityFeedingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityFreezingFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityHydraulicExtractionFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityLifeSynthesisFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntityMineralExtractionFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntitySculkExtractionFactory;
-import takenokoshi.mekut.common.tile.factory.TileEntitySpawningFactory;
-import takenokoshi.mekut.common.tile.machine.TileEntityBreedingChamber;
-import takenokoshi.mekut.common.tile.machine.TileEntityButcheringMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntityChargingMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntityFeedingChamber;
-import takenokoshi.mekut.common.tile.machine.TileEntityFreezingMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntityHydraulicExtractor;
-import takenokoshi.mekut.common.tile.machine.TileEntityLifeSynthesizer;
-import takenokoshi.mekut.common.tile.machine.TileEntityMineralExtractor;
-import takenokoshi.mekut.common.tile.machine.TileEntitySculkExtractor;
-import takenokoshi.mekut.common.tile.machine.TileEntityShearingMachine;
-import takenokoshi.mekut.common.tile.machine.TileEntitySpawningChamber;
-import takenokoshi.mekut.common.tile.machine.TileEntitySqueezer;
-import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
+import takenokoshi.mekut.common.tile.factory.*;
+import takenokoshi.mekut.common.tile.machine.*;
 
 public class MekUtMachines {
     public static final MachineDeferredRegister MACHINES = new MachineDeferredRegister(MekUt.MODID);
@@ -239,6 +219,20 @@ public class MekUtMachines {
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.combiner, tier.factoryProcesses))
                     .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, })
                     .with(tier.attribute()));
+            FACTORIES.put(MekUtFactoryType.BUTCHERING, tier, MACHINES
+                    .registerGuiSized(tier.name + "_butchering_factory",
+                            AttachedSideConfig.ELECTRIC_MACHINE,
+                            TileEntityButcheringFactory::new,
+                            TileEntityButcheringFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper
+                            .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
+                    .withSound(MekanismSounds.PRECISION_SAWMILL)
+                    .withEnergyConfig(MekanismConfig.usage.precisionSawmill,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.precisionSawmill,
+                                    tier.factoryProcesses))
+                    .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, })
+                    .with(tier.attribute()));
             FACTORIES.put(MekUtFactoryType.CHARGING, tier, MACHINES
                     .registerGuiSized(tier.name + "_charging_factory",
                             AttachedSideConfig.ELECTRIC_MACHINE,
@@ -339,6 +333,20 @@ public class MekUtMachines {
                             TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.ENERGY,
                     })
                     .with(tier.attribute()));
+            FACTORIES.put(MekUtFactoryType.SHEARING, tier, MACHINES
+                    .registerGuiSized(tier.name + "_shaering_factory",
+                            AttachedSideConfig.ELECTRIC_MACHINE,
+                            TileEntityShearingFactory::new,
+                            TileEntityShearingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper
+                            .addAttachmentOnlyContainersItemItemToItemFactory(holder, tier.factoryProcesses))
+                    .withSound(MekanismSounds.PRECISION_SAWMILL)
+                    .withEnergyConfig(MekanismConfig.usage.precisionSawmill,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.precisionSawmill,
+                                    tier.factoryProcesses))
+                    .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, })
+                    .with(tier.attribute()));
             FACTORIES.put(MekUtFactoryType.SPAWNING, tier, MACHINES
                     .registerGuiSized(tier.name + "_spawning_factory",
                             AttachedSideConfig.EXTRA_MACHINE,
@@ -360,6 +368,8 @@ public class MekUtMachines {
             }
         }
         BREEDING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.BREEDING)));
+        BUTCHERING_MACHINE
+                .with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.BUTCHERING)));
         CHARGING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.CHARGING)));
         FEEDING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.FEEDING)));
         FREEZING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.FREEZING)));
@@ -369,7 +379,9 @@ public class MekUtMachines {
                 .with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.LIFE_SYNTHESIS)));
         MINERAL_EXTRACTOR.with(
                 MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.MINERAL_EXTRACTION)));
-        SCULK_EXTRACTOR.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SCULK_EXTRACTION)));
+        SCULK_EXTRACTOR
+                .with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SCULK_EXTRACTION)));
+        SHEARING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SHEARING)));
         SPAWNING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SPAWNING)));
     }
 }

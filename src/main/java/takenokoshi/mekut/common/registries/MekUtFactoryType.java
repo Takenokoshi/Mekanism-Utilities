@@ -20,6 +20,9 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
     public static final MekUtFactoryType<TileEntityBreedingFactory, MekALDynamicSizedContainer<TileEntityBreedingFactory>> BREEDING = new MekUtFactoryType<>(
             "breeding",
             TileEntityBreedingFactory.class);
+    public static final MekUtFactoryType<TileEntityButcheringFactory, MekALDynamicSizedContainer<TileEntityButcheringFactory>> BUTCHERING = new MekUtFactoryType<>(
+            "butchering",
+            TileEntityButcheringFactory.class);
     public static final MekUtFactoryType<TileEntityChargingFactory, MekALDynamicSizedContainer<TileEntityChargingFactory>> CHARGING = new MekUtFactoryType<>(
             "charging",
             TileEntityChargingFactory.class);
@@ -30,7 +33,8 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
             "freezing",
             TileEntityFreezingFactory.class);
     public static final MekUtFactoryType<TileEntityHydraulicExtractionFactory, MekALDynamicSizedContainer<TileEntityHydraulicExtractionFactory>> HYDRAULIC_EXTRACTION = new MekUtFactoryType<>(
-            "hydraulic_extraction", TileEntityHydraulicExtractionFactory.class);
+            "hydraulic_extraction",
+            TileEntityHydraulicExtractionFactory.class);
     public static final MekUtFactoryType<TileEntityLifeSynthesisFactory, MekALDynamicSizedContainer<TileEntityLifeSynthesisFactory>> LIFE_SYNTHESIS = new MekUtFactoryType<>(
             "life_synthesis",
             TileEntityLifeSynthesisFactory.class);
@@ -40,6 +44,9 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
     public static final MekUtFactoryType<TileEntitySculkExtractionFactory, MekALDynamicSizedContainer<TileEntitySculkExtractionFactory>> SCULK_EXTRACTION = new MekUtFactoryType<>(
             "sculk_extraction",
             TileEntitySculkExtractionFactory.class);
+    public static final MekUtFactoryType<TileEntityShearingFactory, MekALDynamicSizedContainer<TileEntityShearingFactory>> SHEARING = new MekUtFactoryType<>(
+            "shearing",
+            TileEntityShearingFactory.class);
     public static final MekUtFactoryType<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>> SPAWNING = new MekUtFactoryType<>(
             "spawning",
             TileEntitySpawningFactory.class);
