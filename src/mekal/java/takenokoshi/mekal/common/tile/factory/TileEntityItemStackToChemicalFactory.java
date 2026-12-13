@@ -82,10 +82,10 @@ public abstract class TileEntityItemStackToChemicalFactory extends TileEntityMek
         chemicalConfig.setCanEject(true);
         chemicalConfig.setEjecting(true);
         chemicalConfig.setDataType(DataType.OUTPUT, RelativeSide.RIGHT);
+        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.CHEMICAL);
-        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         this.inputHandlers = new IInputHandler[processes];
         this.outputHandlers = new IOutputHandler[processes];
         this.inputRequiredPerRecipe = new int[processes];
@@ -197,7 +197,7 @@ public abstract class TileEntityItemStackToChemicalFactory extends TileEntityMek
                 inputSlots[i].deserializeNBT(provider, data.inputSlots[i].serializeNBT(provider));
             }
             for (int i = 0; i < data.outputTanks.length; i++) {
-                outputTanks[i].setStack(data.outputTanks[i].getStack());
+                outputTanks[i].deserializeNBT(provider, data.outputTanks[i].serializeNBT(provider));
             }
             chemicalSlot.deserializeNBT(provider, data.chemicalSlot.serializeNBT(provider));
             for (ITileComponent component : getComponents()) {

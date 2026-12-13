@@ -361,6 +361,22 @@ public class MekUtMachines {
                                     tier.factoryProcesses))
                     .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, })
                     .with(tier.attribute()));
+            FACTORIES.put(MekUtFactoryType.SQUEEZING, tier, MACHINES
+                    .registerGuiSized(tier.name + "_squeezing_factory",
+                            MekALAttachedSideConfig.ITEM_TO_FLUID_MACHINE,
+                            TileEntitySqueezingFactory::new,
+                            TileEntitySqueezingFactory.class,
+                            MekanismLang.DESCRIPTION_FACTORY)
+                    .forItemHolder(holder -> MachineRegistryHelper.addAttachmentOnlyContainersItemToFluidFactory(holder,
+                            () -> 10_000, tier.factoryProcesses))
+                    .withSound(MekanismSounds.CHEMICAL_OXIDIZER)
+                    .withEnergyConfig(MekanismConfig.usage.chemicalOxidizer,
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalOxidizer,
+                                    tier.factoryProcesses))
+                    .withSideConfig(new TransmissionType[] {
+                            TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY,
+                    })
+                    .with(tier.attribute()));
             if (tier != MekUtTier.ULTIMATE_MULTILAYER) {
                 for (MekUtFactoryType<?, ?> type : MekUtFactoryType.values()) {
                     FACTORIES.get(type, tier).with(MekUtTier.createAttributeUpgradeable(tier, FACTORIES.getMap(type)));
@@ -383,5 +399,6 @@ public class MekUtMachines {
                 .with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SCULK_EXTRACTION)));
         SHEARING_MACHINE.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SHEARING)));
         SPAWNING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SPAWNING)));
+        SQUEEZER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SQUEEZING)));
     }
 }

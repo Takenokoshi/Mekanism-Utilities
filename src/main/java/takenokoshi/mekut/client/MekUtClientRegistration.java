@@ -19,6 +19,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import takenokoshi.mekal.client.gui.factory.GuiFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackToChemicalFactory;
+import takenokoshi.mekal.client.gui.factory.GuiItemStackToFluidFactory;
 import takenokoshi.mekal.client.gui.factory.GuiMekALFactory;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
@@ -111,6 +112,9 @@ public class MekUtClientRegistration {
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier).getContainer(),
                     GuiMekALFactory<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.SQUEEZING, tier).getContainer(),
+                    GuiItemStackToFluidFactory<TileEntitySqueezingFactory, MekALDynamicSizedContainer<TileEntitySqueezingFactory>>::new);
         }
     }
 

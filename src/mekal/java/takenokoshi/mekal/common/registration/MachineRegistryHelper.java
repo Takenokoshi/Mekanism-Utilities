@@ -106,6 +106,22 @@ public class MachineRegistryHelper {
                         .build());
     }
 
+    public static <ITEM extends Item> void addAttachmentOnlyContainersItemToFluidFactory(
+            ItemRegistryObject<ITEM> itemHolder, IntSupplier capacity, int processes) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(processes + 2)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> {
+                    FluidTanksBuilder builder = FluidTanksBuilder.builder();
+                    for (int i = 0; i < processes; i++) {
+                        builder.addBasic(capacity);
+                    }
+                    return builder.build();
+                });
+    }
+
     public static <ITEM extends Item> void addAttachmentOnlyContainersFluidToItemMachine(
             ItemRegistryObject<ITEM> itemHolder,
             IMekanismRecipeTypeProvider<SingleFluidRecipeInput, FluidToItemStackRecipe, SingleFluid<FluidToItemStackRecipe>> recipeType) {

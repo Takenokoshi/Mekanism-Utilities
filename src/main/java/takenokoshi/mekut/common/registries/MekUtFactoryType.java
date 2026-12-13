@@ -50,6 +50,10 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
     public static final MekUtFactoryType<TileEntitySpawningFactory, MekALDynamicSizedContainer<TileEntitySpawningFactory>> SPAWNING = new MekUtFactoryType<>(
             "spawning",
             TileEntitySpawningFactory.class);
+    public static final MekUtFactoryType<TileEntitySqueezingFactory, MekALDynamicSizedContainer<TileEntitySqueezingFactory>> SQUEEZING = new MekUtFactoryType<>(
+            "squeezing",
+            TileEntitySqueezingFactory.class);
+
     public final String name;
     public final int ordinal;
     public final Class<TILE> tileClass;

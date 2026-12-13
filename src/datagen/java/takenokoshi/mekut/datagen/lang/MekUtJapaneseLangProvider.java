@@ -48,6 +48,8 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         for (final MekUtTier tier : MekUtTier.values()) {
             addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.BREEDING, tier),
                     tierNames.get(tier) + "繫殖ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.BUTCHERING, tier),
+                    tierNames.get(tier) + "屠畜ファクトリー");
             addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.CHARGING, tier),
                     tierNames.get(tier) + "帯電ファクトリー");
             addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.FEEDING, tier),
@@ -62,7 +64,12 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
                     tierNames.get(tier) + "鉱物抽出ファクトリー");
             addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SCULK_EXTRACTION, tier),
                     tierNames.get(tier) + "スカルク抽出ファクトリー");
-            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier), tierNames.get(tier) + "召喚ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SHEARING, tier),
+                    tierNames.get(tier) + "刈取ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SPAWNING, tier),
+                    tierNames.get(tier) + "召喚ファクトリー");
+            addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SQUEEZING, tier),
+                    tierNames.get(tier) + "圧搾ファクトリー");
         }
 
         addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry, "モブに食料を与えて繫殖させる機械です。");
@@ -85,6 +92,12 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addItem(MekUtItems.EXTENDED_CONTROL_CIRCUIT, "拡張制御回路");
         addItem(MekUtItems.PRECISION_CONTROL_CIRCUIT, "精密制御回路");
         addItem(MekUtItems.MULTILAYER_CONTROL_CIRCUIT, "複層制御回路");
+
+        addItem(MekUtItems.BASIC_STANDARD_TIER_INSTALLER, "基本標準ティアインストーラー");
+        addItem(MekUtItems.ADVANCED_EXTENDED_TIER_INSTALLER, "発展拡張ティアインストーラー");
+        addItem(MekUtItems.ELITE_PRECISION_TIER_INSTALLER, "精鋭精密ティアインストーラー");
+        addItem(MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER, "究極複層ティアインストーラー");
+        addItem(MekUtItems.ULTIMATE_MULTILAYER_DIRECT_INSTALLER, "究極複層ダイレクトインストーラー");
 
         addItem(MekUtItems.ENRICHED_GLOWSTONE, "濃縮グロウストーン");
         addItem(MekUtItems.CALCIUM_CARBIDE_DUST, "カルシウムカーバイドの粉");

@@ -34,14 +34,17 @@ import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.ItemRecipeLookupHandler;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.prefab.TileEntityProgressMachine;
+import mekanism.common.upgrade.IUpgradeData;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
+import takenokoshi.mekal.common.upgrade.ItemStackToFluidUpgradeData;
 
 public abstract class TileEntityItemStackToFluidMachine extends TileEntityProgressMachine<ItemStackToFluidRecipe>
         implements ItemRecipeLookupHandler<ItemStackToFluidRecipe> {
@@ -154,6 +157,11 @@ public abstract class TileEntityItemStackToFluidMachine extends TileEntityProgre
 
     public long getEnergyUsage() {
         return getActive() ? energyContainer.getEnergyPerTick() : 0L;
+    }
+
+    @Override
+    public @Nullable IUpgradeData getUpgradeData(Provider provider) {
+        return new ItemStackToFluidUpgradeData(provider, redstone, getControlType(), energyContainer, ticker, energySlot, inputSlot, fluidTank, fluidSlot, outputSlot, getComponents());
     }
 
 }

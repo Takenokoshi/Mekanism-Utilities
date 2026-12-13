@@ -24,6 +24,7 @@
     "mekut:basic_standard_sculk_extraction_factory",
     "mekut:basic_standard_shaering_factory",
     "mekut:basic_standard_spawning_factory",
+    "mekut:basic_standard_squeezing_factory",
     "mekut:advanced_extended_breeding_factory",
     "mekut:advanced_extended_butchering_factory",
     "mekut:advanced_extended_charging_factory",
@@ -35,6 +36,7 @@
     "mekut:advanced_extended_sculk_extraction_factory",
     "mekut:advanced_extended_shaering_factory",
     "mekut:advanced_extended_spawning_factory",
+    "mekut:advanced_extended_squeezing_factory",
     "mekut:elite_precision_breeding_factory",
     "mekut:elite_precision_butchering_factory",
     "mekut:elite_precision_charging_factory",
@@ -46,6 +48,7 @@
     "mekut:elite_precision_sculk_extraction_factory",
     "mekut:elite_precision_shaering_factory",
     "mekut:elite_precision_spawning_factory",
+    "mekut:elite_precision_squeezing_factory",
     "mekut:ultimate_multilayer_breeding_factory",
     "mekut:ultimate_multilayer_butchering_factory",
     "mekut:ultimate_multilayer_charging_factory",
@@ -56,6 +59,7 @@
     "mekut:ultimate_multilayer_mineral_extraction_factory",
     "mekut:ultimate_multilayer_sculk_extraction_factory",
     "mekut:ultimate_multilayer_shaering_factory",
-    "mekut:ultimate_multilayer_spawning_factory"
+    "mekut:ultimate_multilayer_spawning_factory",
+    "mekut:ultimate_multilayer_squeezing_factory"
   ]
 }
