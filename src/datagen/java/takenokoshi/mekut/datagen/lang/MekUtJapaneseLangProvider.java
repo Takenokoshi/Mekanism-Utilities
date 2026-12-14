@@ -6,6 +6,7 @@ import java.util.Map;
 import mekanism.api.text.IHasTranslationKey;
 import mekanism.common.registration.impl.DeferredChemical;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
@@ -129,6 +130,64 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addChemical(MekUtChemicals.HYDROGEN_CHLORIDE_OXIGEN_MIXED_GAS, "塩化水素・酸素混合ガス");
         addChemical(MekUtChemicals.CARBON_MONOXIDE, "一酸化炭素");
         addChemical(MekUtChemicals.METHANOL, "メタノール");
+
+        final Map<DyeColor, String> colorNames = new EnumMap<>(DyeColor.class);
+        colorNames.put(DyeColor.WHITE, "白色");
+        colorNames.put(DyeColor.ORANGE, "橙色");
+        colorNames.put(DyeColor.MAGENTA, "赤紫色");
+        colorNames.put(DyeColor.LIGHT_BLUE, "空色");
+        colorNames.put(DyeColor.YELLOW, "黄色");
+        colorNames.put(DyeColor.LIME, "黄緑色");
+        colorNames.put(DyeColor.PINK, "桃色");
+        colorNames.put(DyeColor.GRAY, "灰色");
+        colorNames.put(DyeColor.LIGHT_GRAY, "薄灰色");
+        colorNames.put(DyeColor.CYAN, "青緑色");
+        colorNames.put(DyeColor.PURPLE, "紫色");
+        colorNames.put(DyeColor.BLUE, "青色");
+        colorNames.put(DyeColor.BROWN, "茶色");
+        colorNames.put(DyeColor.GREEN, "緑色");
+        colorNames.put(DyeColor.RED, "赤色");
+        colorNames.put(DyeColor.BLACK, "黒色");
+
+        addItem(MekUtItems.CHICKEN, "鶏");
+        addItem(MekUtItems.BABY_CHICKEN, "子鶏");
+        addItem(MekUtItems.PIG, "豚");
+        addItem(MekUtItems.BABY_PIG, "仔豚");
+        addItem(MekUtItems.COW, "牛");
+        addItem(MekUtItems.BABY_COW, "仔牛");
+        addItem(MekUtItems.RABBIT, "兎");
+        addItem(MekUtItems.BABY_RABBIT, "子兎");
+        addItem(MekUtItems.HOGLIN, "ホグリン");
+        addItem(MekUtItems.BABY_HOGLIN, "子ホグリン");
+        addItem(MekUtItems.MOOSHROOM, "ムーシュルーム");
+        addItem(MekUtItems.BABY_MOOSHROOM, "子ムーシュルーム");
+        addItem(MekUtItems.BROWN_MOOSHROOM, "茶ムーシュルーム");
+        addItem(MekUtItems.BABY_BROWN_MOOSHROOM, "子茶ムーシュルーム");
+        for (DyeColor color : DyeColor.values()) {
+            addItem(MekUtItems.SHEEPS.get(color), colorNames.get(color) + "の羊");
+            addItem(MekUtItems.BABY_SHEEPS.get(color), colorNames.get(color) + "の仔羊");
+            addItem(MekUtItems.SHEARED_SHEEPS.get(color), "毛刈りされた" + colorNames.get(color) + "の羊");
+        }
+        addItem(MekUtItems.SNOW_GOLEM, "雪だるま");
+        addItem(MekUtItems.CREEPER, "クリーパー");
+        addItem(MekUtItems.BABY_CREEPER, "小さな緑の悪魔");
+        addItem(MekUtItems.CHARGED_CREEPER, "帯電クリーパー");
+        addItem(MekUtItems.CHARGED_BABY_CREEPER, "帯電子どもクリーパー");
+        addItem(MekUtItems.ENDERMAN, "エンダーマン");
+        addItem(MekUtItems.BABY_ENDERMAN, "子どもエンダーマン");
+        addItem(MekUtItems.SHULKER, "シュルカー");
+        addItem(MekUtItems.ZOMBIFIED_PIGLIN, "ゾンビピグリン");
+        addItem(MekUtItems.BABY_ZOMBIFIED_PIGLIN, "かつて子どもゾンビピッグマンと呼ばれていたもの");
+        addItem(MekUtItems.ELDER_GUARDIAN, "五大ボスの妨害系代表");
+        addItem(MekUtItems.GUARDIAN, "ガーディアン");
+        addItem(MekUtItems.ZOMBIE, "ゾンビ");
+        addItem(MekUtItems.BABY_ZOMBIE, "子どもゾンビ");
+        addItem(MekUtItems.SKELETON, "スケルトン");
+        addItem(MekUtItems.BABY_SKELETON, "子どもスケルトン");
+        addItem(MekUtItems.WITHER_SKELETON, "ウィザースケルトン");
+        addItem(MekUtItems.BABY_WITHER_SKELETON, "子どもウィザースケルトン");
+        addItem(MekUtItems.BLAZE, "ポテト屋");
+        addItem(MekUtItems.WITHER, "中間素材");
     }
 
     protected void addMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String translation) {

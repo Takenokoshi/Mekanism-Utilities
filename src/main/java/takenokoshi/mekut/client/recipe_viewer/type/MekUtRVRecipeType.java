@@ -9,6 +9,7 @@ import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
+import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
 public class MekUtRVRecipeType {
@@ -16,60 +17,72 @@ public class MekUtRVRecipeType {
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> BREEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.BREEDING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.BREEDING_CHAMBER);
+            MekUtMachines.BREEDING_CHAMBER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.BREEDING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> BUTCHERING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.BUTCHERING, ItemStackToDoubleItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.BUTCHERING_MACHINE);
+            MekUtMachines.BUTCHERING_MACHINE,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.BUTCHERING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToItemStackRecipe, ?> CHARGING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.CHARGING, ItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.CHARGING_MACHINE);
+            MekUtMachines.CHARGING_MACHINE,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.CHARGING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.FEEDING_CHAMBER);
+            MekUtMachines.FEEDING_CHAMBER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.FEEDING));
 
     public static final RVRecipeTypeWrapper<?, FluidToItemStackRecipe, ?> FREEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FREEZING, FluidToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.FREEZING_MACHINE);
+            MekUtMachines.FREEZING_MACHINE,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.FREEZING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackFluidToItemStackRecipe, ?> HYDRAULIC_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.HYDRAULIC_EXTRACTING, ItemStackFluidToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.HYDRAULIC_EXTRACTOR);
+            MekUtMachines.HYDRAULIC_EXTRACTOR,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.HYDRAULIC_EXTRACTION));
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> LIFE_SYNTHESIZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.LIFE_SYNTHESIZING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.LIFE_SYNTHESIZER);
+            MekUtMachines.LIFE_SYNTHESIZER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.LIFE_SYNTHESIS));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToItemStackRecipe, ?> MINERAL_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.MINERAL_EXTRACTING, ItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.MINERAL_EXTRACTOR);
+            MekUtMachines.MINERAL_EXTRACTOR,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.MINERAL_EXTRACTION));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToChemicalRecipe, ?> SCULK_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SCULK_EXTRACTING, ItemStackToChemicalRecipe.class,
             -20, -12, 132, 62,
-            MekUtMachines.SCULK_EXTRACTOR);
+            MekUtMachines.SCULK_EXTRACTOR,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SCULK_EXTRACTION));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToDoubleItemStackRecipe, ?> SHEARING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SHEARING, ItemStackToDoubleItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.SHEARING_MACHINE);
+            MekUtMachines.SHEARING_MACHINE,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SHEARING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> SPAWNING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SPAWNING, ItemStackItemStackToItemStackRecipe.class,
             -28, -16, 144, 54,
-            MekUtMachines.SPAWNING_CHAMBER);
+            MekUtMachines.SPAWNING_CHAMBER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SPAWNING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToFluidRecipe, ?> SQUEEZING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SQUEEZING, ItemStackToFluidRecipe.class,
             -20, -12, 132, 62,
-            MekUtMachines.SQUEEZER);
+            MekUtMachines.SQUEEZER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SQUEEZING));
 }

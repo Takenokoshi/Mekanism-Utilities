@@ -8,6 +8,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.tile.base.TileEntityMekanism;
+import net.minecraft.world.level.ItemLike;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.tile.factory.*;
@@ -106,6 +107,10 @@ public class MekUtFactoryType<TILE extends TileEntityMekanism, CONTAINER extends
         public Map<KEY, MachineRegistryObject<?, ?, ?, ?, ?>> getMap(
                 MekUtFactoryType<?, ?> factoryType) {
             return internalTable.get(factoryType.ordinal);
+        }
+
+        public ItemLike[] getItemArray(MekUtFactoryType<?, ?> factoryType) {
+            return getMap(factoryType).values().toArray(ItemLike[]::new);
         }
 
     }
