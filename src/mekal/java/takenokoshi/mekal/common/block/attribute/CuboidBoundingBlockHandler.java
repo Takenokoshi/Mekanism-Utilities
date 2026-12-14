@@ -1,4 +1,4 @@
-package takenokoshi.mekut.common.block.attribute;
+package takenokoshi.mekal.common.block.attribute;
 
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeHasBounding;
