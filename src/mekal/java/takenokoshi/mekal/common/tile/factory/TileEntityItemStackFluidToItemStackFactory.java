@@ -58,7 +58,7 @@ import takenokoshi.mekal.api.recipes.cache.ItemStackConstantFluidToObjectCachedR
 import takenokoshi.mekal.api.recipes.cache.MekALTwoInputCachedRecipe;
 import takenokoshi.mekal.common.recipe.lookup.ItemFluidRecipeLookupHandler;
 import takenokoshi.mekal.common.recipe.lookup.monitor.ItemStackConstantFluidFactoryRecipeLookupMonitor;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.common.upgrade.ItemStackFluidToItemStackMachineUpgradeData;
 import takenokoshi.mekal.common.util.MekALUpgradeUtils;
 

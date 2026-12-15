@@ -45,7 +45,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackToChemicalMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackToChemicalMachine;
 import takenokoshi.mekal.common.upgrade.ItemStackToChemicalUpgradeData;
 
 public abstract class TileEntityItemStackToChemicalFactory extends TileEntityMekALFactory<ItemStackToChemicalRecipe>

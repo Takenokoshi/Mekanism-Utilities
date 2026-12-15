@@ -12,7 +12,7 @@ import mekanism.client.recipe_viewer.emi.recipe.MekanismEmiHolderRecipe;
 import mekanism.common.inventory.container.slot.SlotOverlay;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackFluidToItemStackMachine;
 
 public class ItemStackFluidToItemStackEmiRecipe extends MekanismEmiHolderRecipe<ItemStackFluidToItemStackRecipe> {
 

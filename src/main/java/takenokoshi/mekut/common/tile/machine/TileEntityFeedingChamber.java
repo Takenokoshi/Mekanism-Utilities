@@ -11,7 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackItemStackToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackItemStackToItemStackMachine;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 

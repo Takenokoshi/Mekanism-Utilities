@@ -45,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.cache.MekALOneInputCachedRecipe;
-import takenokoshi.mekal.common.tile.prefab.TileEntityFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityFluidToItemStackMachine;
 import takenokoshi.mekal.common.upgrade.FluidToItemStackMachineUpgradeData;
 
 public abstract class TileEntityFluidToItemStackFactory

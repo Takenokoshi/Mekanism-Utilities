@@ -27,9 +27,9 @@ import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
-import takenokoshi.mekal.common.tile.prefab.TileEntityFluidToItemStackMachine;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackFluidToItemStackMachine;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackToFluidMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackToFluidMachine;
 
 public class MachineRegistryHelper {
     public static <ITEM extends Item> void addAttachmentOnlyContainersElectricMachine(

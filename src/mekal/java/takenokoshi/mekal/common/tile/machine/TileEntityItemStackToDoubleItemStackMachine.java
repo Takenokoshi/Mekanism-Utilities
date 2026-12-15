@@ -1,4 +1,4 @@
-package takenokoshi.mekal.common.tile.prefab;
+package takenokoshi.mekal.common.tile.machine;
 
 import java.util.Collections;
 import java.util.List;

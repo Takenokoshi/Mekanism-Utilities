@@ -42,7 +42,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.cache.MekALTwoInputCachedRecipe;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackItemStackToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackItemStackToItemStackMachine;
 
 public abstract class TileEntityItemStackItemStackToItemStackFactory
         extends TileEntityMekALFactory<ItemStackItemStackToItemStackRecipe>

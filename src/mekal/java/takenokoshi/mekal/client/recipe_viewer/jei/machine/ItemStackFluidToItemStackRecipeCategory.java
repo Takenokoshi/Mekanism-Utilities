@@ -19,7 +19,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
-import takenokoshi.mekal.common.tile.prefab.TileEntityItemStackFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityItemStackFluidToItemStackMachine;
 
 public class ItemStackFluidToItemStackRecipeCategory extends HolderRecipeCategory<ItemStackFluidToItemStackRecipe> {
 

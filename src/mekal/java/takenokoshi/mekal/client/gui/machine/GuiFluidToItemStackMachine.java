@@ -16,7 +16,7 @@ import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import takenokoshi.mekal.common.tile.prefab.TileEntityFluidToItemStackMachine;
+import takenokoshi.mekal.common.tile.machine.TileEntityFluidToItemStackMachine;
 
 public class GuiFluidToItemStackMachine<TILE extends TileEntityFluidToItemStackMachine, CONTAINER extends MekanismTileContainer<TILE>>
         extends GuiConfigurableTile<TILE, CONTAINER> {
