@@ -5,7 +5,6 @@ import org.jetbrains.annotations.Nullable;
 
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.tile.base.TileEntityMekanism;
-import mekanism.common.tile.interfaces.IBoundingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -14,9 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import takenokoshi.mekal.common.tile.component.BoundingTileComponentConfig;
-import takenokoshi.mekal.common.tile.component.config.BoundingIOInfo;
+import takenokoshi.mekal.common.tile.interfaces.IBoundingSideConfiguration;
 
-public abstract class TileEntityBoundingConfigurable extends TileEntityMekanism implements IBoundingBlock {
+/** Indev not completed */
+public abstract class TileEntityBoundingConfigurable extends TileEntityMekanism implements IBoundingSideConfiguration {
 
     protected final BoundingTileComponentConfig configComponent;
 
@@ -29,22 +29,9 @@ public abstract class TileEntityBoundingConfigurable extends TileEntityMekanism 
     @NotNull
     protected abstract BoundingTileComponentConfig createConfigComponent();
 
+    @Override
     public BoundingTileComponentConfig getConfigComponent() {
         return configComponent;
-    }
-
-    @Override
-    public boolean isOffsetCapabilityDisabled(@NotNull BlockCapability<?, @Nullable Direction> capability,
-            Direction side, @NotNull Vec3i offset) {
-        String portName = configComponent.getPortNameIfPresent(side, offset);
-        if (portName == null) {
-            return true;
-        }
-        BoundingIOInfo<?> info = configComponent.getInfoByCapability(capability, portName);
-        if (info == null) {
-            return true;
-        }
-        return !info.canInput() && !info.canOutput();
     }
 
     @Override
@@ -55,10 +42,10 @@ public abstract class TileEntityBoundingConfigurable extends TileEntityMekanism 
             return null;
         }
         // 以下、作成途中
-        if (capability == Capabilities.ENERGY.block()) {
-
+        if (capability == Capabilities.ENERGY.block() && energyHandlerManager != null) {
+            return energyHandlerManager.resolve(capability, side);
         }
-        return IBoundingBlock.super.getOffsetCapabilityIfEnabled(capability, side, offset);
+        return IBoundingSideConfiguration.super.getOffsetCapabilityIfEnabled(capability, side, offset);
     }
 
 }
