@@ -14,6 +14,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import takenokoshi.mekal.common.RecipeTypeReloadListener;
+import takenokoshi.mekut.common.capabilities.MekUtCapabilities;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
@@ -22,6 +23,7 @@ import takenokoshi.mekut.common.registries.MekUtCustomIngredientTypes;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
+import takenokoshi.mekut.common.registries.MekUtParticleTypes;
 import takenokoshi.mekut.common.registries.MekUtRecipeSerializersInternal;
 
 @SuppressWarnings("unused")
@@ -39,6 +41,8 @@ public class MekUt {
 
     public MekUt(IEventBus modEventBus, ModContainer modContainer) {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::addReloadListenersLowest);
+        modEventBus.addListener(EventPriority.HIGH, MekUtCapabilities::registerProxyableCapabilities);
+        modEventBus.addListener(MekUtCapabilities::registerCapabilities);
         modEventBus.addListener(this::commonSetup);
         addRegistrationListeners(modEventBus);
     }
@@ -53,6 +57,7 @@ public class MekUt {
         MekUtRecipeType.RECIPE_TYPES.register(modEventBus);
         MekUtRecipeSerializersInternal.RECIPE_SERIALIZERS.register(modEventBus);
         MekUtCreativeTabs.CREATIVE_TABS.register(modEventBus);
+        MekUtParticleTypes.PARTICLE_TYPES.register(modEventBus);
     }
 
     public void setRecipeCacheManager(RecipeTypeReloadListener recipeCacheManager) {

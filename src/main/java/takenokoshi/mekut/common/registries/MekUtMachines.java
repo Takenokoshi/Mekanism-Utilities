@@ -26,6 +26,7 @@ import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
+import takenokoshi.mekut.common.tile.beam.TileEntityProtonBeamGenerator;
 import takenokoshi.mekut.common.tile.factory.*;
 import takenokoshi.mekut.common.tile.machine.*;
 
@@ -200,6 +201,16 @@ public class MekUtMachines {
                         .addBasic(TileEntitySubMaterialConverter.MAX_CHEMICAL)
                         .build());
     }
+
+    public static final SimpleMachineRegistryObject<TileEntityProtonBeamGenerator> PROTON_BEAM_GENERATOR = MACHINES
+            .registerSimple("proton_beam_generator",
+                    MekUtAttachedSideConfig.PROTON_BEAM_GENERATOR,
+                    TileEntityProtonBeamGenerator::new,
+                    TileEntityProtonBeamGenerator.class)
+            .withEnergyConfig(MekanismConfig.usage.laser, MekanismConfig.storage.laser)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+            });
 
     public static final MekUtFactoryRegistryTable<MekUtTier> FACTORIES = new MekUtFactoryRegistryTable<>(
             MekUtTier.class);

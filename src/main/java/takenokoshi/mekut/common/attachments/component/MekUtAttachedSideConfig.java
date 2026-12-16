@@ -9,11 +9,19 @@ import mekanism.common.lib.transmitter.TransmissionType;
 
 public class MekUtAttachedSideConfig {
     public static final AttachedSideConfig SUBMATERIAL_CONVERTER = createSubMaterialConverter();
+    public static final AttachedSideConfig PROTON_BEAM_GENERATOR = createProtonBeamGenerator();
 
     private static AttachedSideConfig createSubMaterialConverter(){
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
         configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
+        return new AttachedSideConfig(configInfo);
+    }
+
+    private static AttachedSideConfig createProtonBeamGenerator(){
+        Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
+        configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         return new AttachedSideConfig(configInfo);
     }
 }

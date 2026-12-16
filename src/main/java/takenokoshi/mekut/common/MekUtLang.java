@@ -4,6 +4,8 @@ import mekanism.api.text.ILangEntry;
 import net.minecraft.Util;
 
 public enum MekUtLang implements ILangEntry {
+    BEAM_PROTON("beam", "proton"),
+    BEAM_NEUTRON("beam", "neutron"),
     MEKUT("constants", "mod_name"),
     ;
 

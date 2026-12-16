@@ -15,6 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import takenokoshi.mekal.client.gui.factory.GuiFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackFluidToItemStackFactory;
@@ -28,13 +29,16 @@ import takenokoshi.mekal.client.gui.machine.GuiItemStackToChemicalMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
+import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
+import takenokoshi.mekut.client.particle.BeamParticle;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
+import takenokoshi.mekut.common.registries.MekUtParticleTypes;
 import takenokoshi.mekut.common.tier.MekUtTier;
 import takenokoshi.mekut.common.tile.factory.*;
 import takenokoshi.mekut.common.tile.machine.*;
@@ -49,6 +53,11 @@ public class MekUtClientRegistration {
                 ItemBlockRenderTypes.setRenderLayer(fluid.value(), RenderType.translucent());
             }
         });
+    }
+
+    @SubscribeEvent
+    public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(MekUtParticleTypes.BEAM.get(), BeamParticle.Factory::new);
     }
 
     @SubscribeEvent
@@ -77,6 +86,8 @@ public class MekUtClientRegistration {
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
                 GuiSubMaterialConverter::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.PROTON_BEAM_GENERATOR.getContainer(),
+                GuiProtonBeamGenerator::new);
 
         for (MekUtTier tier : MekUtTier.values()) {
             ClientRegistrationUtil.registerScreen(event,
