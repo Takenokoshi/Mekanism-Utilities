@@ -82,6 +82,8 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 "A machine that squeezes fluids out of items.");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry,
                 "A machine that independently converts secondary materials for use in Metallurgic Infusers and Osmium Compressors.");
+        addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry,
+                "Consumes energy and hydrogen to fire proton beams.");
     }
 
 }

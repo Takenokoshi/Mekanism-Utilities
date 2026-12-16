@@ -175,6 +175,7 @@
   "description.mekut.hydraulic_extractor": "A machine that uses water to extract more materials from ores.",
   "description.mekut.life_synthesizer": "A machine that creates mobs.",
   "description.mekut.mineral_extractor": "A machine that extracts more minerals from ores.",
+  "description.mekut.proton_beam_generator": "Consumes energy and hydrogen to fire proton beams.",
   "description.mekut.sculk_extractor": "A machine that produces sculk using mobs as raw materials.",
   "description.mekut.shearing_machine": "A machine that shears mobs.",
   "description.mekut.spawning_chamber": "A machine that summons mobs.",

@@ -86,6 +86,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry, "モブを召喚する機械です。");
         addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
+        addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry, "エネルギーと水素を消費して陽子ビームを発射します。");
 
         addBlock(MekUtFluids.GLOWSTONE_SOLVENT::getBlock, "グロウストーン溶媒");
 

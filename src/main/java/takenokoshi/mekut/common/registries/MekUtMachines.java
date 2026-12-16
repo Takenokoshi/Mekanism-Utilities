@@ -7,8 +7,11 @@ import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeSideConfig;
+import mekanism.common.block.attribute.AttributeStateFacing;
+import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.config.MekanismConfig;
+import mekanism.common.content.blocktype.BlockShapes;
 import mekanism.common.content.blocktype.Machine;
 import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.lib.transmitter.TransmissionType;
@@ -16,6 +19,7 @@ import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
@@ -208,6 +212,9 @@ public class MekUtMachines {
                     TileEntityProtonBeamGenerator::new,
                     TileEntityProtonBeamGenerator.class)
             .withEnergyConfig(MekanismConfig.usage.laser, MekanismConfig.storage.laser)
+            .without(AttributeStateFacing.class)
+            .with(new AttributeStateFacing(BlockStateProperties.FACING, FacePlacementType.SELECTED_FACE))
+            .withCustomShape(BlockShapes.LASER)
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.CHEMICAL, TransmissionType.ENERGY,
             });

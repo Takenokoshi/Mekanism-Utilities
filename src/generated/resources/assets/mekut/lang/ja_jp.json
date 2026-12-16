@@ -171,6 +171,7 @@
   "description.mekut.hydraulic_extractor": "水を消費して鉱石からより多くの素材を入手する機械です。",
   "description.mekut.life_synthesizer": "モブを作り出す機械です。",
   "description.mekut.mineral_extractor": "鉱石からより多くの鉱物を得られる機械です。",
+  "description.mekut.proton_beam_generator": "エネルギーと水素を消費して陽子ビームを発射します。",
   "description.mekut.sculk_extractor": "モブを原料にスカルクを生産する機械です。",
   "description.mekut.shearing_machine": "モブから刈り取る機械です。",
   "description.mekut.spawning_chamber": "モブを召喚する機械です。",
