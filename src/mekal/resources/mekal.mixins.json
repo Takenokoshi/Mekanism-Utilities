@@ -4,7 +4,11 @@
     "compatibilityLevel": "JAVA_21",
     "plugin": "takenokoshi.mekal.mixin.MekALMixinConfig",
     "mixins": [
+        "mekanism.TileComponentEjectorMixin",
         "mekanism.TileEntityMekanismMixin"
+    ],
+    "client": [
+        "mekanism.SideDataButtonMixin"
     ],
     "injectors": {
         "defaultRequire": 1

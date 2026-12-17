@@ -3,12 +3,12 @@ package takenokoshi.mekal.common.block.attribute;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeHasBounding;
 import mekanism.common.block.attribute.AttributeHasBounding.TriBooleanFunction;
-import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.common.MekAL;
+import takenokoshi.mekal.common.RelativeOffset;
 
 /**
  * オーバーフローの対策をしてないが、
@@ -55,37 +55,21 @@ public class CuboidBoundingBlockHandler implements AttributeHasBounding.HandleBo
     @Override
     public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data,
             TriBooleanFunction<Level, BlockPos, DATA> predicate) {
-        BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         Direction frontDir = Attribute.getFacing(state);
         if (frontDir == null) {
             frontDir = Direction.NORTH;
         }
-        Direction rightDir = MekanismUtils.getRight(frontDir);
         for (int y = -below; y <= above; y++) {
-            // ループの始めに、座標を初期化する。y座標はループ内で変動無し
-            mutable.setWithOffset(pos, 0, y, 0);
-            // 前後方向のループ前に、前後方向の初期値を一番後ろにしておく
-            mutable.move(frontDir.getOpposite(), back);
             for (int f = -back; f <= front; f++) {
-                // 左右方向のループ前に、左右方向の初期値を一番左にしておく
-                mutable.move(rightDir.getOpposite(), left);
                 for (int r = -left; r <= right; r++) {
-                    // メイン座標は確認を行わない、Mekanismの既存BoundingBlockに合わせた設計
                     if (y == 0 && f == 0 && r == 0) {
-                        // 次のループが始まる前に、一つ右に座標を進める
-                        mutable.move(rightDir, 1);
                         continue;
                     }
-                    if (!predicate.accept(level, mutable, data)) {
+                    BlockPos targetPos = new RelativeOffset(f, r, y).getPos(pos, frontDir);
+                    if (!predicate.accept(level, targetPos, data)) {
                         return false;
                     }
-                    // 次のループが始まる前に、一つ右に座標を進める
-                    mutable.move(rightDir, 1);
                 }
-                // 次のループが始まる前に、一つ前に座標を進める
-                mutable.move(frontDir, 1);
-                // 次のループが始まる前に、左右方向の座標を戻しておく
-                mutable.move(rightDir.getOpposite(), left + right + 1);
             }
         }
         return true;

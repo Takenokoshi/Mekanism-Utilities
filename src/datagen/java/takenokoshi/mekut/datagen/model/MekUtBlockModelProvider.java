@@ -1,9 +1,14 @@
 package takenokoshi.mekut.datagen.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
+import mekanism.common.Mekanism;
+import mekanism.generators.common.MekanismGenerators;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -17,10 +22,17 @@ import takenokoshi.mekut.common.tier.MekUtTier;
 
 public class MekUtBlockModelProvider extends BlockStateProvider {
 
+    public static final ExistingFileHelper.ResourceType TEXTURE = new ExistingFileHelper.ResourceType(
+            PackType.CLIENT_RESOURCES, ".png", "textures");
+    protected static final ExistingFileHelper.ResourceType MODEL = new ExistingFileHelper.ResourceType(
+            PackType.CLIENT_RESOURCES, ".json", "models");
     private static final String PARTICLE = "particle";
+
+    private final ExistingFileHelper exFileHelper;
 
     public MekUtBlockModelProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, MekUt.MODID, exFileHelper);
+        this.exFileHelper = exFileHelper;
     }
 
     @Override
@@ -42,6 +54,8 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         for (MekUtFactoryType<?, ?> factoryType : MekUtFactoryType.values()) {
             factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");
         }
+
+        spallationMachine();
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
@@ -76,6 +90,56 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                         .build();
             });
             simpleBlockItem(machineRegistryObject.getBlock().value(), model);
+        });
+    }
+
+    private void spallationMachine() {
+
+        exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
+
+        var builder = models().getBuilder("block/machime/spallation_machine")
+                .texture(PARTICLE, Mekanism.rl("block/sps_casing"))
+                .customLoader(CompositeModelAdvancedBuilder::begin);
+
+        List<String> renderOrder = new ArrayList<>();
+
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                for (int y = 2; y >= 0; y--) {
+                    if (x * (y - 1) * z != 0 || (x == 0 && y == 1 && z == 0)) {
+                        continue;
+                    } else if (x * (y - 1) != 0 || (y - 1) * z != 0 || z * x != 0) {
+                        renderOrder.add("pos_" + x + "_" + y + "_" + z);
+                        builder.modifiedExistingChildStart("pos_" + x + "_" + y + "_" + z,
+                                Mekanism.rl("block/sps_casing"))
+                                .rootTransforms()
+                                .translation(x, y, z)
+                                .backToModifiedChildBuilder()
+                                .backToCompositeBuilder();
+                    } else {
+                        renderOrder.add("pos_" + x + "_" + y + "_" + z);
+                        builder.modifiedExistingChildStart("pos_" + x + "_" + y + "_" + z,
+                                MekanismGenerators.rl("block/fusion/port"))
+                                .rootTransforms()
+                                .translation(x, y, z)
+                                .backToModifiedChildBuilder()
+                                .backToCompositeBuilder();
+                    }
+                }
+            }
+        }
+
+        var model = builder
+                .block()
+                .itemRenderOrder(renderOrder.toArray(String[]::new))
+                .end();
+
+        getVariantBuilder(MekUtMachines.SPALLATION_MACHINE.getBlock().value()).forAllStates(state -> {
+            Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(((int) facing.toYRot() + 180) % 360)
+                    .build();
         });
     }
 

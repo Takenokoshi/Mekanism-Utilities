@@ -30,6 +30,7 @@ import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
+import takenokoshi.mekut.client.gui.machine.GuiSpallationMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.particle.BeamParticle;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
@@ -82,6 +83,8 @@ public class MekUtClientRegistration {
                 GuiItemStackToDoubleItemStackMachine<TileEntityShearingMachine, MekanismTileContainer<TileEntityShearingMachine>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SPAWNING_CHAMBER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntitySpawningChamber, MekanismTileContainer<TileEntitySpawningChamber>>::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SPALLATION_MACHINE.getContainer(),
+                GuiSpallationMachine::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SQUEEZER.getContainer(),
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),

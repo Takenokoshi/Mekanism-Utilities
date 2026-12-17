@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
+import mekanism.common.registries.MekanismChemicals;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -14,6 +15,7 @@ import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.SpallationRecipeBuilder;
 
 public class MekUtRecipeProvider extends RecipeProvider {
 
@@ -47,6 +49,14 @@ public class MekUtRecipeProvider extends RecipeProvider {
                         IngredientCreatorAccess.item().from(Tags.Items.GRAVELS, 1),
                         new ItemStack(Items.FLINT, 2))
                 .build(recipeOutput, MekUt.rl("mineral_extracting/flint"));
+
+        SpallationRecipeBuilder
+                .spallation(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SPENT_NUCLEAR_WASTE, 10))
+                .proton(1.0D)
+                .neutron(1.0D)
+                .addOutput(MekanismChemicals.GOLD.asStack(10L))
+                .build(recipeOutput, MekUt.rl("spallation/test"));
     }
 
 }

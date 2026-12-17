@@ -21,12 +21,16 @@ import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
+import takenokoshi.mekal.common.block.attribute.CustomBoundingBlockHandler;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
 import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
 import takenokoshi.mekal.common.util.MekALMathUtils;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.attachments.component.MekUtAttachedSideConfig;
+import takenokoshi.mekut.common.block.MekUtBlockShapes;
+import takenokoshi.mekut.common.block.attribute.MekUtBoundingHelper;
+import takenokoshi.mekut.common.capabilities.MekUtCapabilities;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
@@ -169,6 +173,21 @@ public class MekUtMachines {
             .withEnergyConfig(MekanismConfig.usage.antiprotonicNucleosynthesizer,
                     MekanismConfig.storage.antiprotonicNucleosynthesizer)
             .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
+
+    public static final SimpleMachineRegistryObject<TileEntitySpallationMachine> SPALLATION_MACHINE = MACHINES
+            .registerSimple("spallation_machine",
+                    MekUtAttachedSideConfig.SPALLATION_MACHINE,
+                    TileEntitySpallationMachine::new,
+                    builder -> builder
+                            .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
+                    TileEntitySpallationMachine.class)
+            .withSideConfig(TransmissionType.CHEMICAL)
+            .withCustomShape(MekUtBlockShapes.SPALLATION_MACHINE)
+            .withBounding(new CustomBoundingBlockHandler(
+                    MekUtBoundingHelper::spalltionMachineBound,
+                    1, 1,
+                    1, 1,
+                    2, 0));
 
     public static final SimpleMachineRegistryObject<TileEntitySqueezer> SQUEEZER = MACHINES
             .registerSimple("squeezer",

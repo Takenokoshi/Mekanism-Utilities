@@ -24,6 +24,7 @@ import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.common.util.MekALUpgradeUtils;
@@ -101,7 +102,7 @@ public class TileEntityProtonBeamGenerator extends TileEntityConfigurableMachine
             lastEnergyUsage = maxPowerThisTick * energyContainer.getEnergyPerTick();
             energyContainer.extract(lastEnergyUsage, Action.EXECUTE, AutomationType.INTERNAL);
             BeamHandler.fire(this, BeamType.PROTON, getDirection(), maxPowerThisTick,
-                    MekanismConfig.general.laserRange.get());
+                    MekanismConfig.general.laserRange.get(), Vec3i.ZERO);
         }
         return sendUpdatePacket;
     }
