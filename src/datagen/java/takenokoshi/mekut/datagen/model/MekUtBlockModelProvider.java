@@ -16,6 +16,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekal.datagen.model.CompositeModelAdvancedBuilder;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.block.attribute.MekUtBoundingHelper;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tier.MekUtTier;
@@ -55,6 +56,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
             factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");
         }
 
+        protonAcclerator();
         spallationMachine();
     }
 
@@ -135,6 +137,58 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 .end();
 
         getVariantBuilder(MekUtMachines.SPALLATION_MACHINE.getBlock().value()).forAllStates(state -> {
+            Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(((int) facing.toYRot() + 180) % 360)
+                    .build();
+        });
+    }
+
+    private void protonAcclerator() {
+        exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
+        var builder = models().getBuilder("block/machime/proton_acclerator")
+                .texture(PARTICLE, Mekanism.rl("block/sps_casing"))
+                .customLoader(CompositeModelAdvancedBuilder::begin);
+
+        List<String> renderOrder = new ArrayList<>();
+        for (int x = -7; x <= 7; x++) {
+            for (int z = -1; z <= 13; z++) {
+                for (int y = 0; y <= 2; y++) {
+                    if (!MekUtBoundingHelper.protonAcceleratorBound(-z, x, y)) {
+                        continue;
+                    }
+                    String posName = "pos_" + x + "_" + y + "_" + z;
+                    renderOrder.add(posName);
+                    boolean isPort = false;
+                    if (x == 0) {
+                        if (z == 0 && y != 1) {
+                            isPort = true;
+                        }
+                        if (y == 1 && (z == 1 || z == -1)) {
+                            isPort = true;
+                        }
+                    }
+                    if ((x == -7 || x == 7) && y == 1 && z == 0) {
+                        isPort = true;
+                    }
+                    builder.modifiedExistingChildStart(posName, isPort
+                            ? Mekanism.rl("block/sps_port")
+                            : Mekanism.rl("block/sps_casing"))
+                            .rootTransforms()
+                            .translation(x, y, z)
+                            .backToModifiedChildBuilder()
+                            .backToCompositeBuilder();
+                }
+            }
+        }
+
+        var model = builder
+                .block()
+                .itemRenderOrder(renderOrder.toArray(String[]::new))
+                .end();
+
+        getVariantBuilder(MekUtMachines.PROTON_ACCLERATOR.getBlock().value()).forAllStates(state -> {
             Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
             return ConfiguredModel.builder()
                     .modelFile(model)

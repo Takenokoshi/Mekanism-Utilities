@@ -24,7 +24,8 @@
                 "mekanism:redstone_control",
                 "mekanism:security",
                 "mekanism:side_config",
-                "mekanism:upgrades"
+                "mekanism:upgrades",
+                "mekanism:energy"
               ],
               "source": "block_entity"
             }

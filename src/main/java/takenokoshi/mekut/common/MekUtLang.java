@@ -6,6 +6,10 @@ import net.minecraft.Util;
 public enum MekUtLang implements ILangEntry {
     BEAM_PROTON("beam", "proton"),
     BEAM_NEUTRON("beam", "neutron"),
+    BEAMDIR_LEFT("beam_direction", "left"),
+    BEAMDIR_RIGHT("beam_direction", "right"),
+    BEAMDIR_TOGGLE("beam_direction", "togle"),
+    BEAM_POWER("beam_power", "power"),
     MEKUT("constants", "mod_name"),
     ;
 

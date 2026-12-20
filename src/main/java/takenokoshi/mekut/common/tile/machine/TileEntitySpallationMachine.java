@@ -23,8 +23,11 @@ import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
+import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
+import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
+import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
@@ -54,6 +57,8 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
         implements ChemicalRecipeLookupHandler<SpallationRecipe>, IBoundingSideConfig, IBeamReceptor {
 
     public static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
+            RecipeError.NOT_ENOUGH_ENERGY,
+            RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
@@ -70,6 +75,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
 
     private IChemicalTank inputTank;
     private List<IChemicalTank> outputTanks;
+    private MachineEnergyContainer<?> energyContainer;
 
     private final IInputHandler<ChemicalStack> inputHandler;
     private final IOutputHandler<List<ChemicalStack>> outputHandler;
@@ -78,17 +84,22 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
     private double usingProtonThisTick;
     private RelativeSide neutronDir = RelativeSide.FRONT;
 
+    private int operationPerTick;
+
     public TileEntitySpallationMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES);
         ConfigInfo chemicalConfig = configComponent.getConfig(TransmissionType.CHEMICAL);
         chemicalConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo(true, false, inputTank));
         chemicalConfig.addSlotInfo(DataType.OUTPUT, new ChemicalSlotInfo(false, true, outputTanks));
+        var tanks = new ArrayList<>(outputTanks);
+        tanks.add(inputTank);
+        chemicalConfig.addSlotInfo(DataType.INPUT_OUTPUT, new ChemicalSlotInfo(true, true, tanks));
         for (RelativeSide side : RelativeSide.values()) {
             chemicalConfig.setDataType(side != RelativeSide.RIGHT ? DataType.INPUT : DataType.OUTPUT, side);
         }
         chemicalConfig.setCanEject(true);
         chemicalConfig.setEjecting(true);
-
+        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.CHEMICAL);
         ejectorComponent.setCanChemicalTankEject((type, tank) -> tank != inputTank);
@@ -114,6 +125,15 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
             outputTanks.add(tank);
         }
         this.outputTanks = List.copyOf(outputTanks);
+        return builder.build();
+    }
+
+    @NotNull
+    @Override
+    protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener,
+            IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
+        EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
+        builder.addContainer(energyContainer = MachineEnergyContainer.input(this, recipeCacheUnpauseListener));
         return builder.build();
     }
 
@@ -147,6 +167,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
                 .setErrorsChanged(this::onErrorsChanged)
                 .setCanHolderFunction(this::canFunction)
                 .setActive(this::setActive)
+                .setEnergyRequirements(energyContainer::getEnergyPerTick, energyContainer)
                 .setOnFinish(this::markForSave)
                 .setBaselineMaxOperations(BASE_LINE);
     }
@@ -183,6 +204,14 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
         if (type == BeamType.PROTON && from != null) {
             lastReceivedProton[RelativeSide.fromDirections(getDirection(), from).ordinal()] += power;
         }
+    }
+
+    public MachineEnergyContainer<?> getEnergyContainer() {
+        return energyContainer;
+    }
+
+    public int getOperationPerTick() {
+        return operationPerTick;
     }
 
 }

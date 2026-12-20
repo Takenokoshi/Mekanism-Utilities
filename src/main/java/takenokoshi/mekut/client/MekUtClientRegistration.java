@@ -29,6 +29,7 @@ import takenokoshi.mekal.client.gui.machine.GuiItemStackToChemicalMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToDoubleItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
+import takenokoshi.mekut.client.gui.beam.GuiProtonAccelerator;
 import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
 import takenokoshi.mekut.client.gui.machine.GuiSpallationMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
@@ -77,6 +78,8 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.LIFE_SYNTHESIZER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityLifeSynthesizer, MekanismTileContainer<TileEntityLifeSynthesizer>>::new);
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.MINERAL_EXTRACTOR.getContainer());
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.PROTON_ACCLERATOR.getContainer(),
+                GuiProtonAccelerator::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SCULK_EXTRACTOR.getContainer(),
                 GuiItemStackToChemicalMachine<TileEntitySculkExtractor, MekanismTileContainer<TileEntitySculkExtractor>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SHEARING_MACHINE.getContainer(),

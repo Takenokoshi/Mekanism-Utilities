@@ -1,5 +1,6 @@
 package takenokoshi.mekut.common.registries;
 
+import mekanism.api.Upgrade;
 import mekanism.common.MekanismLang;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
@@ -8,6 +9,7 @@ import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeSideConfig;
 import mekanism.common.block.attribute.AttributeStateFacing;
+import mekanism.common.block.attribute.AttributeUpgradeSupport;
 import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.config.MekanismConfig;
@@ -34,6 +36,7 @@ import takenokoshi.mekut.common.capabilities.MekUtCapabilities;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType.MekUtFactoryRegistryTable;
 import takenokoshi.mekut.common.tier.MekUtTier;
+import takenokoshi.mekut.common.tile.beam.TileEntityProtonAccelerator;
 import takenokoshi.mekut.common.tile.beam.TileEntityProtonBeamGenerator;
 import takenokoshi.mekut.common.tile.factory.*;
 import takenokoshi.mekut.common.tile.machine.*;
@@ -137,6 +140,22 @@ public class MekUtMachines {
                     MekanismConfig.storage.enrichmentChamber)
             .with(AttributeSideConfig.ELECTRIC_MACHINE);
 
+    public static final SimpleMachineRegistryObject<TileEntityProtonAccelerator> PROTON_ACCLERATOR = MACHINES
+            .registerSimple("proton_acclerator",
+                    MekUtAttachedSideConfig.PROTON_BEAM_GENERATOR,
+                    TileEntityProtonAccelerator::new,
+                    TileEntityProtonAccelerator.class)
+            .without(AttributeUpgradeSupport.class)
+            .addSupportedUprades(new Upgrade[] { Upgrade.SPEED })
+            .withSound(MekanismSounds.ANTIPROTONIC_NUCLEOSYNTHESIZER)
+            .withCustomShape(MekUtBlockShapes.PROTON_ACCLERATOR)
+            .withBounding(new CustomBoundingBlockHandler(
+                    MekUtBoundingHelper::protonAcceleratorBound,
+                    1, 13,
+                    7, 7,
+                    2, 0))
+            .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ENERGY);
+
     public static final SimpleMachineRegistryObject<TileEntitySculkExtractor> SCULK_EXTRACTOR = MACHINES
             .registerSimple("sculk_extractor",
                     AttachedSideConfig.CHEMICAL_OUT_MACHINE,
@@ -182,6 +201,7 @@ public class MekUtMachines {
                             .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
                     TileEntitySpallationMachine.class)
             .withSideConfig(TransmissionType.CHEMICAL)
+            .withEnergyConfig(MekanismConfig.usage.laser, MekanismConfig.storage.laser)
             .withCustomShape(MekUtBlockShapes.SPALLATION_MACHINE)
             .withBounding(new CustomBoundingBlockHandler(
                     MekUtBoundingHelper::spalltionMachineBound,
