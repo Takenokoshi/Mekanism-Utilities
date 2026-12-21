@@ -47,6 +47,7 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
+                new NeutronIrradiationRecipeCategory(guiHelper, MekUtRVRecipeType.NEUTRON_IRRADIATION),
                 new ItemStackToChemicalRecipeCategory<>(guiHelper, MekUtRVRecipeType.SCULK_EXTRACTING, false),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.SPAWNING),
@@ -73,6 +74,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.MINERAL_EXTRACTING, MekUtRecipeType.MINERAL_EXTRACTING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.NEUTRON_IRRADIATION, MekUtRecipeType.NEUTRON_IRRADIATION);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SCULK_EXTRACTING, MekUtRecipeType.SCULK_EXTRACTING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
@@ -93,6 +96,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
+                MekUtRVRecipeType.NEUTRON_IRRADIATION,
                 MekUtRVRecipeType.SCULK_EXTRACTING,
                 MekUtRVRecipeType.SHEARING,
                 MekUtRVRecipeType.SPAWNING,

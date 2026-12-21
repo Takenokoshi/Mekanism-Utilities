@@ -21,7 +21,7 @@ import takenokoshi.mekut.common.recipe.ingredient.SpawnerCardbordBoxIngredient;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
-public class CraftingRecipeProvider {
+class CraftingRecipeProvider {
 
     static void buildRecipes(
             RecipeOutput recipeOutput,

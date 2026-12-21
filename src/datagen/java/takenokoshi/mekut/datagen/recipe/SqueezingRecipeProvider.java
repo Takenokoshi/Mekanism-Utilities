@@ -13,7 +13,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToFluidRecipeBuilder;
 
-public class SqueezingRecipeProvider {
+class SqueezingRecipeProvider {
 
     static void buildRecipes(RecipeOutput recipeOutput) {
         MekUtItemStackToFluidRecipeBuilder

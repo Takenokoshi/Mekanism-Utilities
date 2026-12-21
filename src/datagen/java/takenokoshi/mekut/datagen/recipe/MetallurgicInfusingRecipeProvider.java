@@ -14,7 +14,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtItems;
 
-public class MetallurgicInfusingRecipeProvider {
+class MetallurgicInfusingRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
         ItemStackChemicalToItemStackRecipeBuilder
                 .metallurgicInfusing(

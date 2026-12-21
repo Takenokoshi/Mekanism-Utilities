@@ -8,7 +8,9 @@ import mekanism.common.Mekanism;
 import mekanism.generators.common.MekanismGenerators;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -143,6 +145,8 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     .rotationY(((int) facing.toYRot() + 180) % 360)
                     .build();
         });
+
+        largeStructureItemModel(MekUtMachines.SPALLATION_MACHINE, model.getUncheckedLocation(), 0.25f);
     }
 
     private void protonAcclerator() {
@@ -195,6 +199,25 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     .rotationY(((int) facing.toYRot() + 180) % 360)
                     .build();
         });
+
+        largeStructureItemModel(MekUtMachines.PROTON_ACCLERATOR, model.getUncheckedLocation(), 0.15f);
+
+    }
+
+    private void largeStructureItemModel(
+            MachineRegistryObject<?, ?, ?, ?, ?> targetMachine,
+            ResourceLocation blockModel,
+            float scale) {
+        var builder = itemModels()
+                .withExistingParent(
+                        targetMachine.getId().getPath(),
+                        blockModel);
+
+        for (ItemDisplayContext context : ItemDisplayContext.values()) {
+            builder.transforms()
+                    .transform(context)
+                    .scale(scale, scale, scale);
+        }
     }
 
 }

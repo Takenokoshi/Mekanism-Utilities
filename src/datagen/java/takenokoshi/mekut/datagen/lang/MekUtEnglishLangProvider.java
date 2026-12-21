@@ -31,6 +31,7 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 MekUtChemicals.SCULK,
                 MekUtChemicals.GLOWSTONE_SOLVENT,
                 MekUtChemicals.SPENT_GLOWSTONE_SOLVENT,
+                MekUtChemicals.RARE_EARTHS,
                 MekUtChemicals.ACETYLENE,
                 MekUtChemicals.BENZENE,
                 MekUtChemicals.CYCLOHEXANE,

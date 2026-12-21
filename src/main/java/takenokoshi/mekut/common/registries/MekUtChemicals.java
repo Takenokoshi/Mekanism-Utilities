@@ -21,6 +21,8 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glowstone_solvent",
             0xCF8C2E);
 
+    public static final DeferredChemical<?> RARE_EARTHS = CHEMICALS.registerInfuse("rare_earth", 0);
+
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
     public static final DeferredChemical<?> BENZENE = CHEMICALS.register("benzene", 0xB8C7D8);
     public static final DeferredChemical<?> CYCLOHEXANE = CHEMICALS.register("cyclohexane", 0x9FBFC2);

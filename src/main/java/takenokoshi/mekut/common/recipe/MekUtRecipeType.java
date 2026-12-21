@@ -27,6 +27,7 @@ import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
 import takenokoshi.mekut.api.recipes.MekUtRecipeTypes;
+import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.MekUt;
 
@@ -66,6 +67,9 @@ public class MekUtRecipeType {
             MekUtRecipeTypes.NAME_MINERAL_EXTRACTING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
 
+    public static final RecipeTypeRegistryObject<SingleChemicalRecipeInput, NeutronIrradiationRecipe, SingleChemical<NeutronIrradiationRecipe>> NEUTRON_IRRADIATION = registerExtension(
+            MekUtRecipeTypes.NAME_NEUTRON_IRRADIATION, NeutronIrradiationRecipeType::new);
+
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToChemicalRecipe, SingleItem<ItemStackToChemicalRecipe>> SCULK_EXTRACTING = register(
             MekUtRecipeTypes.NAME_SCULK_EXTRACTING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToChemicalRecipe::getInput));
@@ -94,5 +98,14 @@ public class MekUtRecipeType {
         }
         return RECIPE_TYPES.registerMek(name.getPath(),
                 registryName -> new MekanismRecipeType<>(registryName, inputCacheCreator));
+    }
+
+    private static <VANILLA_INPUT extends RecipeInput, RECIPE extends MekanismRecipe<VANILLA_INPUT>, INPUT_CACHE extends IInputRecipeCache> RecipeTypeRegistryObject<VANILLA_INPUT, RECIPE, INPUT_CACHE> registerExtension(
+            ResourceLocation name,
+            Function<ResourceLocation, MekanismRecipeType<VANILLA_INPUT, RECIPE, INPUT_CACHE>> recipeTypeConstructor) {
+        if (!MekUt.MODID.equals(name.getNamespace())) {
+            throw new IllegalStateException("Name must be in " + MekUt.MODID + " namespace");
+        }
+        return RECIPE_TYPES.registerMek(name.getPath(), recipeTypeConstructor);
     }
 }

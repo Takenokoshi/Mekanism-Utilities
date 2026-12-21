@@ -36,6 +36,8 @@ public class MekUtEmi implements EmiPlugin {
                 ItemStackItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.MINERAL_EXTRACTING,
                 ItemStackToItemStackEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.NEUTRON_IRRADIATION,
+                NeutronIrradiationEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SCULK_EXTRACTING,
                 (category, holder) -> new ItemStackToChemicalEmiRecipe<>(category, holder, 100));
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SHEARING,

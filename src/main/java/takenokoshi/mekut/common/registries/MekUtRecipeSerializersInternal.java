@@ -42,6 +42,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "mineral_extracting",
                 () -> MekanismRecipeSerializer.itemToItem(BasicMineralExtractingRecipe::new));
+        MekUtRecipeSerializers.NEUTRON_IRRADIATION = RECIPE_SERIALIZERS.register(
+                "neutron_irradiation",
+                MekUtRecipeSerializer::neutronIrradiation);
         MekUtRecipeSerializers.SCULK_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "sculk_extracting", () -> MekanismRecipeSerializer.itemToChemical(BasicSculkExtractingRecipe::new,
                         ChemicalStack.MAP_CODEC, ChemicalStack.STREAM_CODEC));

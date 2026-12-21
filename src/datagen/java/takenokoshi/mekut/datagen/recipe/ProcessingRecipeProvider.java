@@ -35,7 +35,7 @@ import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackFluidToItemStackRe
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackIngredientRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
-public class ProcessingRecipeProvider {
+class ProcessingRecipeProvider {
 
     static void buildRecipes(RecipeOutput recipeOutput) {
         for (final MekUtMetalType metalType : MekUtMetalType.values()) {

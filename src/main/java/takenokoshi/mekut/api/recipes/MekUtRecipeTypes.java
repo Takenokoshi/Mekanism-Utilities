@@ -30,6 +30,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "life_synthesizing");
     public static final ResourceLocation NAME_MINERAL_EXTRACTING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "mineral_extracting");
+    public static final ResourceLocation NAME_NEUTRON_IRRADIATION = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "neutron_irradiation");
     public static final ResourceLocation NAME_SCULK_EXTRACTING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "sculk_extracting");
     public static final ResourceLocation NAME_SHEARING = ResourceLocation
@@ -57,6 +59,8 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_LIFE_SYNTHESIZING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToItemStackRecipe>> TYPE_MINERAL_EXTRACTING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_MINERAL_EXTRACTING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<NeutronIrradiationRecipe>> TYPE_NEUTRON_IRRADIATION = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_NEUTRON_IRRADIATION);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToChemicalRecipe>> TYPE_SCULK_EXTRACTING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_SCULK_EXTRACTING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToDoubleItemStackRecipe>> TYPE_SHEARING = DeferredHolder

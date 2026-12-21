@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtFluidToItemStackRecipeBuilder;
 
-public class FreezingRecipeProvider {
+class FreezingRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
         MekUtFluidToItemStackRecipeBuilder
                 .freezing(

@@ -1,0 +1,27 @@
+{
+  "type": "mekut:spallation",
+  "input": {
+    "amount": 10,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "neutron_production": 2.0,
+  "output": [
+    {
+      "amount": 5,
+      "id": "mekanism:tin"
+    },
+    {
+      "amount": 3,
+      "id": "mekanism:gold"
+    },
+    {
+      "amount": 1,
+      "id": "mekanism:osmium"
+    },
+    {
+      "amount": 1,
+      "id": "mekut:rare_earth"
+    }
+  ],
+  "proton_required": 5.0
+}

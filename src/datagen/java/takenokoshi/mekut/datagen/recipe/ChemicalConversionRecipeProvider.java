@@ -10,7 +10,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtItems;
 
-public class ChemicalConversionRecipeProvider {
+class ChemicalConversionRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
         ItemStackToChemicalRecipeBuilder
                 .chemicalConversion(

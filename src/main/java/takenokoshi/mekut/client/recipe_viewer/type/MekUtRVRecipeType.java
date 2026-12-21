@@ -8,6 +8,7 @@ import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
+import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
@@ -61,6 +62,11 @@ public class MekUtRVRecipeType {
             -28, -16, 144, 54,
             MekUtMachines.MINERAL_EXTRACTOR,
             MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.MINERAL_EXTRACTION));
+
+    public static final RVRecipeTypeWrapper<?, NeutronIrradiationRecipe, ?> NEUTRON_IRRADIATION = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.NEUTRON_IRRADIATION, NeutronIrradiationRecipe.class,
+            -4, -13, 168, 60,
+            MekUtMachines.NEUTRON_IRRADIATOR);
 
     public static final RVRecipeTypeWrapper<?, ItemStackToChemicalRecipe, ?> SCULK_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SCULK_EXTRACTING, ItemStackToChemicalRecipe.class,

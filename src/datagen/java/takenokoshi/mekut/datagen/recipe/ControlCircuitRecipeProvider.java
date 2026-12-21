@@ -18,7 +18,7 @@ import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtItems;
 
-public class ControlCircuitRecipeProvider {
+class ControlCircuitRecipeProvider {
     static void buildRecipes(
             RecipeOutput recipeOutput,
             Function<ItemLike, Criterion<InventoryChangeTrigger.TriggerInstance>> has) {

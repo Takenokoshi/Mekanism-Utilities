@@ -28,7 +28,7 @@ import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToChemicalRecipeBu
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToDoubleItemStackRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
-public class MobItemRecipeProvider {
+class MobItemRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
         MekUtItemStackItemStackToItemStackRecipeBuilder
                 .lifeSynthesizing(

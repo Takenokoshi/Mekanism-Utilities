@@ -140,6 +140,25 @@ public class MekUtMachines {
                     MekanismConfig.storage.enrichmentChamber)
             .with(AttributeSideConfig.ELECTRIC_MACHINE);
 
+    public static final SimpleMachineRegistryObject<TileEntityNeutronIrradiator> NEUTRON_IRRADIATOR = MACHINES
+            .registerSimple("neutron_irradiator",
+                    AttachedSideConfig.CENTRIFUGE,
+                    TileEntityNeutronIrradiator::new,
+                    builder -> builder
+                            .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
+                    TileEntityNeutronIrradiator.class)
+            .withSound(MekanismSounds.ISOTOPIC_CENTRIFUGE)
+            .without(AttributeUpgradeSupport.class)
+            .addSupportedUprades(new Upgrade[] { Upgrade.ENERGY })
+            .withEnergyConfig(MekanismConfig.usage.isotopicCentrifuge, MekanismConfig.storage.isotopicCentrifuge)
+            .withCustomShape(MekUtBlockShapes.SPALLATION_MACHINE)
+            .withBounding(new CustomBoundingBlockHandler(
+                    MekUtBoundingHelper::spalltionMachineBound,
+                    1, 1,
+                    1, 1,
+                    2, 0))
+            .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY);
+
     public static final SimpleMachineRegistryObject<TileEntityProtonAccelerator> PROTON_ACCLERATOR = MACHINES
             .registerSimple("proton_acclerator",
                     MekUtAttachedSideConfig.PROTON_BEAM_GENERATOR,
@@ -200,6 +219,8 @@ public class MekUtMachines {
                     builder -> builder
                             .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
                     TileEntitySpallationMachine.class)
+            .without(AttributeUpgradeSupport.class)
+            .addSupportedUprades(new Upgrade[] { Upgrade.ENERGY })
             .withSideConfig(TransmissionType.CHEMICAL)
             .withEnergyConfig(MekanismConfig.usage.laser, MekanismConfig.storage.laser)
             .withCustomShape(MekUtBlockShapes.SPALLATION_MACHINE)
