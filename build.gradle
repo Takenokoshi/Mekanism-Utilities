@@ -131,10 +131,18 @@ var coremodJar = tasks.register('coremodJar', Jar) {
 
 dependencies {
 
-    // まだリリースされていないMekanism10.7.20向けに作るので、Forkプロジェクトで手動ビルドしたものを参照
-    coremodImplementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
-    mekalImplementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
-    implementation files("libs/Mekanism-1.21.1-10.7.19.homebaked-all.jar")
+    coremodImplementation "curse.maven:mekanism-268560:10477457"
+    coremodImplementation "curse.maven:mekanism-additions-345425:10477461"
+    coremodImplementation "curse.maven:mekanism-generators-268566:10477463"
+    coremodImplementation "curse.maven:mekanism-tools-268567:10477467"
+    mekalImplementation "curse.maven:mekanism-268560:10477457"
+    mekalImplementation "curse.maven:mekanism-additions-345425:10477461"
+    mekalImplementation "curse.maven:mekanism-generators-268566:10477463"
+    mekalImplementation "curse.maven:mekanism-tools-268567:10477467"
+    implementation "curse.maven:mekanism-268560:10477457"
+    implementation "curse.maven:mekanism-additions-345425:10477461"
+    implementation "curse.maven:mekanism-generators-268566:10477463"
+    implementation "curse.maven:mekanism-tools-268567:10477467"
     
     implementation "curse.maven:jei-238222:9393327"
     implementation "curse.maven:emi-580555:8081408"
