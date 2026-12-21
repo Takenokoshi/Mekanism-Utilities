@@ -48,7 +48,7 @@ public class MekALUpgradeUtils {
     }
 
     /**
-     * Optional Empowered compat calculation.
+     * Optional Empowered & Extras compat calculation.
      * 
      * @param upgradeTile
      * @return
@@ -56,14 +56,13 @@ public class MekALUpgradeUtils {
     public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile) {
         TileComponentUpgrade componentUpgrade = upgradeTile.getComponent();
         int speedUpgrades = componentUpgrade.getUpgrades(Upgrade.SPEED);
+        int result = speedUpgrades >= 31 ? Integer.MAX_VALUE : (1 << speedUpgrades);
         if (ModList.get().isLoaded("mekanism_empowered") && speedUpgrades >= 8) {
             try {
                 Upgrade empoweredSpeed = Upgrade.valueOf("EMPOWERED_SPEED");
                 int empoweredSpeedUpgrades = componentUpgrade.getUpgrades(empoweredSpeed);
                 if (empoweredSpeedUpgrades > 0) {
-                    int result = speedUpgrades >= 31 ? Integer.MAX_VALUE : (1 << speedUpgrades);
                     result += 2 << empoweredSpeedUpgrades;
-                    return result < 1 ? Integer.MAX_VALUE : result;
                 }
             } catch (Exception e) {
                 MekAL.LOGGER.warn(
@@ -71,7 +70,26 @@ public class MekALUpgradeUtils {
                 // 失敗した場合、Empowered Speed Upgradeを取得しない演算にフォールバックする
             }
         }
-        return speedUpgrades >= 31 ? Integer.MAX_VALUE : (1 << speedUpgrades);
+        if (ModList.get().isLoaded("mekanism_extras")) {
+            try {
+                Upgrade stack = Upgrade.valueOf("STACK");
+                int stackUpgrades = componentUpgrade.getUpgrades(stack);
+                if (stackUpgrades > 0) {
+                    result = result << stackUpgrades;
+                }
+            } catch (Exception e) {
+                MekAL.LOGGER.warn(
+                        "Failed to calculate Mekanism Extras compatibility on MekALUpgradeUtils. Calculation fallback to default.");
+                // 失敗した場合、Stack Upgradeを取得しない演算にフォールバックする
+            }
+        }
+        if (result < 1) {
+            MekAL.LOGGER.warn(
+                    "It is presumed that an overflow occurred on MekALUpgradeUtils. Therefore, the calculation result is adjusted to Integer.MAX_VALUE.");
+            result = Integer.MAX_VALUE;
+            // resultが1を下回った場合、オーバーフローが発生したと判断してInteger.MAX_VALUEを返す。
+        }
+        return result;
     }
 
 }
