@@ -3,6 +3,7 @@
     "mekut:breeding_chamber",
     "mekut:butchering_machine",
     "mekut:charging_machine",
+    "mekut:chemical_extractor",
     "mekut:feeding_chamber",
     "mekut:freezing_machine",
     "mekut:hydraulic_extractor",
@@ -64,6 +65,7 @@
     "mekut:ultimate_multilayer_sculk_extraction_factory",
     "mekut:ultimate_multilayer_shaering_factory",
     "mekut:ultimate_multilayer_spawning_factory",
-    "mekut:ultimate_multilayer_squeezing_factory"
+    "mekut:ultimate_multilayer_squeezing_factory",
+    "mekut:ratio_distribution_device"
   ]
 }

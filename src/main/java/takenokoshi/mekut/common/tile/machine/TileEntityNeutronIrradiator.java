@@ -100,6 +100,7 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
 
         inputHandler = InputHelper.getInputHandler(inputTank, RecipeError.NOT_ENOUGH_INPUT);
         outputHandler = OutputHelper.getOutputHandler(outputTank, RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
+        initializeBoundingConfig();
     }
 
     @Override

@@ -7,10 +7,12 @@ import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.vanilla_input.SingleChemicalRecipeInput;
+import mekanism.api.recipes.vanilla_input.SingleFluidChemicalRecipeInput;
 import mekanism.api.recipes.vanilla_input.SingleFluidRecipeInput;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.IInputRecipeCache;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.DoubleItem;
+import mekanism.common.recipe.lookup.cache.InputRecipeCache.FluidChemical;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleChemical;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleFluid;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleItem;
@@ -19,6 +21,7 @@ import mekanism.common.registration.impl.RecipeTypeRegistryObject;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import takenokoshi.mekal.api.recipes.FluidChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
@@ -46,6 +49,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToItemStackRecipe, SingleItem<ItemStackToItemStackRecipe>> CHARGING = register(
             MekUtRecipeTypes.NAME_CHARGING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
+
+    public static final RecipeTypeRegistryObject<SingleFluidChemicalRecipeInput, FluidChemicalToDoubleChemicalRecipe, FluidChemical<FluidChemicalToDoubleChemicalRecipe>> CHEMICAL_EXTRACTING = register(
+            MekUtRecipeTypes.NAME_CHEMICAL_EXTRACTING,
+            MekALInputRecipeCache::fluidChemicalToDoubleChemical);
 
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> FEEDING = register(
             MekUtRecipeTypes.NAME_FEEDING,

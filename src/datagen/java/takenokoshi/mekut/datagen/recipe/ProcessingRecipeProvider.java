@@ -31,17 +31,16 @@ import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
-import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackFluidToItemStackRecipeBuilder;
-import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackIngredientRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtRecipeBuilder;
 
 class ProcessingRecipeProvider {
 
     static void buildRecipes(RecipeOutput recipeOutput) {
         for (final MekUtMetalType metalType : MekUtMetalType.values()) {
 
-            MekUtItemStackToItemStackIngredientRecipeBuilder
-                    .mineralExtracting(
+            MekUtRecipeBuilder
+                    .advancedMineralExtracting(
                             IngredientCreatorAccess.item().from(metalType.oreTag, 1),
                             IngredientCreatorAccess.item().from(metalType.rawTag, 3))
                     .addCondition(new NotCondition(new TagEmptyCondition(metalType.oreTag)))
@@ -254,15 +253,15 @@ class ProcessingRecipeProvider {
         TagKey<Item> rawNaquadah = ItemTags
                 .create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/naquadah"));
 
-        MekUtItemStackToItemStackIngredientRecipeBuilder
-                .mineralExtracting(
+        MekUtRecipeBuilder
+                .advancedMineralExtracting(
                         IngredientCreatorAccess.item().from(silverOre, 1),
                         IngredientCreatorAccess.item().from(rawSilver, 3))
                 .addCondition(new NotCondition(new TagEmptyCondition(silverOre)))
                 .addCondition(new NotCondition(new TagEmptyCondition(rawSilver)))
                 .build(recipeOutput, MekUt.rl("processing/silver/raw_material/from_ore"));
-        MekUtItemStackToItemStackIngredientRecipeBuilder
-                .mineralExtracting(
+        MekUtRecipeBuilder
+                .advancedMineralExtracting(
                         IngredientCreatorAccess.item().from(naquadahOre, 1),
                         IngredientCreatorAccess.item().from(rawNaquadah, 3))
                 .addCondition(new NotCondition(new TagEmptyCondition(naquadahOre)))
@@ -313,13 +312,22 @@ class ProcessingRecipeProvider {
                 .build(recipeOutput, MekUt.rl("processing/netherite/crystal_to_dirty_scrap"));
 
         // Quartz
-        MekUtItemStackFluidToItemStackRecipeBuilder
+        MekUtRecipeBuilder
                 .hydraulicExtracting(
                         IngredientCreatorAccess.item().from(Tags.Items.ORES_QUARTZ, 1),
                         IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
                         new ItemStack(Items.QUARTZ, 4),
                         true)
                 .build(recipeOutput, MekUt.rl("processing/quartz/from_ore"));
+
+        MekUtRecipeBuilder
+                .chemicalExtracting(
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 25),
+                        IngredientCreatorAccess.chemicalStack()
+                                .fromHolder(MekUtChemicals.METAL_DIRTY_SLURRIES.get(MekUtMetalType.NICKEL), 5L),
+                        MekUtChemicals.METAL_CLEAN_SLURRIES.get(MekUtMetalType.NICKEL).asStack(5L),
+                        MekUtChemicals.METAL_CLEAN_SLURRIES.get(MekUtMetalType.PLATINUM).asStack(1L))
+                .build(recipeOutput, MekUt.rl("chemical_extracting/clean_nickel_slurry"));
 
     }
 }

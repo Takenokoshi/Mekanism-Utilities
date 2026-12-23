@@ -23,7 +23,9 @@ import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
 import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
+import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.slot.SlotOverlay;
+import mekanism.common.inventory.container.sync.SyncableLong;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.inventory.slot.chemical.ChemicalInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
@@ -43,6 +45,7 @@ import takenokoshi.mekal.api.recipes.cache.MekALOneInputCachedRecipe;
 import takenokoshi.mekal.api.recipes.cache.MekALRecipeErrors;
 import takenokoshi.mekal.api.recipes.outputs.DoubleChemicalRecipeOutput;
 import takenokoshi.mekal.api.recipes.outputs.MekALOutputHelper;
+import takenokoshi.mekal.common.util.MekALChemicalTankUtils;
 import takenokoshi.mekal.common.util.MekALUpgradeUtils;
 
 public abstract class TileEntityChemicalToDoubleChemicalMachine
@@ -66,7 +69,9 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
     protected final IInputHandler<ChemicalStack> inputHandler;
     protected final IOutputHandler<DoubleChemicalRecipeOutput> outputHandler;
 
-    protected int baselineMaxOperations;
+    protected int operationsPerTick;
+
+    protected long lastEnergyUsed;
 
     protected TileEntityChemicalToDoubleChemicalMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES);
@@ -76,22 +81,41 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
         chemicalConfig.addSlotInfo(DataType.OUTPUT_2, new ChemicalSlotInfo(false, true, List.of(secondaryOutputTank)));
         chemicalConfig.addSlotInfo(DataType.INPUT_OUTPUT,
                 new ChemicalSlotInfo(true, true, List.of(inputTank, mainOutputTank, secondaryOutputTank)));
-        chemicalConfig.setDataType(DataType.OUTPUT_1, RelativeSide.LEFT);
-        chemicalConfig.setDataType(DataType.OUTPUT_2, RelativeSide.RIGHT);
-        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
+        for (RelativeSide side : RelativeSide.values()) {
+            if (side == RelativeSide.RIGHT || side == RelativeSide.BOTTOM) {
+                continue;
+            }
+            chemicalConfig.setDataType(DataType.INPUT, side);
+        }
+        chemicalConfig.setDataType(DataType.OUTPUT_1, RelativeSide.RIGHT);
+        chemicalConfig.setDataType(DataType.OUTPUT_2, RelativeSide.BOTTOM);
+        chemicalConfig.setCanEject(true);
+        chemicalConfig.setEjecting(true);
         ConfigInfo itemConfig = configComponent.getConfig(TransmissionType.ITEM);
         itemConfig.addSlotInfo(DataType.INPUT, new InventorySlotInfo(true, true, List.of(inputSlot)));
         itemConfig.addSlotInfo(DataType.OUTPUT_1, new InventorySlotInfo(true, true, List.of(mainOutputSlot)));
         itemConfig.addSlotInfo(DataType.OUTPUT_2, new InventorySlotInfo(true, true, List.of(secondaryOutputSlot)));
         itemConfig.addSlotInfo(DataType.INPUT_OUTPUT, new InventorySlotInfo(true, true,
                 List.of(inputSlot, mainOutputSlot, secondaryOutputSlot)));
+        itemConfig.addSlotInfo(DataType.ENERGY, new InventorySlotInfo(true, true, List.of(energySlot)));
+        itemConfig.addSlotInfo(DataType.ENERGY, new InventorySlotInfo(true, true, List.of(energySlot)));
+        itemConfig.setDataType(DataType.INPUT, RelativeSide.FRONT);
+        itemConfig.setDataType(DataType.INPUT, RelativeSide.LEFT);
+        itemConfig.setDataType(DataType.INPUT, RelativeSide.TOP);
+        itemConfig.setDataType(DataType.OUTPUT_1, RelativeSide.RIGHT);
+        itemConfig.setDataType(DataType.OUTPUT_2, RelativeSide.BOTTOM);
+        itemConfig.setDataType(DataType.ENERGY, RelativeSide.BACK);
+        itemConfig.setCanEject(true);
+        itemConfig.setEjecting(false);
+        configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         ejectorComponent = new TileComponentEjector(this, () -> Long.MAX_VALUE).setOutputData(configComponent,
                 TransmissionType.CHEMICAL, TransmissionType.ITEM);
+        ejectorComponent.setCanChemicalTankEject((type, tank) -> tank != inputTank);
         this.inputHandler = InputHelper.getInputHandler(inputTank, RecipeError.NOT_ENOUGH_INPUT);
         this.outputHandler = MekALOutputHelper.getOutputHandler(
                 mainOutputTank, MekALRecipeErrors.NOT_ENOUGH_MAIN_OUTPUT_SPACE,
                 secondaryOutputTank, MekALRecipeErrors.NOT_ENOUGH_SECONDARY_OUTPUT_SPACE);
-        this.baselineMaxOperations = 1;
+        this.operationsPerTick = getBaseOperationsPerTick();
     }
 
     @NotNull
@@ -99,22 +123,26 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
     protected IChemicalTankHolder getInitialChemicalTanks(IContentsListener listener,
             IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         ChemicalTankHelper builder = ChemicalTankHelper.forSideWithConfig(this);
-        builder.addTank(inputTank = createInputTank(recipeCacheListener));
-        builder.addTank(mainOutputTank = createMainOutputTank(recipeCacheUnpauseListener));
-        builder.addTank(secondaryOutputTank = createSecondaryOutputTank(recipeCacheUnpauseListener));
+        builder.addTank(inputTank = MekALChemicalTankUtils.createInputTank(
+                isRadioactiveInputEnabled(),
+                getInitialChemicalTankCapacity(),
+                this::containsRecipe,
+                recipeCacheListener));
+        builder.addTank(mainOutputTank = BasicChemicalTank.output(
+                getInitialChemicalTankCapacity(),
+                recipeCacheUnpauseListener));
+        builder.addTank(secondaryOutputTank = BasicChemicalTank.output(
+                getInitialChemicalTankCapacity(),
+                recipeCacheUnpauseListener));
         return builder.build();
     }
 
-    protected IChemicalTank createInputTank(IContentsListener recipeCacheListener) {
-        return BasicChemicalTank.inputModern(TANK_CAPACITY, this::containsRecipe, recipeCacheListener);
+    protected boolean isRadioactiveInputEnabled() {
+        return true;
     }
 
-    protected IChemicalTank createMainOutputTank(IContentsListener recipeCacheUnpauseListener) {
-        return BasicChemicalTank.output(TANK_CAPACITY, recipeCacheUnpauseListener);
-    }
-
-    protected IChemicalTank createSecondaryOutputTank(IContentsListener recipeCacheUnpauseListener) {
-        return BasicChemicalTank.output(TANK_CAPACITY, recipeCacheUnpauseListener);
+    protected long getInitialChemicalTankCapacity() {
+        return 10_000L;
     }
 
     @NotNull
@@ -132,14 +160,25 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
             IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(inputSlot = ChemicalInventorySlot.fillOrConvert(inputTank, this::getLevel, listener,
-                50, 56)).setSlotOverlay(SlotOverlay.MINUS);
+                28, 56)).setSlotOverlay(SlotOverlay.MINUS);
         builder.addSlot(mainOutputSlot = ChemicalInventorySlot.drain(mainOutputTank, listener,
-                89, 56)).setSlotOverlay(SlotOverlay.PLUS);
+                152, 36)).setSlotOverlay(SlotOverlay.PLUS);
         builder.addSlot(secondaryOutputSlot = ChemicalInventorySlot.drain(secondaryOutputTank, listener,
                 152, 56)).setSlotOverlay(SlotOverlay.PLUS);
         builder.addSlot(energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener,
                 152, 14));
         return builder.build();
+    }
+
+    @Override
+    protected boolean onUpdateServer() {
+        boolean sendUpdatePacket = super.onUpdateServer();
+        inputSlot.fillTankOrConvert();
+        mainOutputSlot.drainTank();
+        secondaryOutputSlot.drainTank();
+        energySlot.fillContainerOrConvert();
+        lastEnergyUsed = recipeCacheLookupMonitor.updateAndProcess(energyContainer);
+        return sendUpdatePacket;
     }
 
     @Override
@@ -152,7 +191,7 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
                 .setActive(this::setActive)
                 .setEnergyRequirements(energyContainer::getEnergyPerTick, energyContainer)
                 .setOnFinish(this::markForSave)
-                .setBaselineMaxOperations(this::getBaselineMaxOperations);
+                .setBaselineMaxOperations(this::getOperationsPerTick);
     }
 
     @Override
@@ -160,28 +199,28 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
         return findFirstRecipe(inputHandler);
     }
 
-    public int getBaselineMaxOperations() {
-        return baselineMaxOperations;
+    public int getOperationsPerTick() {
+        return operationsPerTick;
     }
 
     public MachineEnergyContainer<TileEntityChemicalToDoubleChemicalMachine> getEnergyContainer() {
         return energyContainer;
     }
 
-    public long getEnergyUsage() {
-        return getActive() ? energyContainer.getEnergyPerTick() : 0L;
+    public long getEnergyUsed() {
+        return lastEnergyUsed;
     }
 
     @Override
     public void recalculateUpgrades(Upgrade upgrade) {
         super.recalculateUpgrades(upgrade);
         if (MekALUpgradeUtils.isSpeedModifier(upgrade)) {
-            recalculateBaselineMaxOperations();
+            operationsPerTick = MekALUpgradeUtils.calculateExpScaledProcesses(this, getBaseOperationsPerTick());
         }
     }
 
-    protected void recalculateBaselineMaxOperations() {
-        baselineMaxOperations = 1 << upgradeComponent.getUpgrades(Upgrade.SPEED);
+    protected int getBaseOperationsPerTick() {
+        return 1;
     }
 
     public IChemicalTank getInputTank() {
@@ -194,5 +233,11 @@ public abstract class TileEntityChemicalToDoubleChemicalMachine
 
     public IChemicalTank getSecondaryOutputTank() {
         return secondaryOutputTank;
+    }
+
+    @Override
+    public void addContainerTrackers(MekanismContainer container) {
+        super.addContainerTrackers(container);
+        container.track(SyncableLong.create(this::getEnergyUsed, v -> lastEnergyUsed = v));
     }
 }

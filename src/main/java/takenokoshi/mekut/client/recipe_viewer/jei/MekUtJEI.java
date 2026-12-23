@@ -16,6 +16,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
+import takenokoshi.mekal.client.recipe_viewer.jei.machine.FluidChemicalToDoubleChemicalRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.FluidToItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackFluidToItemStackRecipeCategory;
 import takenokoshi.mekal.client.recipe_viewer.jei.machine.ItemStackItemStackToItemStackRecipeCateory;
@@ -42,6 +43,7 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.BREEDING),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.BUTCHERING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.CHARGING),
+                new FluidChemicalToDoubleChemicalRecipeCategory(guiHelper, MekUtRVRecipeType.CHEMICAL_EXTRACTING),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.FEEDING),
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
@@ -50,6 +52,7 @@ public class MekUtJEI implements IModPlugin {
                 new NeutronIrradiationRecipeCategory(guiHelper, MekUtRVRecipeType.NEUTRON_IRRADIATION),
                 new ItemStackToChemicalRecipeCategory<>(guiHelper, MekUtRVRecipeType.SCULK_EXTRACTING, false),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
+                new SpallationRecipeCategory(guiHelper, MekUtRVRecipeType.SPALLATION),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.SPAWNING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
         });
@@ -63,6 +66,8 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.BUTCHERING, MekUtRVRecipeType.BUTCHERING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.CHARGING, MekUtRecipeType.CHARGING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.CHEMICAL_EXTRACTING, MekUtRecipeType.CHEMICAL_EXTRACTING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FEEDING, MekUtRVRecipeType.FEEDING);
         RecipeRegistryHelper.register(registry,
@@ -80,6 +85,8 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.SPALLATION, MekUtRVRecipeType.SPALLATION);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SPAWNING, MekUtRVRecipeType.SPAWNING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SQUEEZING, MekUtRecipeType.SQUEEZING);
@@ -91,6 +98,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.BREEDING,
                 MekUtRVRecipeType.BUTCHERING,
                 MekUtRVRecipeType.CHARGING,
+                MekUtRVRecipeType.CHEMICAL_EXTRACTING,
                 MekUtRVRecipeType.FEEDING,
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
@@ -99,6 +107,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.NEUTRON_IRRADIATION,
                 MekUtRVRecipeType.SCULK_EXTRACTING,
                 MekUtRVRecipeType.SHEARING,
+                MekUtRVRecipeType.SPALLATION,
                 MekUtRVRecipeType.SPAWNING,
                 MekUtRVRecipeType.SQUEEZING,
         });

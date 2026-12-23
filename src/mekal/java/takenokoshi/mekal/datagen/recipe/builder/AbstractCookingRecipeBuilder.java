@@ -21,7 +21,7 @@ public class AbstractCookingRecipeBuilder extends MekanismRecipeBuilder<Abstract
     protected float experience;
     protected String group;
 
-    protected AbstractCookingRecipeBuilder(AbstractCookingRecipe.Factory<?> factory,
+    public AbstractCookingRecipeBuilder(AbstractCookingRecipe.Factory<?> factory,
             CookingBookCategory bookCategory, Ingredient ingredient, ItemStack output, int cookingTime) {
         this.factory = factory;
         this.bookCategory = bookCategory;

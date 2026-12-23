@@ -11,22 +11,22 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekut.common.MekUt;
-import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToFluidRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtRecipeBuilder;
 
 class SqueezingRecipeProvider {
 
     static void buildRecipes(RecipeOutput recipeOutput) {
-        MekUtItemStackToFluidRecipeBuilder
+        MekUtRecipeBuilder
                 .squeezing(
                         IngredientCreatorAccess.item().from(Items.MAGMA_CREAM, 1),
                         new FluidStack(Fluids.LAVA, 100))
                 .build(recipeOutput, MekUt.rl("squeezing/lava/from_magma_cream"));
-        MekUtItemStackToFluidRecipeBuilder
+        MekUtRecipeBuilder
                 .squeezing(
                         IngredientCreatorAccess.item().from(Items.SNOWBALL, 1),
                         new FluidStack(Fluids.WATER, 100))
                 .build(recipeOutput, MekUt.rl("squeezing/water/from_snowball"));
-        MekUtItemStackToFluidRecipeBuilder
+        MekUtRecipeBuilder
                 .squeezing(
                         IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
                                 Items.SUGAR_CANE,
@@ -39,7 +39,7 @@ class SqueezingRecipeProvider {
                         GeneratorsFluids.BIOETHANOL.asStack(250))
                 .addCondition(new ModLoadedCondition(MekanismGenerators.MODID))
                 .build(recipeOutput, MekUt.rl("squeezing/bioethanol/from_sugar_cane"));
-        MekUtItemStackToFluidRecipeBuilder
+        MekUtRecipeBuilder
                 .squeezing(
                         IngredientCreatorAccess.item().from(Ingredient.of(new ItemLike[] {
                                 Items.APPLE,

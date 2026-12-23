@@ -15,7 +15,7 @@ public class ItemStackToItemStackIngredientRecipeBuilder
     protected final BiFunction<ItemStackIngredient, ItemStackIngredient, ItemStackToItemStackRecipe> factory;
     protected final ItemStackIngredient input, output;
 
-    protected ItemStackToItemStackIngredientRecipeBuilder(
+    public ItemStackToItemStackIngredientRecipeBuilder(
             BiFunction<ItemStackIngredient, ItemStackIngredient, ItemStackToItemStackRecipe> factory,
             ItemStackIngredient input, ItemStackIngredient output) {
         this.factory = factory;

@@ -1,0 +1,19 @@
+{
+  "type": "mekut:chemical_extracting",
+  "chemical_input": {
+    "amount": 5,
+    "chemical": "mekut:dirty_nickel_slurry"
+  },
+  "fluid_input": {
+    "amount": 25,
+    "tag": "c:water"
+  },
+  "main_output": {
+    "amount": 1,
+    "id": "mekut:clean_platinum_slurry"
+  },
+  "secondary_output": {
+    "amount": 5,
+    "id": "mekut:clean_nickel_slurry"
+  }
+}

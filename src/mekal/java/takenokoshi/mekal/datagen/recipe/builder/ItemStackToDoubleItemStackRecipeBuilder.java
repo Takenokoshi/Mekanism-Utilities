@@ -14,7 +14,7 @@ public class ItemStackToDoubleItemStackRecipeBuilder
     protected final ItemStackIngredient input;
     protected final ItemStack mainOutput, extraOutput;
 
-    protected ItemStackToDoubleItemStackRecipeBuilder(
+    public ItemStackToDoubleItemStackRecipeBuilder(
             Function3<ItemStackIngredient, ItemStack, ItemStack, Recipe<?>> factory, ItemStackIngredient input,
             ItemStack mainOutput, ItemStack extraOutput) {
         this.factory = factory;

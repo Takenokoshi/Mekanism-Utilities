@@ -23,12 +23,15 @@ import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.inputs.InputHelper;
 import mekanism.api.recipes.outputs.IOutputHandler;
+import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.holder.chemical.ChemicalTankHelper;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
 import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.config.MekanismConfig;
+import mekanism.common.inventory.container.MekanismContainer;
+import mekanism.common.inventory.container.sync.SyncableLong;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
 import mekanism.common.recipe.lookup.ISingleRecipeLookupHandler.ChemicalRecipeLookupHandler;
@@ -50,6 +53,7 @@ import takenokoshi.mekut.api.beam.IBeamReceptor;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.api.recipes.cache.SpallationCachedRecipe;
 import takenokoshi.mekut.api.recipes.output.ListChemicalOutputHandler;
+import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.BeamHandler;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 
@@ -85,6 +89,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
     private RelativeSide neutronDir = RelativeSide.FRONT;
 
     private int operationPerTick;
+    private long lastEnergyUsed;
 
     public TileEntitySpallationMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES);
@@ -148,7 +153,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
                         RelativeSide.BY_ID.apply(i).getDirection(getDirection()).getOpposite());
             }
         }
-        recipeCacheLookupMonitor.updateAndProcess();
+        lastEnergyUsed = recipeCacheLookupMonitor.updateAndProcess(energyContainer);
         Arrays.fill(lastReceivedProton, 0.0D);
         return sendUpdatePacket;
     }
@@ -212,6 +217,21 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
 
     public int getOperationPerTick() {
         return operationPerTick;
+    }
+
+    public long getEnergyUsed() {
+        return lastEnergyUsed;
+    }
+
+    @Override
+    public void addContainerTrackers(MekanismContainer container) {
+        super.addContainerTrackers(container);
+        container.track(SyncableLong.create(this::getEnergyUsed, v -> lastEnergyUsed = v));
+    }
+
+    @Override
+    public IRecipeViewerRecipeType<SpallationRecipe> recipeViewerType() {
+        return MekUtRVRecipeType.SPALLATION;
     }
 
 }

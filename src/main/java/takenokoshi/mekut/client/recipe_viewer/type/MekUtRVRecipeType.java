@@ -4,11 +4,13 @@ import mekanism.api.recipes.ItemStackToChemicalRecipe;
 import mekanism.api.recipes.ItemStackToFluidRecipe;
 import mekanism.api.recipes.ItemStackToItemStackRecipe;
 import mekanism.client.recipe_viewer.type.RVRecipeTypeWrapper;
+import takenokoshi.mekal.api.recipes.FluidChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
+import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
@@ -32,6 +34,11 @@ public class MekUtRVRecipeType {
             -28, -16, 144, 54,
             MekUtMachines.CHARGING_MACHINE,
             MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.CHARGING));
+
+    public static final RVRecipeTypeWrapper<?, FluidChemicalToDoubleChemicalRecipe, ?> CHEMICAL_EXTRACTING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.CHEMICAL_EXTRACTING, FluidChemicalToDoubleChemicalRecipe.class,
+            -7, -13, 162, 60,
+            MekUtMachines.CHEMICAL_EXTRACTOR);
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,
@@ -79,6 +86,11 @@ public class MekUtRVRecipeType {
             -28, -16, 144, 54,
             MekUtMachines.SHEARING_MACHINE,
             MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SHEARING));
+
+    public static final RVRecipeTypeWrapper<?, SpallationRecipe, ?> SPALLATION = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.SPALLATION, SpallationRecipe.class,
+            -4, -12, 168, 62,
+            MekUtMachines.SPALLATION_MACHINE);
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> SPAWNING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SPAWNING, ItemStackItemStackToItemStackRecipe.class,

@@ -17,7 +17,7 @@ public class ItemStackFluidToItemStackRecipeBuilder
     protected final ItemStack output;
     protected final boolean perTickUsage;
 
-    protected ItemStackFluidToItemStackRecipeBuilder(
+    public ItemStackFluidToItemStackRecipeBuilder(
             Function4<ItemStackIngredient, FluidStackIngredient, ItemStack, Boolean, Recipe<?>> factory,
             ItemStackIngredient itemInput, FluidStackIngredient fluidInput, ItemStack output, boolean perTickUsage) {
         this.factory = factory;

@@ -50,10 +50,10 @@ public class MekALUpgradeUtils {
     /**
      * Optional Empowered & Extras compat calculation.
      * 
-     * @param upgradeTile
+     * @param baseProcesses 1~Integer.MAX_VALUE
      * @return
      */
-    public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile) {
+    public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile, int baseProcesses) {
         TileComponentUpgrade componentUpgrade = upgradeTile.getComponent();
         int speedUpgrades = componentUpgrade.getUpgrades(Upgrade.SPEED);
         int result = speedUpgrades >= 31 ? Integer.MAX_VALUE : (1 << speedUpgrades);
@@ -90,6 +90,10 @@ public class MekALUpgradeUtils {
             // resultが1を下回った場合、オーバーフローが発生したと判断してInteger.MAX_VALUEを返す。
         }
         return result;
+    }
+
+    public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile){
+        return calculateExpScaledProcesses(upgradeTile, 1);
     }
 
 }

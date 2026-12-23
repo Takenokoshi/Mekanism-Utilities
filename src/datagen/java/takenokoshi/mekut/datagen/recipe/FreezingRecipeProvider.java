@@ -8,26 +8,26 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
-import takenokoshi.mekut.datagen.recipe.builder.MekUtFluidToItemStackRecipeBuilder;
+import takenokoshi.mekut.datagen.recipe.builder.MekUtRecipeBuilder;
 
 class FreezingRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
-        MekUtFluidToItemStackRecipeBuilder
+        MekUtRecipeBuilder
                 .freezing(
                         IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1000),
                         new ItemStack(Items.ICE, 1))
                 .build(recipeOutput, MekUt.rl("freezing/ice"));
-        MekUtFluidToItemStackRecipeBuilder
+        MekUtRecipeBuilder
                 .freezing(
                         IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA, 1000),
                         new ItemStack(Items.OBSIDIAN, 1))
                 .build(recipeOutput, MekUt.rl("freezing/obsidian"));
-        MekUtFluidToItemStackRecipeBuilder
+        MekUtRecipeBuilder
                 .freezing(
                         IngredientCreatorAccess.fluid().from(MekanismTags.Fluids.STEAM, 250),
                         new ItemStack(Items.SNOWBALL, 1))
                 .build(recipeOutput, MekUt.rl("freezing/snowball"));
-        MekUtFluidToItemStackRecipeBuilder
+        MekUtRecipeBuilder
                 .freezing(
                         IngredientCreatorAccess.fluid().from(MekanismTags.Fluids.LITHIUM, 100),
                         MekanismItems.LITHIUM_DUST.asStack(1))

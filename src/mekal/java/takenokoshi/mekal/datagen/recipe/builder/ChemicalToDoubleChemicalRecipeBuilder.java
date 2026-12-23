@@ -15,7 +15,7 @@ public class ChemicalToDoubleChemicalRecipeBuilder
     protected final ChemicalStackIngredient input;
     protected final ChemicalStack mainOutput, secondaryOutput;
 
-    protected ChemicalToDoubleChemicalRecipeBuilder(
+    public ChemicalToDoubleChemicalRecipeBuilder(
             Function3<ChemicalStackIngredient, ChemicalStack, ChemicalStack, ChemicalToDoubleChemicalRecipe> factory,
             ChemicalStackIngredient input, ChemicalStack mainOutput, ChemicalStack secondaryOutput) {
         this.factory = factory;

@@ -21,7 +21,7 @@ public class ItemStackChemicalToItemStackIngredientRecipeBuilder
     protected final ChemicalStackIngredient chemicalInput;
     protected final boolean perTickUsage;
 
-    protected ItemStackChemicalToItemStackIngredientRecipeBuilder(
+    public ItemStackChemicalToItemStackIngredientRecipeBuilder(
             Function4<ItemStackIngredient, ChemicalStackIngredient, ItemStackIngredient, Boolean, ItemStackChemicalToItemStackRecipe> factory,
             ItemStackIngredient itemInput, ChemicalStackIngredient chemicalInput, ItemStackIngredient output,
             boolean perTickUsage) {

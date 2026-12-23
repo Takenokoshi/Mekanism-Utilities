@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.NotNull;
 
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.recipes.MekanismRecipe;
 import mekanism.api.recipes.cache.TwoInputCachedRecipe;
@@ -16,8 +17,10 @@ import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import takenokoshi.mekal.api.recipes.FluidChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
+import takenokoshi.mekal.api.recipes.outputs.DoubleChemicalRecipeOutput;
 
 public class MekALTwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE extends MekanismRecipe<?> & BiPredicate<INPUT_A, INPUT_B>>
         extends TwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE> {
@@ -48,6 +51,17 @@ public class MekALTwoInputCachedRecipe<INPUT_A, INPUT_B, OUTPUT, RECIPE extends 
         return new MekALTwoInputCachedRecipe<>(recipe, recheckAllErrors, inputHandler, extraInputHandler, outputHandler,
                 recipe::getMainInput, recipe::getExtraInput, recipe::getOutput,
                 ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY);
+    }
+
+    public static <RECIPE extends FluidChemicalToDoubleChemicalRecipe> TwoInputCachedRecipe<FluidStack, ChemicalStack, DoubleChemicalRecipeOutput, RECIPE> fluidChemicalToDoubleChemical(
+            RECIPE recipe, BooleanSupplier recheckAllErrors,
+            IInputHandler<@NotNull FluidStack> fluidInputHandler,
+            IInputHandler<@NotNull ChemicalStack> chemicalInputHandler,
+            IOutputHandler<@NotNull DoubleChemicalRecipeOutput> outputHandler) {
+        return new MekALTwoInputCachedRecipe<>(recipe, recheckAllErrors,
+                fluidInputHandler, chemicalInputHandler, outputHandler,
+                recipe::getFluidInput, recipe::getChemicalInput, recipe::getOutput,
+                ConstantPredicates.FLUID_EMPTY, ConstantPredicates.CHEMICAL_EMPTY, DoubleChemicalRecipeOutput::isEmpty);
     }
 
 }

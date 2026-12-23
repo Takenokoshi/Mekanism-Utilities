@@ -13,7 +13,7 @@ public class ItemStackToFluidRecipeBuilder extends MekanismRecipeBuilder<ItemSta
     protected final ItemStackIngredient input;
     protected final FluidStack output;
 
-    protected ItemStackToFluidRecipeBuilder(BiFunction<ItemStackIngredient, FluidStack, Recipe<?>> factory,
+    public ItemStackToFluidRecipeBuilder(BiFunction<ItemStackIngredient, FluidStack, Recipe<?>> factory,
             ItemStackIngredient input, FluidStack output) {
         this.factory = factory;
         this.input = input;

@@ -9,6 +9,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import mekanism.api.SerializationConstants;
+import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.basic.BasicItemStackToFluidRecipe;
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
 import mekanism.api.recipes.ingredients.FluidStackIngredient;
@@ -19,6 +20,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
+import takenokoshi.mekal.api.recipes.basic.BasicFluidChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackChemicalToItemStackIngredientRecipe;
 import takenokoshi.mekal.api.recipes.basic.BasicItemStackFluidToItemStackRecipe;
@@ -157,7 +159,7 @@ public class MekALRecipeSerializer {
                                 .forGetter(BasicItemStackToDoubleItemStackRecipe::getInput),
                         ItemStack.CODEC.fieldOf(SerializationConstants.MAIN_OUTPUT)
                                 .forGetter(BasicItemStackToDoubleItemStackRecipe::getMainOutputRaw),
-                        ItemStack.CODEC.optionalFieldOf(SerializationConstants.SECONDARY_OUTPUT,ItemStack.EMPTY)
+                        ItemStack.CODEC.optionalFieldOf(SerializationConstants.SECONDARY_OUTPUT, ItemStack.EMPTY)
                                 .forGetter(BasicItemStackToDoubleItemStackRecipe::getExtraOutputRaw))
                         .apply(instance, factory)),
                 StreamCodec.composite(
@@ -167,6 +169,32 @@ public class MekALRecipeSerializer {
                         BasicItemStackToDoubleItemStackRecipe::getMainOutputRaw,
                         ItemStack.OPTIONAL_STREAM_CODEC,
                         BasicItemStackToDoubleItemStackRecipe::getExtraOutputRaw,
+                        factory));
+    }
+
+    public static <RECIPE extends BasicFluidChemicalToDoubleChemicalRecipe> MekanismRecipeSerializer<RECIPE> fluidChemicalToDoubleChemical(
+            Function4<FluidStackIngredient, ChemicalStackIngredient, ChemicalStack, ChemicalStack, RECIPE> factory) {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.fluid().codec().fieldOf(SerializationConstants.FLUID_INPUT)
+                                .forGetter(BasicFluidChemicalToDoubleChemicalRecipe::getFluidInput),
+                        IngredientCreatorAccess.chemicalStack().codec().fieldOf(SerializationConstants.CHEMICAL_INPUT)
+                                .forGetter(BasicFluidChemicalToDoubleChemicalRecipe::getChemicalInput),
+                        ChemicalStack.CODEC.fieldOf(SerializationConstants.MAIN_OUTPUT)
+                                .forGetter(BasicFluidChemicalToDoubleChemicalRecipe::getMainOutputRaw),
+                        ChemicalStack.CODEC
+                                .optionalFieldOf(SerializationConstants.SECONDARY_OUTPUT, ChemicalStack.EMPTY)
+                                .forGetter(BasicFluidChemicalToDoubleChemicalRecipe::getSecondaryOutputRaw))
+                        .apply(instance, factory)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.fluid().streamCodec(),
+                        BasicFluidChemicalToDoubleChemicalRecipe::getFluidInput,
+                        IngredientCreatorAccess.chemicalStack().streamCodec(),
+                        BasicFluidChemicalToDoubleChemicalRecipe::getChemicalInput,
+                        ChemicalStack.STREAM_CODEC,
+                        BasicFluidChemicalToDoubleChemicalRecipe::getMainOutputRaw,
+                        ChemicalStack.OPTIONAL_STREAM_CODEC,
+                        BasicFluidChemicalToDoubleChemicalRecipe::getSecondaryOutputRaw,
                         factory));
     }
 }

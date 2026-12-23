@@ -24,6 +24,7 @@ import mekanism.common.registries.MekanismSounds;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
 import takenokoshi.mekal.common.block.attribute.CustomBoundingBlockHandler;
+import takenokoshi.mekal.common.registration.GuiSizedMachineRegistryObject;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
 import takenokoshi.mekal.common.registration.MachineRegistryHelper;
 import takenokoshi.mekal.common.registration.SimpleMachineRegistryObject;
@@ -40,6 +41,7 @@ import takenokoshi.mekut.common.tile.beam.TileEntityProtonAccelerator;
 import takenokoshi.mekut.common.tile.beam.TileEntityProtonBeamGenerator;
 import takenokoshi.mekut.common.tile.factory.*;
 import takenokoshi.mekut.common.tile.machine.*;
+import takenokoshi.mekut.common.tile.misc.TileEntityRatioDistributionDevice;
 
 public class MekUtMachines {
     public static final MachineDeferredRegister MACHINES = new MachineDeferredRegister(MekUt.MODID);
@@ -77,6 +79,17 @@ public class MekUtMachines {
             .withEnergyConfig(MekanismConfig.usage.chemicalInjectionChamber,
                     MekanismConfig.storage.chemicalInjectionChamber)
             .with(AttributeSideConfig.ELECTRIC_MACHINE);
+
+    public static final SimpleMachineRegistryObject<TileEntityChemicalExtractor> CHEMICAL_EXTRACTOR = MACHINES
+            .registerSimple("chemical_extractor",
+                    MekALAttachedSideConfig.FLUID_CHEMICAL_TO_DOUBLE_CHEMICAL_MACHINE,
+                    TileEntityChemicalExtractor::new,
+                    TileEntityChemicalExtractor.class)
+            .withSound(MekanismSounds.CHEMICAL_WASHER)
+            .withEnergyConfig(MekanismConfig.usage.isotopicCentrifuge, MekanismConfig.storage.isotopicCentrifuge)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
 
     public static final SimpleMachineRegistryObject<TileEntityFeedingChamber> FEEDING_CHAMBER = MACHINES
             .registerSimple("feeding_chamber",
@@ -479,4 +492,13 @@ public class MekUtMachines {
         SPAWNING_CHAMBER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SPAWNING)));
         SQUEEZER.with(MekUtTier.createAttributeUpgradeable(null, FACTORIES.getMap(MekUtFactoryType.SQUEEZING)));
     }
+
+    public static final GuiSizedMachineRegistryObject<TileEntityRatioDistributionDevice> RATIO_DISTRIBUTION_DEVICE = MACHINES
+            .registerGuiSized("ratio_distribution_device",
+                    AttachedSideConfig.SNA,
+                    TileEntityRatioDistributionDevice::new,
+                    TileEntityRatioDistributionDevice.class)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.CHEMICAL,
+            });
 }

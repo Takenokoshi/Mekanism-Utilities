@@ -25,6 +25,7 @@ public class GuiChemicalToDoubleChemicalMachine<TILE extends TileEntityChemicalT
     public GuiChemicalToDoubleChemicalMachine(CONTAINER container, Inventory inv, Component title) {
         super(container, inv, title);
         dynamicSlots = true;
+        titleLabelY = 4;
     }
 
     @Override
@@ -34,10 +35,10 @@ public class GuiChemicalToDoubleChemicalMachine<TILE extends TileEntityChemicalT
                 .warning(WarningType.NOT_ENOUGH_ENERGY, tile.getWarningCheck(RecipeError.NOT_ENOUGH_ENERGY))
                 .warning(WarningType.NOT_ENOUGH_ENERGY_REDUCED_RATE,
                         tile.getWarningCheck(RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE));
-        addRenderableWidget(new GuiEnergyTab(this, tile.getEnergyContainer(), tile::getEnergyUsage));
+        addRenderableWidget(new GuiEnergyTab(this, tile.getEnergyContainer(), tile::getEnergyUsed));
         addRenderableWidget(new GuiChemicalGauge(tile::getInputTank, () -> tile.getChemicalTanks(null),
-                GaugeType.STANDARD, this, 28, 13))
-                .warning(WarningType.NO_MATCHING_RECIPE, tile.getWarningCheck(RecipeError.NOT_ENOUGH_SECONDARY_INPUT));
+                GaugeType.STANDARD, this, 7, 13))
+                .warning(WarningType.NO_MATCHING_RECIPE, tile.getWarningCheck(RecipeError.NOT_ENOUGH_INPUT));
         addRenderableWidget(new GuiChemicalGauge(tile::getMainOutputTank, () -> tile.getChemicalTanks(null),
                 GaugeType.STANDARD, this, 110, 13))
                 .warning(WarningType.NO_SPACE_IN_OUTPUT,
@@ -46,7 +47,7 @@ public class GuiChemicalToDoubleChemicalMachine<TILE extends TileEntityChemicalT
                 GaugeType.STANDARD, this, 131, 13))
                 .warning(WarningType.NO_SPACE_IN_OUTPUT,
                         tile.getWarningCheck(MekALRecipeErrors.NOT_ENOUGH_SECONDARY_OUTPUT_SPACE));
-        addRenderableWidget(new GuiProgress(tile::getActive, ProgressType.LARGE_RIGHT, this, 54, 39))
+        addRenderableWidget(new GuiProgress(tile::getActive, ProgressType.LARGE_RIGHT, this, 43, 39))
                 .warning(WarningType.INPUT_DOESNT_PRODUCE_OUTPUT,
                         tile.getWarningCheck(RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT))
                 .recipeViewerCategories(new IRecipeViewerRecipeType[] { tile.recipeViewerType(), });

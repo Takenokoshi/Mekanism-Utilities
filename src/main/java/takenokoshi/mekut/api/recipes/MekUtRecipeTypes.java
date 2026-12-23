@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import takenokoshi.mekal.api.recipes.FluidChemicalToDoubleChemicalRecipe;
 import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
@@ -20,6 +21,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "butchering");
     public static final ResourceLocation NAME_CHARGING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "charging");
+    public static final ResourceLocation NAME_CHEMICAL_EXTRACTING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "chemical_extracting");
     public static final ResourceLocation NAME_FEEDING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "feeding");
     public static final ResourceLocation NAME_FREEZING = ResourceLocation
@@ -49,6 +52,8 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_BUTCHERING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToItemStackRecipe>> TYPE_CHARGING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_CHARGING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<FluidChemicalToDoubleChemicalRecipe>> TYPE_CHEMICAL_EXTRACTING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_CHEMICAL_EXTRACTING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_FEEDING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_FEEDING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<FluidToItemStackRecipe>> TYPE_FREEZING = DeferredHolder

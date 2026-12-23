@@ -27,6 +27,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.CHARGING = RECIPE_SERIALIZERS.register(
                 "charging",
                 () -> MekanismRecipeSerializer.itemToItem(BasicChargingRecipe::new));
+        MekUtRecipeSerializers.CHEMICAL_EXTRACTING = RECIPE_SERIALIZERS.register(
+                "chemical_extracting",
+                () -> MekALRecipeSerializer.fluidChemicalToDoubleChemical(BasicChemicalExtractingRecipe::new));
         MekUtRecipeSerializers.FEEDING = RECIPE_SERIALIZERS.register(
                 "feeding",
                 () -> MekALRecipeSerializer.itemItemToItem(BasicFeedingRecipe::new));

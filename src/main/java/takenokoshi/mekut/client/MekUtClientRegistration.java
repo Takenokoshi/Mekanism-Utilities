@@ -22,6 +22,7 @@ import takenokoshi.mekal.client.gui.factory.GuiItemStackFluidToItemStackFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackToChemicalFactory;
 import takenokoshi.mekal.client.gui.factory.GuiItemStackToFluidFactory;
 import takenokoshi.mekal.client.gui.factory.GuiMekALFactory;
+import takenokoshi.mekal.client.gui.machine.GuiFluidChemicalToDoubleChemicalMachine;
 import takenokoshi.mekal.client.gui.machine.GuiFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackFluidToItemStackMachine;
 import takenokoshi.mekal.client.gui.machine.GuiItemStackItemStackToItemStackMachine;
@@ -34,6 +35,7 @@ import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
 import takenokoshi.mekut.client.gui.machine.GuiNeutronIrradiator;
 import takenokoshi.mekut.client.gui.machine.GuiSpallationMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
+import takenokoshi.mekut.client.gui.misc.GuiRatioDistributionDevice;
 import takenokoshi.mekut.client.particle.BeamParticle;
 import takenokoshi.mekut.client.renderer.MobItemClientExtensions;
 import takenokoshi.mekut.common.MekUt;
@@ -70,6 +72,8 @@ public class MekUtClientRegistration {
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.BUTCHERING_MACHINE.getContainer(),
                 GuiItemStackToDoubleItemStackMachine<TileEntityButcheringMachine, MekanismTileContainer<TileEntityButcheringMachine>>::new);
         ClientRegistrationUtil.registerElectricScreen(event, MekUtMachines.CHARGING_MACHINE.getContainer());
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.CHEMICAL_EXTRACTOR.getContainer(),
+                GuiFluidChemicalToDoubleChemicalMachine<TileEntityChemicalExtractor, MekanismTileContainer<TileEntityChemicalExtractor>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FEEDING_CHAMBER.getContainer(),
                 GuiItemStackItemStackToItemStackMachine<TileEntityFeedingChamber, MekanismTileContainer<TileEntityFeedingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.FREEZING_MACHINE.getContainer(),
@@ -136,6 +140,9 @@ public class MekUtClientRegistration {
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SQUEEZING, tier).getContainer(),
                     GuiItemStackToFluidFactory<TileEntitySqueezingFactory, MekALDynamicSizedContainer<TileEntitySqueezingFactory>>::new);
         }
+
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.RATIO_DISTRIBUTION_DEVICE.getContainer(),
+                GuiRatioDistributionDevice::new);
     }
 
     @SubscribeEvent
