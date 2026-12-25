@@ -3,10 +3,12 @@ package takenokoshi.mekut.common.registries;
 import java.util.EnumMap;
 
 import mekanism.api.text.EnumColor;
+import mekanism.common.item.ItemUpgrade;
 import mekanism.common.registration.impl.ItemDeferredRegister;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import takenokoshi.mekut.api.MekUtUpgrades;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.item.ItemMekUtTierInstaller;
 import takenokoshi.mekut.common.tier.MekUtTier;
@@ -38,11 +40,17 @@ public class MekUtItems {
     public static final ItemRegistryObject<ItemMekUtTierInstaller> ULTIMATE_MULTILAYER_TIER_INSTALLER = ITEMS
             .registerItem(
                     "ultimate_multilayer_tier_installer",
-                    props -> new ItemMekUtTierInstaller(props, MekUtTier.ELITE_PRECISION, MekUtTier.ULTIMATE_MULTILAYER));
+                    props -> new ItemMekUtTierInstaller(props, MekUtTier.ELITE_PRECISION,
+                            MekUtTier.ULTIMATE_MULTILAYER));
     public static final ItemRegistryObject<ItemMekUtTierInstaller> ULTIMATE_MULTILAYER_DIRECT_INSTALLER = ITEMS
             .registerItem(
                     "ultimate_multilayer_direct_installer",
                     props -> new ItemMekUtTierInstaller(props, null, MekUtTier.ULTIMATE_MULTILAYER));
+
+    public static final ItemRegistryObject<?> PRECISION_UPGRADE = ITEMS
+            .registerItem(
+                    "precision_upgrade",
+                    props -> new ItemUpgrade(MekUtUpgrades.PRECISION.get(), props));
 
     public static final ItemRegistryObject<Item> ENRICHED_GLOWSTONE = ITEMS.register("enriched_glowstone");
     public static final ItemRegistryObject<Item> ENRICHED_EMERALD = ITEMS.register("enriched_emerald");

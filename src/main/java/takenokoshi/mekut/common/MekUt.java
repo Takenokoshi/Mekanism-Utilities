@@ -27,7 +27,6 @@ import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.registries.MekUtParticleTypes;
 import takenokoshi.mekut.common.registries.MekUtRecipeSerializersInternal;
 
-@SuppressWarnings("unused")
 @Mod(value = MekUt.MODID)
 public class MekUt {
     public static final String MODID = "mekut";

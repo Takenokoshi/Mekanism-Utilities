@@ -12,6 +12,8 @@ public enum MekUtLang implements ILangEntry {
     BEAM_POWER("beam_power", "power"),
     SIDE_DATA_INPUT_OUTPUT1("side_data", "input_output1"),
     SIDE_DATA_INPUT_OUTPUT2("side_data", "input_output2"),
+    UPGRADE_PRECISION("upgrade", "precision"),
+    UPGRADE_PRECISION_DESCRIPTION("upgrade", "precision.description"),
     MEKUT("constants", "mod_name"),
     ;
 

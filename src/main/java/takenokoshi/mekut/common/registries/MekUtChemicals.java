@@ -21,7 +21,11 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glowstone_solvent",
             0xCF8C2E);
 
-    public static final DeferredChemical<?> RARE_EARTHS = CHEMICALS.registerInfuse("rare_earth", 0);
+    public static final DeferredChemical<?> RARE_EARTHS = CHEMICALS.registerInfuse("rare_earth", 0xD69090);
+    public static final DeferredChemical<?> DEPLETED_URANIUM = CHEMICALS.register("depleted_uranium", 0x526631);
+    public static final DeferredChemical<?> THORIUM = CHEMICALS.register("thorium", 0xA6A66B);
+    public static final DeferredChemical<?> URANIUM_233 = CHEMICALS.register("uranium-233", 0x70D66B);
+    public static final DeferredChemical<?> RADIUM = CHEMICALS.register("radium", 0x8ADDE0);
 
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
     public static final DeferredChemical<?> BENZENE = CHEMICALS.register("benzene", 0xB8C7D8);

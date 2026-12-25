@@ -2,6 +2,7 @@ package takenokoshi.mekut.datagen.recipe;
 
 import java.util.concurrent.CompletableFuture;
 
+import mekanism.api.datagen.recipe.builder.ChemicalToChemicalRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
 import net.minecraft.core.HolderLookup.Provider;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
@@ -24,6 +26,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
         ChemicalConversionRecipeProvider.buildRecipes(recipeOutput);
+        ChemicalExtractingRecipeProvider.buildRecipes(recipeOutput);
         ControlCircuitRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         CraftingRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         FreezingRecipeProvider.buildRecipes(recipeOutput);
@@ -49,6 +52,11 @@ public class MekUtRecipeProvider extends RecipeProvider {
                         IngredientCreatorAccess.item().from(Tags.Items.GRAVELS, 1),
                         new ItemStack(Items.FLINT, 2))
                 .build(recipeOutput, MekUt.rl("mineral_extracting/flint"));
+        ChemicalToChemicalRecipeBuilder
+                .activating(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.THORIUM, 1L),
+                        MekUtChemicals.URANIUM_233.asStack(1L))
+                .build(recipeOutput, MekUt.rl("activating/uranium-233"));
 
     }
 

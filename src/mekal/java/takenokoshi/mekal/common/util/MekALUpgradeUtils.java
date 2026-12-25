@@ -4,6 +4,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import mekanism.api.Upgrade;
+import mekanism.common.block.attribute.AttributeUpgradeSupport;
+import mekanism.common.content.blocktype.BlockType;
 import mekanism.common.tile.component.TileComponentUpgrade;
 import mekanism.common.tile.interfaces.IUpgradeTile;
 import net.neoforged.fml.ModList;
@@ -92,8 +94,20 @@ public class MekALUpgradeUtils {
         return result;
     }
 
-    public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile){
+    public static int calculateExpScaledProcesses(IUpgradeTile upgradeTile) {
         return calculateExpScaledProcesses(upgradeTile, 1);
+    }
+
+    public static void addSupportedUpgrades(BlockType blocktype, Upgrade... upgrades) {
+        AttributeUpgradeSupport attr = blocktype.get(AttributeUpgradeSupport.class);
+        Set<Upgrade> val = attr == null ? EnumSet.noneOf(Upgrade.class) : EnumSet.copyOf(attr.supportedUpgrades());
+        if (attr == null) {
+            blocktype.remove(AttributeUpgradeSupport.class);
+        }
+        for (Upgrade upgrade : upgrades) {
+            val.add(upgrade);
+        }
+        blocktype.add(new AttributeUpgradeSupport(val));
     }
 
 }

@@ -1,16 +1,41 @@
+
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.language.jvm.tasks.ProcessResources
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.tasks.wrapper.Wrapper
+import org.gradle.api.file.DuplicatesStrategy
+import org.gradle.api.JavaVersion
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+
 plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.148'
+    id 'org.jetbrains.kotlin.jvm' version '2.3.20'
     id 'idea'
 }
+
+version = project.property('mod_version')
+group = project.property('mod_group_id')
+
+def neo_version = project.property('neo_version')
+def parchment_mappings_version = project.property('parchment_mappings_version')
+def parchment_minecraft_version = project.property('parchment_minecraft_version')
+
+def minecraft_version = project.property('minecraft_version')
+def minecraft_version_range = project.property('minecraft_version_range')
+def loader_version_range = project.property('loader_version_range')
+
+def mod_id = project.property('mod_id')
+def al_mod_id = project.property('al_mod_id')
+def al_mod_name = project.property('al_mod_name')
+def mod_name = project.property('mod_name')
+def mod_license = project.property('mod_license')
 
 tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
-
-version = mod_version
-group = mod_group_id
 
 sourceSets {
     // Datagen For MekUt
@@ -21,8 +46,9 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+
     // Mekanism Addon Library
-    mekal{
+    mekal {
         java.srcDir 'src/mekal/java'
         resources.srcDir 'src/mekal/resources'
     }
@@ -32,13 +58,13 @@ sourceSets {
         java.srcDir 'src/coremod/java'
         resources.srcDir 'src/coremod/resources'
     }
-    // Mekanism: Utilities
-    main{
-        resources {
-            srcDir('src/generated/resources')
 
-            exclude("**/*.bbmodel")
-            exclude("src/generated/**/.cache")
+    // Mekanism: Utilities
+    main {
+        resources {
+            srcDir 'src/generated/resources'
+            exclude '**/*.bbmodel'
+            exclude 'src/generated/**/.cache'
         }
     }
 }
@@ -47,74 +73,105 @@ repositories {
     mavenLocal()
 
     maven {
-        url = "https://cursemaven.com"
+        url = uri('https://cursemaven.com')
         content {
-            includeGroup "curse.maven"
+            includeGroup 'curse.maven'
         }
+    }
+
+    maven {
+        name = 'Kotlin for Forge'
+        url = uri('https://thedarkcolour.github.io/KotlinForForge/')
+    }
+
+    maven {
+        name = 'Mekanism'
+        url = uri('https://modmaven.dev/')
+    }
+
+    maven {
+        name = 'Mekanism: Empowered Core'
+        url = uri('https://maven.lapis256.dev')
     }
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
 
 neoForge {
-    version = project.neo_version
+    version = neo_version
 
     parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
+        mappingsVersion = parchment_mappings_version
+        minecraftVersion = parchment_minecraft_version
     }
 
-
-    addModdingDependenciesTo sourceSets.mekal
-    addModdingDependenciesTo sourceSets.coremod
+    addModdingDependenciesTo(sourceSets.mekal)
+    addModdingDependenciesTo(sourceSets.coremod)
 
     runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         data {
             data()
             sourceSet = sourceSets.datagen
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
 
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-
-            logLevel = org.slf4j.event.Level.DEBUG
+            programArguments.addAll(
+                '--mod', mod_id,
+                '--all',
+                '--output',
+                file('src/generated/resources/').absolutePath,
+                '--existing',
+                file('src/main/resources/').absolutePath
+            )
         }
     }
 
     mods {
-        "${al_mod_id}" {
-            sourceSet(sourceSets.mekal)
+        register(al_mod_id) {
+            sourceSet sourceSets.mekal
         }
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-            sourceSet(sourceSets.datagen)
+
+        register(mod_id) {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.datagen
         }
     }
 }
 
+def localRuntime = configurations.create('localRuntime')
+
 configurations {
-    runtimeClasspath.extendsFrom localRuntime
+    runtimeClasspath {
+        extendsFrom localRuntime
+    }
 }
-var coremodJar = tasks.register('coremodJar', Jar) {
+
+def coremodJar = tasks.register('coremodJar', Jar) {
     archiveBaseName = 'MekALCoreMod-1.21.1'
-    archiveVersion = project.version
+    archiveVersion = project.version.toString()
 
     dependsOn tasks.named(sourceSets.coremod.classesTaskName)
     from sourceSets.coremod.output
@@ -130,77 +187,95 @@ var coremodJar = tasks.register('coremodJar', Jar) {
 }
 
 dependencies {
+    def mekanismDependencies = [
+        'mekanism:Mekanism:1.21.1-10.7.20.86',
+        'mekanism:Mekanism:1.21.1-10.7.20.86:additions',
+        'mekanism:Mekanism:1.21.1-10.7.20.86:generators',
+        'mekanism:Mekanism:1.21.1-10.7.20.86:tools'
+    ]
 
-    coremodImplementation "curse.maven:mekanism-268560:10477457"
-    coremodImplementation "curse.maven:mekanism-additions-345425:10477461"
-    coremodImplementation "curse.maven:mekanism-generators-268566:10477463"
-    coremodImplementation "curse.maven:mekanism-tools-268567:10477467"
-    mekalImplementation "curse.maven:mekanism-268560:10477457"
-    mekalImplementation "curse.maven:mekanism-additions-345425:10477461"
-    mekalImplementation "curse.maven:mekanism-generators-268566:10477463"
-    mekalImplementation "curse.maven:mekanism-tools-268567:10477467"
-    implementation "curse.maven:mekanism-268560:10477457"
-    implementation "curse.maven:mekanism-additions-345425:10477461"
-    implementation "curse.maven:mekanism-generators-268566:10477463"
-    implementation "curse.maven:mekanism-tools-268567:10477467"
-    
-    implementation "curse.maven:jei-238222:9393327"
-    implementation "curse.maven:emi-580555:8081408"
-    mekalImplementation "curse.maven:jei-238222:9393327"
-    mekalImplementation "curse.maven:emi-580555:8081408"
+    mekanismDependencies.each {
+        add('coremodImplementation', it)
+        add('mekalImplementation', it)
+        add('implementation', it)
+    }
 
-    implementation sourceSets.mekal.output
-    implementation sourceSets.coremod.output
+    def jei = 'curse.maven:jei-238222:9393327'
+    def emi = 'curse.maven:emi-580555:8081408'
 
-    mekalImplementation(mekalJarJar files(coremodJar))
-    
+    add('implementation', jei)
+    add('implementation', emi)
+    add('mekalImplementation', jei)
+    add('mekalImplementation', emi)
+
+    add(
+        'implementation',
+        'curse.maven:kotlin-for-forge-351264:9641139'
+    )
+    add(
+        'implementation',
+        'dev.lapis256:MekanismEmpowered:1.21.1-0.0.2:core'
+    )
+
+    add('implementation', sourceSets.mekal.output)
+    add('implementation', sourceSets.coremod.output)
+
+    add('mekalJarJar', files(coremodJar))
 }
 
-var generateMekALMetadata = tasks.register(
-        "generateMekALMetadata",
-        ProcessResources
+def generateMekALMetadata = tasks.register(
+    'generateMekALMetadata',
+    ProcessResources
 ) {
-    var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version             : neo_version,
-            loader_version_range    : loader_version_range,
-            al_mod_id               : al_mod_id,
-            al_mod_name             : al_mod_name,
-            mod_license             : mod_license,
-            mod_version             : mod_version,
+    def replaceProperties = [
+        minecraft_version: minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version: neo_version,
+        loader_version_range: loader_version_range,
+        al_mod_id: al_mod_id,
+        al_mod_name: al_mod_name,
+        mod_license: mod_license,
+        mod_version: project.version
     ]
 
     inputs.properties replaceProperties
     expand replaceProperties
 
-    from "src/mekal/templates"
-    into "build/generated/sources/mekalMetadata"
+    from 'src/mekal/templates'
+    into 'build/generated/sources/mekalMetadata'
+
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
-sourceSets.mekal.resources.srcDir generateMekALMetadata
+sourceSets.mekal.resources.srcDir(generateMekALMetadata)
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            al_mod_id              : al_mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
+def generateModMetadata = tasks.register(
+    'generateModMetadata',
+    ProcessResources
+) {
+    def replaceProperties = [
+        minecraft_version: minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version: neo_version,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        al_mod_id: al_mod_id,
+        mod_name: mod_name,
+        mod_license: mod_license,
+        mod_version: project.version
     ]
+
     inputs.properties replaceProperties
     expand replaceProperties
-    from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
 }
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateMekALMetadata
-neoForge.ideSyncTask generateModMetadata
+
+sourceSets.main.resources.srcDir(generateModMetadata)
+
+neoForge.ideSyncTask(generateMekALMetadata)
+neoForge.ideSyncTask(generateModMetadata)
 
 publishing {
     publications {
@@ -208,15 +283,17 @@ publishing {
             from components.java
         }
     }
+
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = uri("${project.projectDir}/repo")
         }
     }
 }
+
 tasks.register('mekalJar', Jar) {
     archiveBaseName = 'MekAL-1.21.1'
-    archiveVersion = project.version
+    archiveVersion = project.version.toString()
 
     from sourceSets.mekal.output
 
@@ -224,20 +301,24 @@ tasks.register('mekalJar', Jar) {
 
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
-tasks.named('jar', Jar) {
+
+tasks.named('jar', Jar).configure {
     archiveBaseName = 'MekUt-1.21.1'
 }
 
-tasks.named('build') {
-    dependsOn tasks.named('mekalJar')
+tasks.named('build').configure {
+    dependsOn 'mekalJar'
 }
+
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
+    options.encoding = 'UTF-8'
 }
-tasks.named('processMekalResources', ProcessResources) {
+
+tasks.named('processMekalResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
-tasks.named('processCoremodResources', ProcessResources) {
+
+tasks.named('processCoremodResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
@@ -247,12 +328,13 @@ idea {
         downloadJavadoc = true
     }
 }
-tasks.named('compileCoremodJava', JavaCompile) {
+
+tasks.named('compileCoremodJava', JavaCompile).configure {
     doFirst {
-        println "=== CoreMod Java Sources ==="
+        println '=== CoreMod Java Sources ==='
         source.files.each {
             println it
         }
-        println "============================"
+        println '============================'
     }
 }
