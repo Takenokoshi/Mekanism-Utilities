@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:activating",
+  "input": {
+    "amount": 1,
+    "chemical": "mekut:thorium"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekut:uranium-233"
+  }
+}

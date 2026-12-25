@@ -1,0 +1,19 @@
+{
+  "type": "mekut:spallation",
+  "input": {
+    "amount": 4,
+    "chemical": "mekut:depleted_uranium"
+  },
+  "neutron_production": 4.0,
+  "output": [
+    {
+      "amount": 3,
+      "id": "mekut:thorium"
+    },
+    {
+      "amount": 1,
+      "id": "mekut:radium"
+    }
+  ],
+  "proton_required": 4.0
+}

@@ -55,8 +55,6 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
         add(MekUtChemicals.HYDROGEN_CHLORIDE_OXIGEN_MIXED_GAS.getTranslationKey(),
                 "Hydrogen Chloride-Oxygen Mixed Gas");
 
-        addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
-
         addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry,
                 "A machine that feeds mobs to make them breed.");
         addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry,
@@ -85,6 +83,21 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 "A machine that independently converts secondary materials for use in Metallurgic Infusers and Osmium Compressors.");
         addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry,
                 "Consumes energy and hydrogen to fire proton beams.");
+
+        addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry, 
+            "Distribute items, fluids, and chemicals in the specified ratios.");
+
+        addLang(MekUtLang.BEAMDIR_LEFT, "Beam Direction: Left");
+        addLang(MekUtLang.BEAMDIR_RIGHT, "Beam Direction: Right");
+        addLang(MekUtLang.BEAMDIR_TOGGLE, "Toggle Beam Direction.");
+        addLang(MekUtLang.BEAM_PROTON, "Proton Beam");
+        addLang(MekUtLang.BEAM_NEUTRON, "Neutron Beam");
+        addLang(MekUtLang.BEAM_POWER, "Power of Beam:%1$s");
+        addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
+        addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "Input・Output(1)");
+        addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "Input・Output(2)");
+        addLang(MekUtLang.UPGRADE_PRECISION, "Precision Upgrade");
+        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "Precision Upgrade");
     }
 
 }

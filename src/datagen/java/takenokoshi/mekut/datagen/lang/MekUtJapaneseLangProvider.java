@@ -10,6 +10,7 @@ import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.MekUtLang;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtFluids;
@@ -72,6 +73,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
             addMachine(MekUtMachines.FACTORIES.get(MekUtFactoryType.SQUEEZING, tier),
                     tierNames.get(tier) + "圧搾ファクトリー");
         }
+        addMachine(MekUtMachines.RATIO_DISTRIBUTION_DEVICE, "比率分配装置");
 
         addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry, "モブに食料を与えて繫殖させる機械です。");
         addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry, "モブからドロップアイテムを入手する機械です。");
@@ -87,6 +89,8 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
         addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry, "エネルギーと水素を消費して陽子ビームを発射します。");
+
+        addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry, "アイテム・液体・化学物質を指定の比率で分配します。");
 
         addBlock(MekUtFluids.GLOWSTONE_SOLVENT::getBlock, "グロウストーン溶媒");
 
@@ -189,6 +193,18 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addItem(MekUtItems.BABY_WITHER_SKELETON, "子どもウィザースケルトン");
         addItem(MekUtItems.BLAZE, "ポテト屋");
         addItem(MekUtItems.WITHER, "中間素材");
+
+        addLang(MekUtLang.BEAMDIR_LEFT, "ビームの方向:左");
+        addLang(MekUtLang.BEAMDIR_RIGHT, "ビームの方向:右");
+        addLang(MekUtLang.BEAMDIR_TOGGLE, "ビームの方向を切り替え");
+        addLang(MekUtLang.BEAM_PROTON, "陽子ビーム");
+        addLang(MekUtLang.BEAM_NEUTRON, "中性子ビーム");
+        addLang(MekUtLang.BEAM_POWER, "ビームの強度:%1$s");
+        addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
+        addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "搬入・搬出(1)");
+        addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "搬入・搬出(2)");
+        addLang(MekUtLang.UPGRADE_PRECISION, "精密アップグレード");
+        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "精密アップグレードの説明");
     }
 
     protected void addMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String translation) {

@@ -9,11 +9,11 @@
     "tag": "c:water"
   },
   "main_output": {
-    "amount": 1,
-    "id": "mekut:clean_platinum_slurry"
-  },
-  "secondary_output": {
     "amount": 5,
     "id": "mekut:clean_nickel_slurry"
+  },
+  "secondary_output": {
+    "amount": 1,
+    "id": "mekut:clean_platinum_slurry"
   }
 }

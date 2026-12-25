@@ -1,0 +1,19 @@
+{
+  "type": "mekut:chemical_extracting",
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekanism:uranium_hexafluoride"
+  },
+  "fluid_input": {
+    "amount": 2,
+    "tag": "c:water"
+  },
+  "main_output": {
+    "amount": 1,
+    "id": "mekanism:fissile_fuel"
+  },
+  "secondary_output": {
+    "amount": 1,
+    "id": "mekut:depleted_uranium"
+  }
+}

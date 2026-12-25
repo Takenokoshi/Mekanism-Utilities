@@ -80,11 +80,6 @@ repositories {
     }
 
     maven {
-        name = 'Kotlin for Forge'
-        url = uri('https://thedarkcolour.github.io/KotlinForForge/')
-    }
-
-    maven {
         name = 'Mekanism'
         url = uri('https://modmaven.dev/')
     }
@@ -187,40 +182,33 @@ def coremodJar = tasks.register('coremodJar', Jar) {
 }
 
 dependencies {
-    def mekanismDependencies = [
-        'mekanism:Mekanism:1.21.1-10.7.20.86',
-        'mekanism:Mekanism:1.21.1-10.7.20.86:additions',
-        'mekanism:Mekanism:1.21.1-10.7.20.86:generators',
-        'mekanism:Mekanism:1.21.1-10.7.20.86:tools'
-    ]
 
-    mekanismDependencies.each {
-        add('coremodImplementation', it)
-        add('mekalImplementation', it)
-        add('implementation', it)
+    coremodImplementation "mekanism:Mekanism:1.21.1-10.7.20.86"
+    coremodImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:additions"
+    coremodImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:generators"
+    coremodImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:tools"
+    mekalImplementation "mekanism:Mekanism:1.21.1-10.7.20.86"
+    mekalImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:additions"
+    mekalImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:generators"
+    mekalImplementation "mekanism:Mekanism:1.21.1-10.7.20.86:tools"
+    implementation "mekanism:Mekanism:1.21.1-10.7.20.86"
+    implementation "mekanism:Mekanism:1.21.1-10.7.20.86:additions"
+    implementation "mekanism:Mekanism:1.21.1-10.7.20.86:generators"
+    implementation "mekanism:Mekanism:1.21.1-10.7.20.86:tools"
+    
+    implementation "curse.maven:jei-238222:9393327"
+    implementation "curse.maven:emi-580555:8081408"
+    mekalImplementation "curse.maven:jei-238222:9393327"
+    mekalImplementation "curse.maven:emi-580555:8081408"
+
+    implementation 'curse.maven:kotlin-for-forge-351264:9641139'
+    implementation('dev.lapis256:MekanismEmpowered:1.21.1-0.0.2:core') {
+        exclude group: 'thedarkcolour', module: 'kotlinforforge-neoforge'
     }
+    implementation sourceSets.mekal.output
+    implementation sourceSets.coremod.output
 
-    def jei = 'curse.maven:jei-238222:9393327'
-    def emi = 'curse.maven:emi-580555:8081408'
-
-    add('implementation', jei)
-    add('implementation', emi)
-    add('mekalImplementation', jei)
-    add('mekalImplementation', emi)
-
-    add(
-        'implementation',
-        'curse.maven:kotlin-for-forge-351264:9641139'
-    )
-    add(
-        'implementation',
-        'dev.lapis256:MekanismEmpowered:1.21.1-0.0.2:core'
-    )
-
-    add('implementation', sourceSets.mekal.output)
-    add('implementation', sourceSets.coremod.output)
-
-    add('mekalJarJar', files(coremodJar))
+    mekalImplementation(mekalJarJar files(coremodJar))
 }
 
 def generateMekALMetadata = tasks.register(

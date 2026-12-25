@@ -1,4 +1,10 @@
 {
+  "beam.mekut.neutron": "Neutron Beam",
+  "beam.mekut.proton": "Proton Beam",
+  "beam_direction.mekut.left": "Beam Direction: Left",
+  "beam_direction.mekut.right": "Beam Direction: Right",
+  "beam_direction.mekut.togle": "Toggle Beam Direction.",
+  "beam_power.mekut.power": "Power of Beam:%1$s",
   "block.mekut.advanced_extended_breeding_factory": "Advanced Extended Breeding Factory",
   "block.mekut.advanced_extended_butchering_factory": "Advanced Extended Butchering Factory",
   "block.mekut.advanced_extended_charging_factory": "Advanced Extended Charging Factory",
@@ -187,6 +193,7 @@
   "description.mekut.life_synthesizer": "A machine that creates mobs.",
   "description.mekut.mineral_extractor": "A machine that extracts more minerals from ores.",
   "description.mekut.proton_beam_generator": "Consumes energy and hydrogen to fire proton beams.",
+  "description.mekut.ratio_distribution_device": "Distribute items, fluids, and chemicals in the specified ratios.",
   "description.mekut.sculk_extractor": "A machine that produces sculk using mobs as raw materials.",
   "description.mekut.shearing_machine": "A machine that shears mobs.",
   "description.mekut.spawning_chamber": "A machine that summons mobs.",
@@ -285,6 +292,7 @@
   "item.mekut.platinum_crystal": "Platinum Crystal",
   "item.mekut.platinum_shard": "Platinum Shard",
   "item.mekut.precision_control_circuit": "Precision Control Circuit",
+  "item.mekut.precision_upgrade": "Precision Upgrade",
   "item.mekut.purple_baby_sheep": "Purple Baby Sheep",
   "item.mekut.purple_sheep": "Purple Sheep",
   "item.mekut.rabbit": "Rabbit",
@@ -332,5 +340,9 @@
   "item.mekut.zinc_crystal": "Zinc Crystal",
   "item.mekut.zinc_shard": "Zinc Shard",
   "item.mekut.zombie": "Zombie",
-  "item.mekut.zombified_piglin": "Zombified Piglin"
+  "item.mekut.zombified_piglin": "Zombified Piglin",
+  "side_data.mekut.input_output1": "Input・Output(1)",
+  "side_data.mekut.input_output2": "Input・Output(2)",
+  "upgrade.mekut.precision": "Precision Upgrade",
+  "upgrade.mekut.precision.description": "Precision Upgrade"
 }

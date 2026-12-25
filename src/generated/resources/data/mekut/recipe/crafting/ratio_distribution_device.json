@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "mekut:standard_control_circuit"
+    },
+    "D": {
+      "item": "mekanism:dynamic_valve"
+    },
+    "S": {
+      "tag": "mekanism:personal_storage"
+    }
+  },
+  "pattern": [
+    "DCD",
+    "CSC",
+    "DCD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:ratio_distribution_device"
+  }
+}

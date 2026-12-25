@@ -291,7 +291,7 @@ public class TileEntityRatioDistributionDevice extends TileEntityConfigurableMac
     }
 
     public void setItemRateA(int itemRateA) {
-        this.itemRateA = Math.clamp(itemRateA, 0, 256 - itemRateB);
+        this.itemRateA = Math.clamp(itemRateA, 0, 4096 - itemRateB);
     }
 
     public int getItemRateB() {
@@ -299,7 +299,7 @@ public class TileEntityRatioDistributionDevice extends TileEntityConfigurableMac
     }
 
     public void setItemRateB(int itemRateB) {
-        this.itemRateB = Math.clamp(itemRateB, 0, 256 - itemRateA);
+        this.itemRateB = Math.clamp(itemRateB, 0, 4096 - itemRateA);
     }
 
     public int getFluidRateA() {
@@ -417,7 +417,7 @@ public class TileEntityRatioDistributionDevice extends TileEntityConfigurableMac
         private BasicSlot(BiPredicate<@NotNull ItemStack, @NotNull AutomationType> canExtract,
                 BiPredicate<@NotNull ItemStack, @NotNull AutomationType> canInsert,
                 Predicate<@NotNull ItemStack> validator, @Nullable IContentsListener listener, int x, int y) {
-            super(256, canExtract, canInsert, validator, listener, x, y);
+            super(4096, canExtract, canInsert, validator, listener, x, y);
         }
 
         private static IInventorySlot input(IContentsListener listener, int x, int y) {

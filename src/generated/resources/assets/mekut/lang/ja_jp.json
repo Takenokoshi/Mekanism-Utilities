@@ -1,4 +1,10 @@
 {
+  "beam.mekut.neutron": "中性子ビーム",
+  "beam.mekut.proton": "陽子ビーム",
+  "beam_direction.mekut.left": "ビームの方向:左",
+  "beam_direction.mekut.right": "ビームの方向:右",
+  "beam_direction.mekut.togle": "ビームの方向を切り替え",
+  "beam_power.mekut.power": "ビームの強度:%1$s",
   "block.mekut.advanced_extended_breeding_factory": "発展拡張繫殖ファクトリー",
   "block.mekut.advanced_extended_butchering_factory": "発展拡張屠畜ファクトリー",
   "block.mekut.advanced_extended_charging_factory": "発展拡張帯電ファクトリー",
@@ -44,6 +50,7 @@
   "block.mekut.hydraulic_extractor": "水圧抽出機",
   "block.mekut.life_synthesizer": "生命合成機",
   "block.mekut.mineral_extractor": "鉱物抽出機",
+  "block.mekut.ratio_distribution_device": "比率分配装置",
   "block.mekut.sculk_extractor": "スカルク抽出機",
   "block.mekut.shearing_machine": "刈取機",
   "block.mekut.spawning_chamber": "召喚室",
@@ -102,6 +109,7 @@
   "chemical.mekut.propylene": "プロピレン",
   "chemical.mekut.sculk": "スカルク",
   "chemical.mekut.spent_glowstone_solvent": "使用済グロウストーン溶媒",
+  "constants.mekut.mod_name": "Mekanism: Utlities",
   "container.mekut.advanced_extended_breeding_factory": "発展拡張繫殖ファクトリー",
   "container.mekut.advanced_extended_butchering_factory": "発展拡張屠畜ファクトリー",
   "container.mekut.advanced_extended_charging_factory": "発展拡張帯電ファクトリー",
@@ -146,6 +154,7 @@
   "container.mekut.hydraulic_extractor": "水圧抽出機",
   "container.mekut.life_synthesizer": "生命合成機",
   "container.mekut.mineral_extractor": "鉱物抽出機",
+  "container.mekut.ratio_distribution_device": "比率分配装置",
   "container.mekut.sculk_extractor": "スカルク抽出機",
   "container.mekut.shearing_machine": "刈取機",
   "container.mekut.spawning_chamber": "召喚室",
@@ -172,6 +181,7 @@
   "description.mekut.life_synthesizer": "モブを作り出す機械です。",
   "description.mekut.mineral_extractor": "鉱石からより多くの鉱物を得られる機械です。",
   "description.mekut.proton_beam_generator": "エネルギーと水素を消費して陽子ビームを発射します。",
+  "description.mekut.ratio_distribution_device": "アイテム・液体・化学物質を指定の比率で分配します。",
   "description.mekut.sculk_extractor": "モブを原料にスカルクを生産する機械です。",
   "description.mekut.shearing_machine": "モブから刈り取る機械です。",
   "description.mekut.spawning_chamber": "モブを召喚する機械です。",
@@ -313,5 +323,9 @@
   "item.mekut.zinc_crystal": "亜鉛の結晶",
   "item.mekut.zinc_shard": "亜鉛の欠片",
   "item.mekut.zombie": "ゾンビ",
-  "item.mekut.zombified_piglin": "ゾンビピグリン"
+  "item.mekut.zombified_piglin": "ゾンビピグリン",
+  "side_data.mekut.input_output1": "搬入・搬出(1)",
+  "side_data.mekut.input_output2": "搬入・搬出(2)",
+  "upgrade.mekut.precision": "精密アップグレード",
+  "upgrade.mekut.precision.description": "精密アップグレードの説明"
 }

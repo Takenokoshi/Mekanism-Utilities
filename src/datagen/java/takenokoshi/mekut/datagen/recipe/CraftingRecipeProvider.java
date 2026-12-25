@@ -170,6 +170,16 @@ class CraftingRecipeProvider {
                 .pattern("AGA")
                 .unlockedBy("unlock", has.apply(MekUtItems.PINK_ALLOY))
                 .save(recipeOutput, MekUt.rl("crafting/submaterial_converter"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.MISC, MekUtMachines.RATIO_DISTRIBUTION_DEVICE)
+                .define('S', MekanismTags.Items.PERSONAL_STORAGE)
+                .define('D', MekanismBlocks.DYNAMIC_VALVE)
+                .define('C', MekUtItems.STANDARD_CONTROL_CIRCUIT)
+                .pattern("DCD")
+                .pattern("CSC")
+                .pattern("DCD")
+                .unlockedBy("unlock", has.apply(MekUtItems.STANDARD_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/ratio_distribution_device"));
 
         ShapedRecipeBuilder
                 .shaped(RecipeCategory.REDSTONE, MekUtItems.BASIC_STANDARD_TIER_INSTALLER)

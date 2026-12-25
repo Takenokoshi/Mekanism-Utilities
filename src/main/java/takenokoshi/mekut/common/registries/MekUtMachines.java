@@ -5,6 +5,7 @@ import mekanism.common.MekanismLang;
 import mekanism.common.attachments.component.AttachedSideConfig;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
+import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
 import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeSideConfig;
@@ -495,10 +496,29 @@ public class MekUtMachines {
 
     public static final GuiSizedMachineRegistryObject<TileEntityRatioDistributionDevice> RATIO_DISTRIBUTION_DEVICE = MACHINES
             .registerGuiSized("ratio_distribution_device",
-                    AttachedSideConfig.SNA,
+                    MekUtAttachedSideConfig.RATIO_DESTRIBUTION_DEVICE,
                     TileEntityRatioDistributionDevice::new,
                     TileEntityRatioDistributionDevice.class)
+            .forItemHolder(MekUtMachines::forRatioDistributionDeviceItem)
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.CHEMICAL,
             });
+
+    private static void forRatioDistributionDeviceItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityRatioDistributionDevice, Machine<TileEntityRatioDistributionDevice>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(3)
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
+                        .addBasic(10_000)
+                        .addBasic(10_000)
+                        .addBasic(10_000)
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(10_000L)
+                        .addBasic(10_000L)
+                        .addBasic(10_000L)
+                        .build());
+    }
 }

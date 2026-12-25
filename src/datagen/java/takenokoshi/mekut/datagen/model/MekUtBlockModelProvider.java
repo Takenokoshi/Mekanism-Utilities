@@ -60,6 +60,9 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
 
         protonAcclerator();
         spallationMachine();
+
+        
+        basicMachine(MekUtMachines.RATIO_DISTRIBUTION_DEVICE, "block/misc/ratio_distribution_device");
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
