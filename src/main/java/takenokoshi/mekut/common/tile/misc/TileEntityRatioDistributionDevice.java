@@ -63,9 +63,9 @@ public class TileEntityRatioDistributionDevice extends TileEntityConfigurableMac
         itemConfig.addSlotInfo(DataType.OUTPUT_1, new InventorySlotInfo(false, true, List.of(outputSlotA)));
         itemConfig.addSlotInfo(DataType.OUTPUT_2, new InventorySlotInfo(false, true, List.of(outputSlotB)));
         itemConfig.addSlotInfo(MekUtDataType.INPUT_OUTPUT1.getValue(),
-                new InventorySlotInfo(true, false, List.of(inputSlot, outputSlotA)));
+                new InventorySlotInfo(true, true, List.of(inputSlot, outputSlotA)));
         itemConfig.addSlotInfo(MekUtDataType.INPUT_OUTPUT2.getValue(),
-                new InventorySlotInfo(true, false, List.of(inputSlot, outputSlotB)));
+                new InventorySlotInfo(true, true, List.of(inputSlot, outputSlotB)));
         for (RelativeSide side : RelativeSide.values()) {
             if (side == RelativeSide.RIGHT) {
                 itemConfig.setDataType(DataType.OUTPUT_1, side);

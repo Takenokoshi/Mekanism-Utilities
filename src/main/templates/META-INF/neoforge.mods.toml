@@ -52,7 +52,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="${al_mod_id}"
     type="required"
-    versionRange="[${mod_version},)"
+    versionRange="[1.9.0-beta,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]

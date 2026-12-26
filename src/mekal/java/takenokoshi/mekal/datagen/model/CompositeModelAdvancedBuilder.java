@@ -135,7 +135,7 @@ public class CompositeModelAdvancedBuilder<T extends ModelBuilder<T>> extends Co
             return composite;
         }
 
-        public  RootTransforms<T> rootTransforms(){
+        public RootTransforms<T> rootTransforms() {
             return this.rootTransforms;
         }
 
