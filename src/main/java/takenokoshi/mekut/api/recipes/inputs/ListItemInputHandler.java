@@ -7,6 +7,7 @@ import java.util.function.Consumer;
 
 import org.jetbrains.annotations.NotNull;
 
+import mekanism.api.Action;
 import mekanism.api.inventory.IInventorySlot;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
@@ -49,7 +50,7 @@ public class ListItemInputHandler {
             Consumer<int[]> slotIndexCacheSaver) {
         if (ingredients.size() > slots.size()) {
             slotIndexCacheSaver.accept(new int[0]);
-            return List.of();
+            return null;
         }
         List<ItemStack> list = new ArrayList<>();
         int[] slotIndexCache = new int[ingredients.size()];
@@ -75,7 +76,7 @@ public class ListItemInputHandler {
         }
         if (list.size() != ingredients.size()) {
             slotIndexCacheSaver.accept(new int[0]);
-            return List.of();
+            return null;
         }
         slotIndexCacheSaver.accept(slotIndexCache);
         return Collections.unmodifiableList(list);
@@ -94,6 +95,16 @@ public class ListItemInputHandler {
             } else {
                 tracker.updateOperations(operations);
             }
+        }
+    }
+
+    public void use(List<ItemStack> inputStacks,
+            @NotNull int[] slotIndexCache, int operations) {
+        if (inputStacks.size() != slotIndexCache.length || slots.size() < slotIndexCache.length) {
+            return;
+        }
+        for (int i = 0; i < slotIndexCache.length; i++) {
+            slots.get(slotIndexCache[i]).shrinkStack(inputStacks.get(i).getCount() * operations, Action.EXECUTE);
         }
     }
 }
