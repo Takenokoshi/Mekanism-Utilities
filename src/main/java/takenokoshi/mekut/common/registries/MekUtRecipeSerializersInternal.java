@@ -30,6 +30,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.CHEMICAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "chemical_extracting",
                 () -> MekALRecipeSerializer.fluidChemicalToDoubleChemical(BasicChemicalExtractingRecipe::new));
+        MekUtRecipeSerializers.FABRICATION = RECIPE_SERIALIZERS.register(
+                "fabrication",
+                () -> MekUtRecipeSerializer.compositeToItem(BasicFabricationRecipe::new, 9));
         MekUtRecipeSerializers.FEEDING = RECIPE_SERIALIZERS.register(
                 "feeding",
                 () -> MekALRecipeSerializer.itemItemToItem(BasicFeedingRecipe::new));
@@ -48,6 +51,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.NEUTRON_IRRADIATION = RECIPE_SERIALIZERS.register(
                 "neutron_irradiation",
                 MekUtRecipeSerializer::neutronIrradiation);
+        MekUtRecipeSerializers.QUANTUM_FORGING = RECIPE_SERIALIZERS.register(
+                "quantum_forging",
+                () -> MekUtRecipeSerializer.compositeToUniversal(BasicQuantumForgingRecipe::new, 9));
         MekUtRecipeSerializers.SCULK_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "sculk_extracting", () -> MekanismRecipeSerializer.itemToChemical(BasicSculkExtractingRecipe::new,
                         ChemicalStack.MAP_CODEC, ChemicalStack.STREAM_CODEC));
@@ -63,6 +69,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.SQUEEZING = RECIPE_SERIALIZERS.register(
                 "squeezing",
                 () -> MekALRecipeSerializer.itemToFluid(BasicSqueezingRecipe::new, BasicSqueezingRecipe::getOutputRaw));
+        MekUtRecipeSerializers.SYNTHESIZING = RECIPE_SERIALIZERS.register(
+                "synthesizing",
+                () -> MekUtRecipeSerializer.compositeToUniversal(BasicSynthesizingRecipe::new, 9));
         MekUtRecipeSerializers.ADVANCED_MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "advanced_mineral_extracting",
                 () -> MekALRecipeSerializer.itemToItemIngredient(AdvancedMineralExtractingRecipe::new));

@@ -29,10 +29,12 @@ import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
+import takenokoshi.mekut.api.recipes.CompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.MekUtRecipeTypes;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.recipe.lookup.cache.CompositeInputRecipeCache;
 
 public class MekUtRecipeType {
 
@@ -75,7 +77,12 @@ public class MekUtRecipeType {
             recipeType -> new SingleItem<>(recipeType, ItemStackToItemStackRecipe::getInput));
 
     public static final RecipeTypeRegistryObject<SingleChemicalRecipeInput, NeutronIrradiationRecipe, SingleChemical<NeutronIrradiationRecipe>> NEUTRON_IRRADIATION = registerExtension(
-            MekUtRecipeTypes.NAME_NEUTRON_IRRADIATION, NeutronIrradiationRecipeType::new);
+            MekUtRecipeTypes.NAME_NEUTRON_IRRADIATION,
+            NeutronIrradiationRecipeType::new);
+
+    public static final RecipeTypeRegistryObject<RecipeInput, CompositeInputToUniversalOutputRecipe, CompositeInputRecipeCache<CompositeInputToUniversalOutputRecipe>> QUANTUM_FORGING = registerExtension(
+            MekUtRecipeTypes.NAME_QUANTUM_FORGING,
+            QuantumForgeingRecipeType::new);
 
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToChemicalRecipe, SingleItem<ItemStackToChemicalRecipe>> SCULK_EXTRACTING = register(
             MekUtRecipeTypes.NAME_SCULK_EXTRACTING,
@@ -96,6 +103,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToFluidRecipe, SingleItem<ItemStackToFluidRecipe>> SQUEEZING = register(
             MekUtRecipeTypes.NAME_SQUEEZING,
             recipeType -> new SingleItem<>(recipeType, ItemStackToFluidRecipe::getInput));
+
+    public static final RecipeTypeRegistryObject<RecipeInput, CompositeInputToUniversalOutputRecipe, CompositeInputRecipeCache<CompositeInputToUniversalOutputRecipe>> SYNTHESIZING = registerExtension(
+            MekUtRecipeTypes.NAME_SYNTHESIZING,
+            SynthesizingRecipeType::new);
 
     private static <VANILLA_INPUT extends RecipeInput, RECIPE extends MekanismRecipe<VANILLA_INPUT>, INPUT_CACHE extends IInputRecipeCache> RecipeTypeRegistryObject<VANILLA_INPUT, RECIPE, INPUT_CACHE> register(
             ResourceLocation name,

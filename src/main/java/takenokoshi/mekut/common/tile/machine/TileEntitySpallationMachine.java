@@ -52,7 +52,7 @@ import takenokoshi.mekut.api.beam.BeamType;
 import takenokoshi.mekut.api.beam.IBeamReceptor;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.api.recipes.cache.SpallationCachedRecipe;
-import takenokoshi.mekut.api.recipes.output.ListChemicalOutputHandler;
+import takenokoshi.mekut.api.recipes.outputs.ListChemicalOutputHandler;
 import takenokoshi.mekut.client.recipe_viewer.type.MekUtRVRecipeType;
 import takenokoshi.mekut.common.BeamHandler;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;

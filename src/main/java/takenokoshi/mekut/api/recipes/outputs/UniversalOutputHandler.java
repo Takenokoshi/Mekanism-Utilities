@@ -1,4 +1,4 @@
-package takenokoshi.mekut.api.recipes.output;
+package takenokoshi.mekut.api.recipes.outputs;
 
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.IChemicalTank;

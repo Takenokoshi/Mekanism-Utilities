@@ -1,4 +1,4 @@
-package takenokoshi.mekut.api.recipes.input;
+package takenokoshi.mekut.api.recipes.inputs;
 
 import java.util.ArrayList;
 import java.util.Collections;

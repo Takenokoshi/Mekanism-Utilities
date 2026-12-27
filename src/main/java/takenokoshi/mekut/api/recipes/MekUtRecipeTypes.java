@@ -23,6 +23,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "charging");
     public static final ResourceLocation NAME_CHEMICAL_EXTRACTING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "chemical_extracting");
+    public static final ResourceLocation NAME_FABRICATION = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "fabrication");
     public static final ResourceLocation NAME_FEEDING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "feeding");
     public static final ResourceLocation NAME_FREEZING = ResourceLocation
@@ -35,6 +37,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "mineral_extracting");
     public static final ResourceLocation NAME_NEUTRON_IRRADIATION = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "neutron_irradiation");
+    public static final ResourceLocation NAME_QUANTUM_FORGING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "quantum_forging");
     public static final ResourceLocation NAME_SCULK_EXTRACTING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "sculk_extracting");
     public static final ResourceLocation NAME_SHEARING = ResourceLocation
@@ -45,6 +49,8 @@ public class MekUtRecipeTypes {
             .fromNamespaceAndPath(MekUt.MODID, "spawning");
     public static final ResourceLocation NAME_SQUEEZING = ResourceLocation
             .fromNamespaceAndPath(MekUt.MODID, "squeezing");
+    public static final ResourceLocation NAME_SYNTHESIZING = ResourceLocation
+            .fromNamespaceAndPath(MekUt.MODID, "synthesizing");
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_BREEDING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_BREEDING);
@@ -54,6 +60,8 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_CHARGING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<FluidChemicalToDoubleChemicalRecipe>> TYPE_CHEMICAL_EXTRACTING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_CHEMICAL_EXTRACTING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CompositeInputToItemStackRecipe>> TYPE_FABRICATION = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_FABRICATION);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackItemStackToItemStackRecipe>> TYPE_FEEDING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_FEEDING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<FluidToItemStackRecipe>> TYPE_FREEZING = DeferredHolder
@@ -66,6 +74,8 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_MINERAL_EXTRACTING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<NeutronIrradiationRecipe>> TYPE_NEUTRON_IRRADIATION = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_NEUTRON_IRRADIATION);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CompositeInputToUniversalOutputRecipe>> TYPE_QUANTUM_FORGING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_QUANTUM_FORGING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToChemicalRecipe>> TYPE_SCULK_EXTRACTING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_SCULK_EXTRACTING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToDoubleItemStackRecipe>> TYPE_SHEARING = DeferredHolder
@@ -76,4 +86,6 @@ public class MekUtRecipeTypes {
             .create(Registries.RECIPE_TYPE, NAME_SPAWNING);
     public static final DeferredHolder<RecipeType<?>, RecipeType<ItemStackToFluidRecipe>> TYPE_SQUEEZING = DeferredHolder
             .create(Registries.RECIPE_TYPE, NAME_SQUEEZING);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CompositeInputToUniversalOutputRecipe>> TYPE_SYNTHESIZING = DeferredHolder
+            .create(Registries.RECIPE_TYPE, NAME_SYNTHESIZING);
 }
