@@ -29,6 +29,7 @@ import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekal.api.recipes.vanilla_input.SingleItemFluidRecipeInput;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache;
 import takenokoshi.mekal.common.recipe.lookup.cache.MekALInputRecipeCache.ItemFluid;
+import takenokoshi.mekut.api.recipes.CompositeInputToItemStackRecipe;
 import takenokoshi.mekut.api.recipes.CompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.MekUtRecipeTypes;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
@@ -55,6 +56,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<SingleFluidChemicalRecipeInput, FluidChemicalToDoubleChemicalRecipe, FluidChemical<FluidChemicalToDoubleChemicalRecipe>> CHEMICAL_EXTRACTING = register(
             MekUtRecipeTypes.NAME_CHEMICAL_EXTRACTING,
             MekALInputRecipeCache::fluidChemicalToDoubleChemical);
+
+    public static final RecipeTypeRegistryObject<RecipeInput, CompositeInputToItemStackRecipe, CompositeInputRecipeCache<CompositeInputToItemStackRecipe>> FABRICATION = registerExtension(
+            MekUtRecipeTypes.NAME_FABRICATION,
+            FabricationRecipeType::new);
 
     public static final RecipeTypeRegistryObject<RecipeInput, ItemStackItemStackToItemStackRecipe, DoubleItem<ItemStackItemStackToItemStackRecipe>> FEEDING = register(
             MekUtRecipeTypes.NAME_FEEDING,

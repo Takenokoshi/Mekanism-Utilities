@@ -3,24 +3,14 @@ package takenokoshi.mekut.common.registries;
 import mekanism.api.Upgrade;
 import mekanism.common.MekanismLang;
 import mekanism.common.attachments.component.AttachedSideConfig;
-import mekanism.common.attachments.containers.ContainerType;
-import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
-import mekanism.common.attachments.containers.fluid.FluidTanksBuilder;
-import mekanism.common.attachments.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeSideConfig;
 import mekanism.common.block.attribute.AttributeStateFacing;
 import mekanism.common.block.attribute.AttributeUpgradeSupport;
 import mekanism.common.block.attribute.AttributeStateFacing.FacePlacementType;
-import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.content.blocktype.BlockShapes;
-import mekanism.common.content.blocktype.Machine;
-import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.lib.transmitter.TransmissionType;
-import mekanism.common.recipe.MekanismRecipeType;
-import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
-import mekanism.common.registration.impl.ItemRegistryObject;
 import mekanism.common.registries.MekanismSounds;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
@@ -88,6 +78,19 @@ public class MekUtMachines {
                     TileEntityChemicalExtractor.class)
             .withSound(MekanismSounds.CHEMICAL_WASHER)
             .withEnergyConfig(MekanismConfig.usage.isotopicCentrifuge, MekanismConfig.storage.isotopicCentrifuge)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
+
+    public static final GuiSizedMachineRegistryObject<TileEntityFabricationMachine> FABRICATION_MACHINE = MACHINES
+            .registerGuiSized("fabrication_machine",
+                    MekUtAttachedSideConfig.COMPOSITE_INPUT_TO_ITEM_MACHINE,
+                    TileEntityFabricationMachine::new,
+                    TileEntityFabricationMachine.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forFabricationMachineItem)
+            .withSound(MekanismSounds.LOGISTICAL_SORTER)
+            .withEnergyConfig(MekanismConfig.usage.formulaicAssemblicator,
+                    MekanismConfig.storage.formulaicAssemblicator)
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.FLUID, TransmissionType.ENERGY,
             });
@@ -263,22 +266,10 @@ public class MekUtMachines {
                     MekUtAttachedSideConfig.SUBMATERIAL_CONVERTER,
                     TileEntitySubMaterialConverter::new,
                     TileEntitySubMaterialConverter.class)
-            .forItemHolder(MekUtMachines::forSubMaterialConverterItem)
+            .forItemHolder(MekUtMachineRegistryHelper::forSubMaterialConverterItem)
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.ITEM, TransmissionType.CHEMICAL,
             });
-
-    private static void forSubMaterialConverterItem(
-            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntitySubMaterialConverter, Machine<TileEntitySubMaterialConverter>>>> itemHolder) {
-        itemHolder
-                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                        .addInput(MekanismRecipeType.CHEMICAL_CONVERSION, SingleInputRecipeCache::containsInput)
-                        .addChemicalDrainSlot(0)
-                        .build())
-                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
-                        .addBasic(TileEntitySubMaterialConverter.MAX_CHEMICAL)
-                        .build());
-    }
 
     public static final SimpleMachineRegistryObject<TileEntityProtonBeamGenerator> PROTON_BEAM_GENERATOR = MACHINES
             .registerSimple("proton_beam_generator",
@@ -499,26 +490,8 @@ public class MekUtMachines {
                     MekUtAttachedSideConfig.RATIO_DESTRIBUTION_DEVICE,
                     TileEntityRatioDistributionDevice::new,
                     TileEntityRatioDistributionDevice.class)
-            .forItemHolder(MekUtMachines::forRatioDistributionDeviceItem)
+            .forItemHolder(MekUtMachineRegistryHelper::forRatioDistributionDeviceItem)
             .withSideConfig(new TransmissionType[] {
                     TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.CHEMICAL,
             });
-
-    private static void forRatioDistributionDeviceItem(
-            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityRatioDistributionDevice, Machine<TileEntityRatioDistributionDevice>>>> itemHolder) {
-        itemHolder
-                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                        .addBasic(3)
-                        .build())
-                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
-                        .addBasic(10_000)
-                        .addBasic(10_000)
-                        .addBasic(10_000)
-                        .build())
-                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
-                        .addBasic(10_000L)
-                        .addBasic(10_000L)
-                        .addBasic(10_000L)
-                        .build());
-    }
 }

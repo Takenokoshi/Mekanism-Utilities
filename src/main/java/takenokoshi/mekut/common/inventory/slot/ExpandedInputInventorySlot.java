@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ExpandedInputInventorySlot extends InputInventorySlot {
 
-    protected ExpandedInputInventorySlot(Predicate<@NotNull ItemStack> insertPredicate,
+    public ExpandedInputInventorySlot(Predicate<@NotNull ItemStack> insertPredicate,
             Predicate<@NotNull ItemStack> isItemValid, @Nullable IContentsListener listener, int x, int y) {
         super(insertPredicate, isItemValid, listener, x, y);
     }
