@@ -209,6 +209,12 @@ dependencies {
     implementation sourceSets.coremod.output
 
     mekalImplementation(mekalJarJar files(coremodJar))
+
+
+    mekalImplementation('dev.lapis256:MekanismEmpowered:1.21.1-0.0.2:core') {
+        exclude group: 'thedarkcolour', module: 'kotlinforforge-neoforge'
+    }
+    mekalImplementation "curse.maven:mekanism-empowered-1256390:8064666"
 }
 
 def generateMekALMetadata = tasks.register(

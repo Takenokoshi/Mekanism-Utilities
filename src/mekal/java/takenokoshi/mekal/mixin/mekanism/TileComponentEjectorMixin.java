@@ -38,7 +38,7 @@ public abstract class TileComponentEjectorMixin implements IComponentEjectorExte
 
     @Unique
     @Nullable
-    private Function<RelativeSide, RelativeOffset> offSetFunction;
+    private Function<RelativeSide, RelativeOffset> mekal$offSetFunction;
 
     @Shadow
     @Final
@@ -46,7 +46,7 @@ public abstract class TileComponentEjectorMixin implements IComponentEjectorExte
 
     @Override
     public void mekal$registerBoundingSideConfig(Function<RelativeSide, RelativeOffset> offSetFunction) {
-        this.offSetFunction = offSetFunction;
+        this.mekal$offSetFunction = offSetFunction;
     }
 
     // Capabilityの取得元を差し替えて、BoundingOffsetに応じた値まで飛ばす
@@ -61,9 +61,9 @@ public abstract class TileComponentEjectorMixin implements IComponentEjectorExte
             Map<Direction, BlockCapabilityCache<?, @Nullable Direction>> typeCapabilityCaches, Set<Direction> sides,
             IMultiTypeCapability<HANDLER, ?> capability,
             Operation<List<BlockCapabilityCache<HANDLER, @Nullable Direction>>> original) {
-        if (offSetFunction != null && (capability == Capabilities.FLUID || capability == Capabilities.CHEMICAL)) {
+        if (mekal$offSetFunction != null && (capability == Capabilities.FLUID || capability == Capabilities.CHEMICAL)) {
             return mekal$getOffsetCapabilityCache(level, pos, typeCapabilityCaches, sides, capability,
-                    tile.getDirection(), offSetFunction);
+                    tile.getDirection(), mekal$offSetFunction);
         }
         return original.call(level, pos, typeCapabilityCaches, sides, capability);
     }
@@ -80,8 +80,8 @@ public abstract class TileComponentEjectorMixin implements IComponentEjectorExte
             BlockPos pos,
             Direction direction,
             Operation<BlockCapabilityCache<IItemHandler, Direction>> original) {
-        if (offSetFunction != null) {
-            pos = offSetFunction.apply(RelativeSide.fromDirections(tile.getDirection(), direction.getOpposite()))
+        if (mekal$offSetFunction != null) {
+            pos = mekal$offSetFunction.apply(RelativeSide.fromDirections(tile.getDirection(), direction.getOpposite()))
                     .getPos(tile.getBlockPos(), tile.getDirection()).relative(direction.getOpposite());
         }
         return original.call(capability, level, pos, direction);
@@ -99,8 +99,8 @@ public abstract class TileComponentEjectorMixin implements IComponentEjectorExte
             BlockPos pos,
             Direction direction,
             Operation<BlockEnergyCapabilityCache> original) {
-        if (offSetFunction != null) {
-            pos = offSetFunction.apply(RelativeSide.fromDirections(tile.getDirection(), direction.getOpposite()))
+        if (mekal$offSetFunction != null) {
+            pos = mekal$offSetFunction.apply(RelativeSide.fromDirections(tile.getDirection(), direction.getOpposite()))
                     .getPos(tile.getBlockPos(), tile.getDirection()).relative(direction.getOpposite());
         }
         return original.call(level, pos, direction);

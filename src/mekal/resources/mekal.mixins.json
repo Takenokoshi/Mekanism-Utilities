@@ -2,13 +2,16 @@
     "required": true,
     "package": "takenokoshi.mekal.mixin",
     "compatibilityLevel": "JAVA_21",
-    "plugin": "takenokoshi.mekal.mixin.MekALMixinConfig",
+    "plugin": "takenokoshi.mekal.mixin.MekALMixinConfigPlugin",
     "mixins": [
         "mekanism.TileComponentEjectorMixin",
-        "mekanism.TileEntityMekanismMixin"
+        "mekanism.TileEntityMekanismMixin",
+        "mekanism_empowered.TileComponentInserterCacheMixin",
+        "mekanism_empowered.TileComponentInserterMixin"
     ],
     "client": [
-        "mekanism.SideDataButtonMixin"
+        "mekanism.SideDataButtonMixin",
+        "mekanism_empowered.SideInserterButtonMixin"
     ],
     "injectors": {
         "defaultRequire": 1
