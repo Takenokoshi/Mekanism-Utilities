@@ -33,6 +33,7 @@ import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekut.client.gui.beam.GuiProtonAccelerator;
 import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
 import takenokoshi.mekut.client.gui.machine.GuiCompositeInputToItemStackMachine;
+import takenokoshi.mekut.client.gui.machine.GuiCompositeInputToUniversalOutputMachine;
 import takenokoshi.mekut.client.gui.machine.GuiNeutronIrradiator;
 import takenokoshi.mekut.client.gui.machine.GuiSpallationMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
@@ -102,6 +103,8 @@ public class MekUtClientRegistration {
                 GuiItemStackToFluidMachine<TileEntitySqueezer, MekanismTileContainer<TileEntitySqueezer>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SUBMATERIAL_CONVERTER.getContainer(),
                 GuiSubMaterialConverter::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.SYNTHESIZING_CHAMBER.getContainer(),
+                GuiCompositeInputToUniversalOutputMachine<TileEntitySynthesizingChamber, MekALDynamicSizedContainer<TileEntitySynthesizingChamber>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.PROTON_BEAM_GENERATOR.getContainer(),
                 GuiProtonBeamGenerator::new);
 

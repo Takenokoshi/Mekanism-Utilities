@@ -18,6 +18,7 @@
     "mekut:spallation_machine",
     "mekut:squeezer",
     "mekut:submaterial_converter",
+    "mekut:synthesizing_chamber",
     "mekut:proton_beam_generator",
     "mekut:basic_standard_breeding_factory",
     "mekut:basic_standard_butchering_factory",

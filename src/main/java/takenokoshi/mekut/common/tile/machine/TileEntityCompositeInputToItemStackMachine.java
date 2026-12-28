@@ -29,7 +29,6 @@ import mekanism.common.capabilities.holder.slot.IInventorySlotHolder;
 import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.sync.SyncableLong;
-import mekanism.common.inventory.slot.BasicInventorySlot;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.component.TileComponentEjector;
@@ -68,7 +67,7 @@ public abstract class TileEntityCompositeInputToItemStackMachine
     protected IInventorySlot catalystSlot;
     protected IExtendedFluidTank inputFluidTank;
     protected IChemicalTank inputChemicalTank;
-    protected BasicInventorySlot outputSlot;
+    protected IInventorySlot outputSlot;
     protected AdvancedUsageEnergyContainer<?> energyContainer;
     protected EnergyInventorySlot energySlot;
 
@@ -78,7 +77,7 @@ public abstract class TileEntityCompositeInputToItemStackMachine
     protected IInputHandler<ChemicalStack> chemicalInputHandler;
     protected IOutputHandler<ItemStack> outputHandler;
 
-    private long lastEnergyUsed;
+    protected long lastEnergyUsed;
 
     protected TileEntityCompositeInputToItemStackMachine(Holder<Block> blockProvider, BlockPos pos, BlockState state,
             int baseTicksRequired) {
@@ -205,7 +204,7 @@ public abstract class TileEntityCompositeInputToItemStackMachine
         return new ExpandedInputInventorySlot(insertPredicate, isItemVaild, listener, x, y);
     }
 
-    protected BasicInventorySlot createOutputSlot(IContentsListener listener, int x, int y) {
+    protected IInventorySlot createOutputSlot(IContentsListener listener, int x, int y) {
         return new ExpandedOutputInventorySlot(listener, x, y);
     }
 
@@ -225,8 +224,10 @@ public abstract class TileEntityCompositeInputToItemStackMachine
     @Override
     public @NotNull CachedRecipe<CompositeInputToItemStackRecipe> createNewCachedRecipe(
             @NotNull CompositeInputToItemStackRecipe recipe, int cacheIndex) {
-        return CompositeInputCachedRecipe.toItem(recipe, recheckAllRecipeErrors, itemInputHandler, catalystHandler,
-                fluidInputHandler, chemicalInputHandler, outputHandler)
+        return CompositeInputCachedRecipe
+                .toItem(recipe, recheckAllRecipeErrors,
+                        itemInputHandler, catalystHandler, fluidInputHandler, chemicalInputHandler,
+                        outputHandler)
                 .setErrorsChanged(this::onErrorsChanged)
                 .setCanHolderFunction(this::canFunction)
                 .setActive(this::setActive)

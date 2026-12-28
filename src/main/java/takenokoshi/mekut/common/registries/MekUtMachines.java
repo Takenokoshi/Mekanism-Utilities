@@ -271,6 +271,18 @@ public class MekUtMachines {
                     TransmissionType.ITEM, TransmissionType.CHEMICAL,
             });
 
+    public static final GuiSizedMachineRegistryObject<TileEntitySynthesizingChamber> SYNTHESIZING_CHAMBER = MACHINES
+            .registerGuiSized("synthesizing_chamber",
+                    MekUtAttachedSideConfig.COMPOSITE_INPUT_TO_UNIVERSAL_OUTPUT_MACHINE,
+                    TileEntitySynthesizingChamber::new,
+                    TileEntitySynthesizingChamber.class)
+            .withSound(MekanismSounds.METALLURGIC_INFUSER)
+            .withEnergyConfig(MekanismConfig.usage.pressurizedReactionBase,
+                    MekanismConfig.storage.pressurizedReactionBase)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.CHEMICAL, TransmissionType.ENERGY
+            });
+
     public static final SimpleMachineRegistryObject<TileEntityProtonBeamGenerator> PROTON_BEAM_GENERATOR = MACHINES
             .registerSimple("proton_beam_generator",
                     MekUtAttachedSideConfig.PROTON_BEAM_GENERATOR,

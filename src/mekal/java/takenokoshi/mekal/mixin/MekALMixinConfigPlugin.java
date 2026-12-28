@@ -1,6 +1,7 @@
 package takenokoshi.mekal.mixin;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.objectweb.asm.tree.ClassNode;
@@ -25,7 +26,7 @@ public class MekALMixinConfigPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.contains(".mekanism_empowered.")) {
             return LoadingModList.get().getModFileById("mekanism_empowered") != null
-                    || ModList.get().isLoaded("mekanism_empowered");
+                    || Optional.ofNullable(ModList.get()).map(v -> v.isLoaded("mekanism_empowered")).orElse(false);
         }
         return true;
     }

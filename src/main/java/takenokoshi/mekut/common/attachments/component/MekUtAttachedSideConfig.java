@@ -11,18 +11,27 @@ import mekanism.common.tile.component.config.DataType;
 
 public class MekUtAttachedSideConfig {
     public static final AttachedSideConfig COMPOSITE_INPUT_TO_ITEM_MACHINE = createCompositeInputToItemStackMachine();
+    public static final AttachedSideConfig COMPOSITE_INPUT_TO_UNIVERSAL_OUTPUT_MACHINE = createCompositeInputToUniversalOutputMachine();
     public static final AttachedSideConfig SUBMATERIAL_CONVERTER = createSubMaterialConverter();
     public static final AttachedSideConfig PROTON_BEAM_GENERATOR = createProtonBeamGenerator();
     public static final AttachedSideConfig SPALLATION_MACHINE = createSpallationMachine();
     public static final AttachedSideConfig RATIO_DESTRIBUTION_DEVICE = createRatioDistributionDevice();
 
-
-    private static AttachedSideConfig createCompositeInputToItemStackMachine(){
+    private static AttachedSideConfig createCompositeInputToItemStackMachine() {
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
         configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.EXTRA_MACHINE);
         configInfo.put(TransmissionType.FLUID, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        return new AttachedSideConfig(configInfo);
+    }
+
+    private static AttachedSideConfig createCompositeInputToUniversalOutputMachine() {
+        Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
+        configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.EXTRA_MACHINE);
+        configInfo.put(TransmissionType.FLUID, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
+        configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
+        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
         return new AttachedSideConfig(configInfo);
     }
 
@@ -47,14 +56,14 @@ public class MekUtAttachedSideConfig {
         return new AttachedSideConfig(configInfo);
     }
 
-    private static AttachedSideConfig createRatioDistributionDevice(){
+    private static AttachedSideConfig createRatioDistributionDevice() {
         Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
         for (RelativeSide side : RelativeSide.values()) {
-            if (side==RelativeSide.RIGHT) {
+            if (side == RelativeSide.RIGHT) {
                 sideConfig.put(side, DataType.OUTPUT_1);
-            }else if (side==RelativeSide.BOTTOM) {
+            } else if (side == RelativeSide.BOTTOM) {
                 sideConfig.put(side, DataType.OUTPUT_2);
-            }else{
+            } else {
                 sideConfig.put(side, DataType.INPUT);
             }
         }
