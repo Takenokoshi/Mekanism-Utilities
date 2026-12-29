@@ -1,0 +1,37 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekanism:gold"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:water"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekanism:pressurized_reaction_chamber"
+    },
+    {
+      "count": 1,
+      "item": "mekanism:metallurgic_infuser"
+    },
+    {
+      "count": 2,
+      "item": "mekut:precision_control_circuit"
+    },
+    {
+      "count": 4,
+      "item": "mekut:green_alloy"
+    },
+    {
+      "count": 8,
+      "item": "mekanism:dynamic_tank"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "mekut:synthesizing_chamber"
+  }
+}

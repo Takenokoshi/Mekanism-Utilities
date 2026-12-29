@@ -3,6 +3,7 @@ package takenokoshi.mekal.api.recipes.inputs;
 import java.util.function.Predicate;
 
 import mekanism.api.chemical.ChemicalStack;
+import mekanism.api.recipes.cache.CachedRecipe.OperationTracker;
 import mekanism.api.recipes.ingredients.InputIngredient;
 import mekanism.api.recipes.inputs.IInputHandler;
 import net.minecraft.world.item.ItemStack;
@@ -160,5 +161,164 @@ public class OptionalIngredientHelper {
     public static ChemicalStack getOptionalChemicalInput(InputIngredient<ChemicalStack> ingredient,
             IInputHandler<ChemicalStack> inputHandler) {
         return getOptionalRecipeInput(ingredient, inputHandler, ChemicalStack.EMPTY, ChemicalStack::isEmpty);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given input
+     * handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param <T>             the input type
+     * @param inputHandler    the handler providing the input
+     * @param tracker         the operation tracker used to track the supported
+     *                        number of operations
+     * @param recipeInput     the recipe input to check
+     * @param isEmpty         the predicate used to determine whether the recipe
+     *                        input is empty
+     * @param usageMultiplier the multiplier applied to the input usage
+     */
+    private static <T> void calculateOperationsCanSupport(IInputHandler<T> inputHandler, OperationTracker tracker,
+            T recipeInput, Predicate<T> isEmpty, int usageMultiplier) {
+        if (isEmpty.test(recipeInput)) {
+            return;
+        }
+        inputHandler.calculateOperationsCanSupport(tracker, recipeInput, usageMultiplier);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given input
+     * handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler.
+     *
+     * @param <T>          the input type
+     * @param inputHandler the handler providing the input
+     * @param tracker      the operation tracker used to track the supported number
+     *                     of operations
+     * @param recipeInput  the recipe input to check
+     * @param isEmpty      the predicate used to determine whether the recipe input
+     *                     is empty
+     */
+    private static <T> void calculateOperationsCanSupport(IInputHandler<T> inputHandler, OperationTracker tracker,
+            T recipeInput, Predicate<T> isEmpty) {
+        if (isEmpty.test(recipeInput)) {
+            return;
+        }
+        inputHandler.calculateOperationsCanSupport(tracker, recipeInput);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given item
+     * input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler    the handler providing the item input
+     * @param tracker         the operation tracker used to track the supported
+     *                        number of operations
+     * @param recipeInput     the item input required by the recipe
+     * @param usageMultiplier the multiplier applied to the item usage
+     */
+    public static void calculateOperationsCanSupportItem(IInputHandler<ItemStack> inputHandler,
+            OperationTracker tracker, ItemStack recipeInput, int usageMultiplier) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, ItemStack::isEmpty, usageMultiplier);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given item
+     * input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler the handler providing the item input
+     * @param tracker      the operation tracker used to track the supported number
+     *                     of operations
+     * @param recipeInput  the item input required by the recipe
+     */
+    public static void calculateOperationsCanSupportItem(IInputHandler<ItemStack> inputHandler,
+            OperationTracker tracker, ItemStack recipeInput) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, ItemStack::isEmpty);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given fluid
+     * input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler    the handler providing the fluid input
+     * @param tracker         the operation tracker used to track the supported
+     *                        number of operations
+     * @param recipeInput     the fluid input required by the recipe
+     * @param usageMultiplier the multiplier applied to the fluid usage
+     */
+    public static void calculateOperationsCanSupportFluid(IInputHandler<FluidStack> inputHandler,
+            OperationTracker tracker, FluidStack recipeInput, int usageMultiplier) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, FluidStack::isEmpty, usageMultiplier);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given fluid
+     * input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler the handler providing the fluid input
+     * @param tracker      the operation tracker used to track the supported number
+     *                     of operations
+     * @param recipeInput  the fluid input required by the recipe
+     */
+    public static void calculateOperationsCanSupportFluid(IInputHandler<FluidStack> inputHandler,
+            OperationTracker tracker, FluidStack recipeInput) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, FluidStack::isEmpty);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given
+     * chemical input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler    the handler providing the chemical input
+     * @param tracker         the operation tracker used to track the supported
+     *                        number of operations
+     * @param recipeInput     the chemical input required by the recipe
+     * @param usageMultiplier the multiplier applied to the chemical usage
+     */
+    public static void calculateOperationsCanSupportChemical(IInputHandler<ChemicalStack> inputHandler,
+            OperationTracker tracker, ChemicalStack recipeInput, int usageMultiplier) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, ChemicalStack::isEmpty, usageMultiplier);
+    }
+
+    /**
+     * Calculates the number of operations that can be supported by the given
+     * chemical input handler.
+     * <p>
+     * If the recipe input is empty, no calculation is performed.
+     * Otherwise, delegates the calculation to the input handler using the specified
+     * usage multiplier.
+     *
+     * @param inputHandler the handler providing the chemical input
+     * @param tracker      the operation tracker used to track the supported number
+     *                     of operations
+     * @param recipeInput  the chemical input required by the recipe
+     */
+    public static void calculateOperationsCanSupportChemical(IInputHandler<ChemicalStack> inputHandler,
+            OperationTracker tracker, ChemicalStack recipeInput) {
+        calculateOperationsCanSupport(inputHandler, tracker, recipeInput, ChemicalStack::isEmpty);
     }
 }

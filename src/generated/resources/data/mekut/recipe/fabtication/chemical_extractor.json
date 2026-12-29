@@ -1,0 +1,37 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekanism:tin"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekanism:chemical_washer"
+    },
+    {
+      "count": 1,
+      "item": "mekanism:isotopic_centrifuge"
+    },
+    {
+      "count": 2,
+      "item": "mekut:multilayer_control_circuit"
+    },
+    {
+      "count": 4,
+      "item": "mekut:orange_alloy"
+    },
+    {
+      "count": 8,
+      "item": "mekanism:dynamic_tank"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "mekut:chemical_extractor"
+  }
+}

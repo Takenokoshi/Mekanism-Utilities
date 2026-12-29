@@ -60,6 +60,17 @@ class CraftingRecipeProvider {
                 .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
                 .save(recipeOutput, MekUt.rl("crafting/charging_machine"));
         ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtMachines.FABRICATION_MACHINE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('C', MekUtItems.EXTENDED_CONTROL_CIRCUIT)
+                .define('A', MekUtItems.PINK_ALLOY)
+                .define('T', Items.CRAFTER)
+                .pattern("ACA")
+                .pattern("TST")
+                .pattern("ACA")
+                .unlockedBy("unlock", has.apply(MekUtItems.EXTENDED_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/fabrication_machine"));
+        ShapedRecipeBuilder
                 .shaped(RecipeCategory.REDSTONE, MekUtMachines.FEEDING_CHAMBER)
                 .define('S', MekanismBlocks.STEEL_CASING)
                 .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism_extras"
+    }
+  ],
+  "type": "mekut:chemical_extracting",
+  "chemical_input": {
+    "amount": 200,
+    "chemical": "mekanism_extras:dirty_naquadah"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:water"
+  },
+  "main_output": {
+    "amount": 200,
+    "id": "mekanism_extras:clean_naquadah"
+  },
+  "secondary_output": {
+    "amount": 40,
+    "id": "mekanism:clean_uranium"
+  }
+}

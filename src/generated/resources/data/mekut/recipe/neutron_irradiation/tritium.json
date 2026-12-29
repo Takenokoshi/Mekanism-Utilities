@@ -1,11 +1,11 @@
 {
   "type": "mekut:neutron_irradiation",
   "input": {
-    "amount": 1,
+    "amount": 10,
     "chemical": "mekanism:lithium"
   },
   "output": {
-    "amount": 1,
+    "amount": 10,
     "id": "mekanismgenerators:tritium"
   },
   "replacement": "mekanismgenerators:activating/tritium"

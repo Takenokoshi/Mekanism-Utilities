@@ -1,0 +1,14 @@
+{
+  "values": [
+    "mekut:aluminum_crystal",
+    "mekut:titanium_crystal",
+    "mekut:chromium_crystal",
+    "mekut:cobalt_crystal",
+    "mekut:nickel_crystal",
+    "mekut:zinc_crystal",
+    "mekut:tungsten_crystal",
+    "mekut:iridium_crystal",
+    "mekut:platinum_crystal",
+    "mekut:redstone_crystal"
+  ]
+}

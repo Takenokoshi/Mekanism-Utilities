@@ -94,9 +94,9 @@ public class CompositeInputCachedRecipe<OUTPUT, RECIPE extends CompositeInputRec
         }
         output = recipe.getOutput(recipeItemInput, recipeCatalyst, recipeFluidInput, recipeChemicalInput);
         itemInputHandler.calculateOperationsCanSupport(tracker, recipeItemInput, slotIndexCache);
-        catalystHandler.calculateOperationsCanSupport(tracker, recipeCatalyst);
-        fluidInputHandler.calculateOperationsCanSupport(tracker, recipeFluidInput);
-        chemicalInputHandler.calculateOperationsCanSupport(tracker, recipeChemicalInput);
+        OptionalIngredientHelper.calculateOperationsCanSupportItem(catalystHandler, tracker, recipeCatalyst);
+        OptionalIngredientHelper.calculateOperationsCanSupportFluid(fluidInputHandler, tracker, recipeFluidInput);
+        OptionalIngredientHelper.calculateOperationsCanSupportChemical(chemicalInputHandler, tracker, recipeChemicalInput);
         outputHandler.calculateOperationsCanSupport(tracker, output);
     }
 

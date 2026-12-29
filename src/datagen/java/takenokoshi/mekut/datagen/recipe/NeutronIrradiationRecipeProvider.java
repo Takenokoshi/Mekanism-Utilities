@@ -13,8 +13,8 @@ class NeutronIrradiationRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
         NeutronIrradiationRecipeBuilder
                 .neutronIrradiation(
-                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.LITHIUM, 1L),
-                        GeneratorsChemicals.TRITIUM.asStack(1L),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.LITHIUM, 10L),
+                        GeneratorsChemicals.TRITIUM.asStack(10L),
                         MekanismGenerators.rl("activating/tritium"))
                 .build(recipeOutput, MekUt.rl("neutron_irradiation/tritium"));
     }

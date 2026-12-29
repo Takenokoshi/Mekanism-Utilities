@@ -43,6 +43,8 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         basicMachine(MekUtMachines.BREEDING_CHAMBER, "block/machine/breeding_chamber");
         basicMachine(MekUtMachines.BUTCHERING_MACHINE, "block/machine/butchering_machine");
         basicMachine(MekUtMachines.CHARGING_MACHINE, "block/machine/charging_machine");
+        basicMachine(MekUtMachines.CHEMICAL_EXTRACTOR, "block/machine/chemical_extractor");
+        basicMachine(MekUtMachines.FABRICATION_MACHINE, "block/machine/fabrication_machine");
         basicMachine(MekUtMachines.FEEDING_CHAMBER, "block/machine/feeding_chamber");
         basicMachine(MekUtMachines.FREEZING_MACHINE, "block/machine/freezing_machine");
         basicMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "block/machine/hydraulic_extractor");
@@ -53,6 +55,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         basicMachine(MekUtMachines.SPAWNING_CHAMBER, "block/machine/spawning_chamber");
         basicMachine(MekUtMachines.SQUEEZER, "block/machine/squeezer");
         basicMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "block/machine/submaterial_converter");
+        basicMachine(MekUtMachines.SYNTHESIZING_CHAMBER, "block/machine/synthesizing_chamber");
 
         for (MekUtFactoryType<?, ?> factoryType : MekUtFactoryType.values()) {
             factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");

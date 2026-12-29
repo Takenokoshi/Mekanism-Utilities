@@ -1,5 +1,7 @@
 package takenokoshi.mekut.common.registries;
 
+import java.util.Locale;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -43,7 +45,7 @@ public enum MekUtMetalType {
         this.color = color;
         this.multiplier = multiplier;
         // id用なので小文字に変換する
-        this.name = name().toLowerCase();
+        this.name = name().toLowerCase(Locale.ROOT);
         this.oreTag = itemTag("ores/");
         this.rawTag = itemTag("raw_materials/");
         this.rawBlockTag = itemTag("storage_blocks/raw_");

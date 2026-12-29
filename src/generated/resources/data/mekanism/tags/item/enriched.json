@@ -1,0 +1,46 @@
+{
+  "values": [
+    "mekut:enriched_emerald",
+    "mekut:enriched_glowstone",
+    {
+      "id": "evolvedmekanism:enriched_uranium",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:enriched_better_gold",
+      "required": false
+    },
+    {
+      "id": "evolvedmekanism:enriched_plaslitherite",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_osmium",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_lead",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_radiance",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_thermonuclear",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_shining",
+      "required": false
+    },
+    {
+      "id": "mekanism_extras:enriched_spectrum",
+      "required": false
+    },
+    {
+      "id": "mekmm:enriched_shilver",
+      "required": false
+    }
+  ]
+}

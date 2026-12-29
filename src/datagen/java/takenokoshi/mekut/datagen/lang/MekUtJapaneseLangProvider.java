@@ -30,6 +30,8 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addMachine(MekUtMachines.BREEDING_CHAMBER, "繫殖室");
         addMachine(MekUtMachines.BUTCHERING_MACHINE, "屠畜機");
         addMachine(MekUtMachines.CHARGING_MACHINE, "帯電機");
+        addMachine(MekUtMachines.CHEMICAL_EXTRACTOR, "化学抽出機");
+        addMachine(MekUtMachines.FABRICATION_MACHINE, "製造機");
         addMachine(MekUtMachines.FEEDING_CHAMBER, "給餌室");
         addMachine(MekUtMachines.FREEZING_MACHINE, "凍結機");
         addMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "水圧抽出機");
@@ -40,6 +42,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addMachine(MekUtMachines.SPAWNING_CHAMBER, "召喚室");
         addMachine(MekUtMachines.SQUEEZER, "圧搾機");
         addMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "副素材変換機");
+        addMachine(MekUtMachines.SYNTHESIZING_CHAMBER, "合成室");
 
         final Map<MekUtTier, String> tierNames = new EnumMap<>(MekUtTier.class);
         tierNames.put(MekUtTier.BASIC_STANDARD, "基本標準");
@@ -78,6 +81,8 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.BREEDING_CHAMBER.descriptionEntry, "モブに食料を与えて繫殖させる機械です。");
         addLang(MekUtMachines.BUTCHERING_MACHINE.descriptionEntry, "モブからドロップアイテムを入手する機械です。");
         addLang(MekUtMachines.CHARGING_MACHINE.descriptionEntry, "アイテムに電気を帯びさせる機械です。");
+        addLang(MekUtMachines.CHEMICAL_EXTRACTOR.descriptionEntry, "化学物質の抽出を効率よく行う機械です。");
+        addLang(MekUtMachines.FABRICATION_MACHINE.descriptionEntry, "機械や部品を作成する機械です。");
         addLang(MekUtMachines.FEEDING_CHAMBER.descriptionEntry, "モブに食料を与えて成長や回復を促す機械です。");
         addLang(MekUtMachines.FREEZING_MACHINE.descriptionEntry, "液体を冷やしてアイテムにする機械です。");
         addLang(MekUtMachines.HYDRAULIC_EXTRACTOR.descriptionEntry, "水を消費して鉱石からより多くの素材を入手する機械です。");
@@ -88,6 +93,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry, "モブを召喚する機械です。");
         addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
+        addLang(MekUtMachines.SYNTHESIZING_CHAMBER.descriptionEntry, "複数の素材を組み合わせて新たな素材を作成する機械です。");
         addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry, "エネルギーと水素を消費して陽子ビームを発射します。");
 
         addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry, "アイテム・液体・化学物質を指定の比率で分配します。");
@@ -118,6 +124,11 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addChemical(MekUtChemicals.SCULK, "スカルク");
         addChemical(MekUtChemicals.GLOWSTONE_SOLVENT, "グロウストーン溶媒");
         addChemical(MekUtChemicals.SPENT_GLOWSTONE_SOLVENT, "使用済グロウストーン溶媒");
+        addChemical(MekUtChemicals.RARE_EARTHS, "レアアース");
+        addChemical(MekUtChemicals.DEPLETED_URANIUM, "劣化ウラン");
+        addChemical(MekUtChemicals.THORIUM, "トリウム");
+        addChemical(MekUtChemicals.RADIUM, "ラジウム");
+        addChemical(MekUtChemicals.URANIUM_233, "ウラン233");
 
         addChemical(MekUtChemicals.ACETYLENE, "アセチレン");
         addChemical(MekUtChemicals.BENZENE, "ベンゼン");
@@ -203,7 +214,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "搬入・搬出(1)");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "搬入・搬出(2)");
-        addLang(MekUtLang.UPGRADE_PRECISION, "精密アップグレード");
+        addLang(MekUtLang.UPGRADE_PRECISION, "精密");
         addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "精密アップグレードの説明");
     }
 

@@ -29,6 +29,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
         ChemicalExtractingRecipeProvider.buildRecipes(recipeOutput);
         ControlCircuitRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         CraftingRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
+        FabricationRecipeProvider.buildRecipes(recipeOutput);
         FreezingRecipeProvider.buildRecipes(recipeOutput);
         MetallurgicInfusingRecipeProvider.buildRecipes(recipeOutput);
         MobItemRecipeProvider.buildRecipes(recipeOutput);
@@ -54,7 +55,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
                 .build(recipeOutput, MekUt.rl("mineral_extracting/flint"));
         ChemicalToChemicalRecipeBuilder
                 .activating(
-                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.THORIUM, 1L),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.THORIUM, 10L),
                         MekUtChemicals.URANIUM_233.asStack(1L))
                 .build(recipeOutput, MekUt.rl("activating/uranium-233"));
 

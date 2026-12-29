@@ -1,0 +1,19 @@
+{
+  "type": "mekut:chemical_extracting",
+  "chemical_input": {
+    "amount": 200,
+    "chemical": "mekut:dirty_aluminum_slurry"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:water"
+  },
+  "main_output": {
+    "amount": 200,
+    "id": "mekut:clean_aluminum_slurry"
+  },
+  "secondary_output": {
+    "amount": 40,
+    "id": "mekut:clean_titanium_slurry"
+  }
+}

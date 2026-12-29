@@ -1,13 +1,16 @@
 package takenokoshi.mekut.datagen.tag;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import org.jetbrains.annotations.Nullable;
 
+import mekanism.common.tags.MekanismTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -41,6 +44,10 @@ public class MekUtItemTagProvider extends ItemTagsProvider {
                 MekUtItems.BROWN_MOOSHROOM.value(),
         });
         tag(MekUtTags.Items.SHEEPS).add(MekUtItems.SHEEPS.values().stream().map(Holder::value).toArray(Item[]::new));
+        tag(MekUtTags.Items.SHEARED_SHEEPS)
+                .add(MekUtItems.SHEARED_SHEEPS.values().stream().map(Holder::value).toArray(Item[]::new));
+        tag(MekUtTags.Items.BABY_SHEEPS)
+                .add(MekUtItems.BABY_SHEEPS.values().stream().map(Holder::value).toArray(Item[]::new));
         tag(MekUtTags.Items.ENDERMAN_HOLDABLE).add(new Item[] {
                 Items.ALLIUM,
                 Items.AZURE_BLUET,
@@ -83,6 +90,30 @@ public class MekUtItemTagProvider extends ItemTagsProvider {
                 Items.CRIMSON_ROOTS,
                 Items.WARPED_ROOTS,
         });
+        var enriched = tag(MekanismTags.Items.ENRICHED).add(new Item[] {
+                MekUtItems.ENRICHED_EMERALD.value(),
+                MekUtItems.ENRICHED_GLOWSTONE.value(),
+        });
+        List.of(new ResourceLocation[] {
+                ResourceLocation.fromNamespaceAndPath("evolvedmekanism", "enriched_uranium"),
+                ResourceLocation.fromNamespaceAndPath("evolvedmekanism", "enriched_better_gold"),
+                ResourceLocation.fromNamespaceAndPath("evolvedmekanism", "enriched_plaslitherite"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_osmium"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_lead"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_radiance"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_thermonuclear"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_shining"),
+                ResourceLocation.fromNamespaceAndPath("mekanism_extras", "enriched_spectrum"),
+                ResourceLocation.fromNamespaceAndPath("mekmm", "enriched_shilver"),
+        }).forEach(enriched::addOptional);
+        tag(MekanismTags.Items.DIRTY_DUSTS)
+                .add(MekUtItems.METAL_DIRTY_DUSTS.values().stream().map(Holder::value).toArray(Item[]::new));
+        tag(MekanismTags.Items.CLUMPS)
+                .add(MekUtItems.METAL_CLUMPS.values().stream().map(Holder::value).toArray(Item[]::new));
+        tag(MekanismTags.Items.SHARDS)
+                .add(MekUtItems.METAL_SHARDS.values().stream().map(Holder::value).toArray(Item[]::new));
+        tag(MekanismTags.Items.CRYSTALS)
+                .add(MekUtItems.METAL_CRYSTALS.values().stream().map(Holder::value).toArray(Item[]::new));
     }
 
 }

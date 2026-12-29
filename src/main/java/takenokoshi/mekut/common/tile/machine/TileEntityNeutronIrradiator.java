@@ -90,13 +90,14 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
     public TileEntityNeutronIrradiator(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES);
         configComponent.setupItemIOConfig(inputSlot, outputSlot, energySlot);
-        configComponent.setupIOConfig(TransmissionType.CHEMICAL, inputTank, outputTank, RelativeSide.FRONT, false, true);
+        configComponent.setupIOConfig(TransmissionType.CHEMICAL, inputTank, outputTank, RelativeSide.FRONT, false,
+                true);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
         configComponent.addDisabledSides(RelativeSide.TOP);
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
-              .setCanChemicalTankEject((type, tank) -> tank != inputTank);
+                .setCanChemicalTankEject((type, tank) -> tank != inputTank);
 
         inputHandler = InputHelper.getInputHandler(inputTank, RecipeError.NOT_ENOUGH_INPUT);
         outputHandler = OutputHelper.getOutputHandler(outputTank, RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
@@ -189,7 +190,7 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
     }
 
     private int getOperationPerTick() {
-        return MathUtils.clampToInt(recievedNeutron);
+        return MathUtils.clampToInt(recievedNeutron / 10.0D);
     }
 
     public long getEnergyUsed() {

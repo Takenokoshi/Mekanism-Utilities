@@ -319,15 +319,5 @@ class ProcessingRecipeProvider {
                         new ItemStack(Items.QUARTZ, 4),
                         true)
                 .build(recipeOutput, MekUt.rl("processing/quartz/from_ore"));
-
-        MekUtRecipeBuilder
-                .chemicalExtracting(
-                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 25),
-                        IngredientCreatorAccess.chemicalStack()
-                                .fromHolder(MekUtChemicals.METAL_DIRTY_SLURRIES.get(MekUtMetalType.NICKEL), 5L),
-                        MekUtChemicals.METAL_CLEAN_SLURRIES.get(MekUtMetalType.NICKEL).asStack(5L),
-                        MekUtChemicals.METAL_CLEAN_SLURRIES.get(MekUtMetalType.PLATINUM).asStack(1L))
-                .build(recipeOutput, MekUt.rl("chemical_extracting/clean_nickel_slurry"));
-
     }
 }

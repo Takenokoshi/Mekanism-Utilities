@@ -163,8 +163,8 @@ public abstract class TileEntityCompositeInputToItemStackMachine
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         int colums = getInputSlotColumns(), rows = getInputSlotRows();
         inputSlots = new IInventorySlot[colums * rows];
-        for (int x = 0; x < colums; x++) {
-            for (int y = 0; y < rows; y++) {
+        for (int y = 0; y < rows; y++) {
+            for (int x = 0; x < colums; x++) {
                 int i = colums * y + x;
                 builder.addSlot(inputSlots[i] = createInputSlot(
                         stack -> containsItemRecipeWithOther(

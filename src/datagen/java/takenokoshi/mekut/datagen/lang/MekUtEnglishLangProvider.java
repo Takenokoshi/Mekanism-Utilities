@@ -32,6 +32,10 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 MekUtChemicals.GLOWSTONE_SOLVENT,
                 MekUtChemicals.SPENT_GLOWSTONE_SOLVENT,
                 MekUtChemicals.RARE_EARTHS,
+                MekUtChemicals.DEPLETED_URANIUM,
+                MekUtChemicals.THORIUM,
+                MekUtChemicals.RADIUM,
+                MekUtChemicals.URANIUM_233,
                 MekUtChemicals.ACETYLENE,
                 MekUtChemicals.BENZENE,
                 MekUtChemicals.CYCLOHEXANE,
@@ -61,6 +65,10 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 "A machine that obtains drops from mobs.");
         addLang(MekUtMachines.CHARGING_MACHINE.descriptionEntry,
                 "A machine that electrifies items.");
+        addLang(MekUtMachines.CHEMICAL_EXTRACTOR.descriptionEntry,
+                "A machine that extracts chemicals efficiency.");
+        addLang(MekUtMachines.FABRICATION_MACHINE.descriptionEntry,
+                "A machine that fabricates machines and parts.");
         addLang(MekUtMachines.FEEDING_CHAMBER.descriptionEntry,
                 "A machine that feeds mobs to promote their growth and recovery.");
         addLang(MekUtMachines.FREEZING_MACHINE.descriptionEntry,
@@ -81,11 +89,13 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 "A machine that squeezes fluids out of items.");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry,
                 "A machine that independently converts secondary materials for use in Metallurgic Infusers and Osmium Compressors.");
+        addLang(MekUtMachines.SYNTHESIZING_CHAMBER.descriptionEntry,
+                "A machine that makes material.");
         addLang(MekUtMachines.PROTON_BEAM_GENERATOR.descriptionEntry,
                 "Consumes energy and hydrogen to fire proton beams.");
 
-        addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry, 
-            "Distribute items, fluids, and chemicals in the specified ratios.");
+        addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry,
+                "Distribute items, fluids, and chemicals in the specified ratios.");
 
         addLang(MekUtLang.BEAMDIR_LEFT, "Beam Direction: Left");
         addLang(MekUtLang.BEAMDIR_RIGHT, "Beam Direction: Right");
@@ -96,8 +106,8 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
         addLang(MekUtLang.MEKUT, "Mekanism: Utlities");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "Input・Output(1)");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "Input・Output(2)");
-        addLang(MekUtLang.UPGRADE_PRECISION, "Precision Upgrade");
-        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "Precision Upgrade");
+        addLang(MekUtLang.UPGRADE_PRECISION, "Precision");
+        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "Precision Upgrade Description");
     }
 
 }
