@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mekut:block/misc/beam_interface"
+    }
+  }
+}

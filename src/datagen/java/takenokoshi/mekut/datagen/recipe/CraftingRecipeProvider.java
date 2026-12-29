@@ -18,6 +18,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.recipe.ingredient.SpawnerCardbordBoxIngredient;
+import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
@@ -252,5 +253,15 @@ class CraftingRecipeProvider {
                 .requires(MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER)
                 .unlockedBy("unlock", has.apply(MekUtItems.ULTIMATE_MULTILAYER_TIER_INSTALLER))
                 .save(recipeOutput, MekUt.rl("tier_installer/direct"));
+
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtBlocks.BEAM_INTERFACE)
+                .define('C', MekUtBlocks.OBSIDIAN_CASING)
+                .define('D', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .pattern(" C ")
+                .pattern("CDC")
+                .pattern(" C ")
+                .unlockedBy("unlock", has.apply(MekUtBlocks.OBSIDIAN_CASING))
+                .save(recipeOutput, MekUt.rl("crafting/beam_interface"));
     }
 }

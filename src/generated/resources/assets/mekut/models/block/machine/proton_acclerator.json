@@ -902,7 +902,7 @@
       }
     },
     "pos_-7_1_0": {
-      "parent": "mekanism:block/sps_port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           -7.0,
@@ -1902,7 +1902,7 @@
       }
     },
     "pos_7_1_0": {
-      "parent": "mekanism:block/sps_port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           7.0,

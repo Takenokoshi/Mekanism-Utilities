@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import mekanism.common.Mekanism;
-import mekanism.generators.common.MekanismGenerators;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +30,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
             PackType.CLIENT_RESOURCES, ".json", "models");
     private static final String PARTICLE = "particle";
 
-    private final ExistingFileHelper exFileHelper;
+    protected final ExistingFileHelper exFileHelper;
 
     public MekUtBlockModelProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, MekUt.MODID, exFileHelper);
@@ -68,9 +66,18 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 models().cubeAll("block/misc/glowing_obsidian", modLoc("block/misc/glowing_obsidian")));
         simpleBlockWithItem(MekUtBlocks.OBSIDIAN_CASING.value(),
                 models().cubeAll("block/misc/obsidian_casing", modLoc("block/misc/obsidian_casing")));
+        simpleBlockWithItem(MekUtBlocks.BEAM_INTERFACE.value(),
+                models().cubeAll("block/misc/beam_interface", modLoc("block/misc/beam_interface")));
 
         protonAcclerator();
-        spallationMachine();
+        basicSizeBeamReceptor(
+                "block/machine/spallation_machine",
+                MekUt.rl("block/machine/spallation_machine_front"),
+                MekUtMachines.SPALLATION_MACHINE);
+        basicSizeBeamReceptor(
+                "block/machine/neutron_irradiator",
+                MekUt.rl("block/machine/neutron_irradiator_front"),
+                MekUtMachines.NEUTRON_IRRADIATOR);
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
@@ -108,20 +115,25 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         });
     }
 
-    private void spallationMachine() {
+    private void basicSizeBeamReceptor(String modelLoc, ResourceLocation frontModel,
+            MachineRegistryObject<?, ?, ?, ?, ?> targetMachine) {
 
-        exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
-
-        var builder = models().getBuilder("block/machine/spallation_machine")
+        var builder = models().getBuilder(modelLoc)
                 .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
-
         List<String> renderOrder = new ArrayList<>();
+
+        renderOrder.add("front");
+        builder.modifiedExistingChildStart("front", frontModel)
+                .rootTransforms()
+                .translation(0, 1, -1)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder();
 
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 for (int y = 2; y >= 0; y--) {
-                    if (x * (y - 1) * z != 0 || (x == 0 && y == 1 && z == 0)) {
+                    if (x * (y - 1) * z != 0 || (x == 0 && y == 1 && z != 1)) {
                         continue;
                     } else if (x * (y - 1) != 0 || (y - 1) * z != 0 || z * x != 0) {
                         renderOrder.add("pos_" + x + "_" + y + "_" + z);
@@ -134,7 +146,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     } else {
                         renderOrder.add("pos_" + x + "_" + y + "_" + z);
                         builder.modifiedExistingChildStart("pos_" + x + "_" + y + "_" + z,
-                                MekanismGenerators.rl("block/fusion/port"))
+                                MekUt.rl("block/misc/beam_interface"))
                                 .rootTransforms()
                                 .translation(x, y, z)
                                 .backToModifiedChildBuilder()
@@ -149,7 +161,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 .itemRenderOrder(renderOrder.toArray(String[]::new))
                 .end();
 
-        getVariantBuilder(MekUtMachines.SPALLATION_MACHINE.getBlock().value()).forAllStates(state -> {
+        getVariantBuilder(targetMachine.getBlock().value()).forAllStates(state -> {
             Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
             return ConfiguredModel.builder()
                     .modelFile(model)
@@ -157,11 +169,10 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     .build();
         });
 
-        largeStructureItemModel(MekUtMachines.SPALLATION_MACHINE, model.getUncheckedLocation(), 0.20f, 0, -2F, 0);
+        largeStructureItemModel(targetMachine, model.getUncheckedLocation(), 0.20f, 0, -2F, 0);
     }
 
     private void protonAcclerator() {
-        exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
         var builder = models().getBuilder("block/machine/proton_acclerator")
                 .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
@@ -197,7 +208,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                         isPort = true;
                     }
                     builder.modifiedExistingChildStart(posName, isPort
-                            ? Mekanism.rl("block/sps_port")
+                            ? MekUt.rl("block/misc/beam_interface")
                             : MekUt.rl("block/misc/obsidian_casing"))
                             .rootTransforms()
                             .translation(x, y, z)

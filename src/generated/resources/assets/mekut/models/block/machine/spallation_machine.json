@@ -1,6 +1,16 @@
 {
   "parent": "block/block",
   "children": {
+    "front": {
+      "parent": "mekut:block/machine/spallation_machine_front",
+      "transform": {
+        "translation": [
+          0.0,
+          1.0,
+          -1.0
+        ]
+      }
+    },
     "pos_-1_0_0": {
       "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
@@ -22,7 +32,7 @@
       }
     },
     "pos_-1_1_0": {
-      "parent": "mekanismgenerators:block/fusion/port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           -1.0,
@@ -62,7 +72,7 @@
       }
     },
     "pos_0_0_0": {
-      "parent": "mekanismgenerators:block/fusion/port"
+      "parent": "mekut:block/misc/beam_interface"
     },
     "pos_0_0_1": {
       "parent": "mekut:block/misc/obsidian_casing",
@@ -74,18 +84,8 @@
         ]
       }
     },
-    "pos_0_1_-1": {
-      "parent": "mekanismgenerators:block/fusion/port",
-      "transform": {
-        "translation": [
-          0.0,
-          1.0,
-          -1.0
-        ]
-      }
-    },
     "pos_0_1_1": {
-      "parent": "mekanismgenerators:block/fusion/port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           0.0,
@@ -105,7 +105,7 @@
       }
     },
     "pos_0_2_0": {
-      "parent": "mekanismgenerators:block/fusion/port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           0.0,
@@ -145,7 +145,7 @@
       }
     },
     "pos_1_1_0": {
-      "parent": "mekanismgenerators:block/fusion/port",
+      "parent": "mekut:block/misc/beam_interface",
       "transform": {
         "translation": [
           1.0,
@@ -176,13 +176,13 @@
     }
   },
   "item_render_order": [
+    "front",
     "pos_-1_1_-1",
     "pos_-1_2_0",
     "pos_-1_1_0",
     "pos_-1_0_0",
     "pos_-1_1_1",
     "pos_0_2_-1",
-    "pos_0_1_-1",
     "pos_0_0_-1",
     "pos_0_2_0",
     "pos_0_0_0",

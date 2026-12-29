@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "mekut:obsidian_casing"
+    },
+    "D": {
+      "item": "mekut:multilayer_control_circuit"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CDC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:beam_interface"
+  }
+}

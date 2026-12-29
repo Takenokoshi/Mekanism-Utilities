@@ -10,7 +10,6 @@ public enum MekUtLang implements ILangEntry {
     BEAMDIR_RIGHT("beam_direction", "right"),
     BEAMDIR_TOGGLE("beam_direction", "togle"),
     BEAM_POWER("beam_power", "power"),
-    DESCRIPTION_OBSIDIAN_CASING("description", "obsidian_casing"),
     SIDE_DATA_INPUT_OUTPUT1("side_data", "input_output1"),
     SIDE_DATA_INPUT_OUTPUT2("side_data", "input_output2"),
     UPGRADE_PRECISION("upgrade", "precision"),

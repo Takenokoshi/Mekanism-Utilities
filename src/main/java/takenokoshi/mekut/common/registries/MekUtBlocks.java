@@ -1,8 +1,5 @@
 package takenokoshi.mekut.common.registries;
 
-import mekanism.common.block.prefab.BlockBase;
-import mekanism.common.content.blocktype.BlockType;
-import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.resource.BlockResourceInfo;
@@ -19,10 +16,13 @@ public class MekUtBlocks {
             BlockBehaviour.Properties.of().lightLevel(v -> 7).strength(3.5F, 9)
                     .mapColor(BlockResourceInfo.STEEL.getMapColor()));
 
-    public static final BlockRegistryObject<BlockBase<BlockType>, ItemBlockTooltip<BlockBase<BlockType>>> OBSIDIAN_CASING = BLOCKS
-            .register("obsidian_casing",
-                    () -> new BlockBase<>(
-                            MekUtBlockTypes.OBSIDIAN_CASING,
-                            props -> props.strength(3.5F, 9).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-                    ItemBlockTooltip::new);
+    public static final BlockRegistryObject<Block, BlockItem> OBSIDIAN_CASING = BLOCKS.register(
+            "obsidian_casing",
+            BlockBehaviour.Properties.of().lightLevel(v -> 7).strength(3.5F, 9)
+                    .mapColor(BlockResourceInfo.STEEL.getMapColor()));
+
+    public static final BlockRegistryObject<Block, BlockItem> BEAM_INTERFACE = BLOCKS.register(
+            "beam_interface",
+            BlockBehaviour.Properties.of().lightLevel(v -> 7).strength(3.5F, 9)
+                    .mapColor(BlockResourceInfo.STEEL.getMapColor()));
 }
