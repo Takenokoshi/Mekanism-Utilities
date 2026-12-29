@@ -7,6 +7,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.datagen.recipe.builder.CompositeInputToItemStackRecipeBuilder;
@@ -33,5 +34,15 @@ class FabricationRecipeProvider {
                 .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1000))
                 .setChemicalInput(IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.GOLD, 1600L))
                 .build(recipeOutput, MekUt.rl("fabtication/synthesizing_chamber"));
+
+        
+        CompositeInputToItemStackRecipeBuilder
+                .fabrication(new ItemStack(MekUtBlocks.OBSIDIAN_CASING, 4))
+                .addItemInput(IngredientCreatorAccess.item().from(MekanismBlocks.STEEL_CASING, 4))
+                .addItemInput(IngredientCreatorAccess.item().from(MekUtBlocks.GLOWING_OBSIDIAN, 1))
+                .addItemInput(IngredientCreatorAccess.item().from(MekUtItems.ORANGE_ALLOY, 4))
+                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 100))
+                .setChemicalInput(IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OSMIUM, 1600L))
+                .build(recipeOutput, MekUt.rl("fabtication/obsidian_casing"));
     }
 }

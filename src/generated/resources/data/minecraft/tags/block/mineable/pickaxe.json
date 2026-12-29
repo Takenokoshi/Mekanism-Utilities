@@ -68,6 +68,8 @@
     "mekut:ultimate_multilayer_shaering_factory",
     "mekut:ultimate_multilayer_spawning_factory",
     "mekut:ultimate_multilayer_squeezing_factory",
-    "mekut:ratio_distribution_device"
+    "mekut:ratio_distribution_device",
+    "mekut:glowing_obsidian",
+    "mekut:obsidian_casing"
   ]
 }

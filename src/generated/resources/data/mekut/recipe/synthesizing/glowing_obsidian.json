@@ -1,0 +1,29 @@
+{
+  "type": "mekut:synthesizing",
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekanism:lithium"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "tag": "c:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekanism:block_refined_obsidian"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 4,
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "item_output": {
+    "count": 1,
+    "id": "mekut:glowing_obsidian"
+  }
+}

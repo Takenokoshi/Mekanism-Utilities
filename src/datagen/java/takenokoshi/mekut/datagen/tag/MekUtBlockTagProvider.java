@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import takenokoshi.mekut.common.MekUt;
+import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 
 public class MekUtBlockTagProvider extends BlockTagsProvider {
@@ -27,6 +29,9 @@ public class MekUtBlockTagProvider extends BlockTagsProvider {
                 .add(MekUtMachines.MACHINES.blockRegister.getPrimaryEntries().stream()
                         .filter(MekUtBlockTagProvider::isntEMekDependency)
                         .map(DeferredHolder::get)
+                        .toArray(Block[]::new))
+                .add(MekUtBlocks.BLOCKS.getPrimaryEntries().stream()
+                        .map(Holder::value)
                         .toArray(Block[]::new));
         MekUtMachines.MACHINES.blockRegister.getPrimaryEntries().stream()
                 .filter(MekUtBlockTagProvider::isEMekDependency)

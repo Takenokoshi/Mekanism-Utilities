@@ -19,6 +19,7 @@ import takenokoshi.mekal.common.registration.MachineRegistryObject;
 import takenokoshi.mekal.datagen.model.CompositeModelAdvancedBuilder;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.block.attribute.MekUtBoundingHelper;
+import takenokoshi.mekut.common.registries.MekUtBlocks;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
 import takenokoshi.mekut.common.registries.MekUtMachines;
 import takenokoshi.mekut.common.tier.MekUtTier;
@@ -61,11 +62,15 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
             factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");
         }
 
+        basicMachine(MekUtMachines.RATIO_DISTRIBUTION_DEVICE, "block/misc/ratio_distribution_device");
+
+        simpleBlockWithItem(MekUtBlocks.GLOWING_OBSIDIAN.value(),
+                models().cubeAll("block/misc/glowing_obsidian", modLoc("block/misc/glowing_obsidian")));
+        simpleBlockWithItem(MekUtBlocks.OBSIDIAN_CASING.value(),
+                models().cubeAll("block/misc/obsidian_casing", modLoc("block/misc/obsidian_casing")));
+
         protonAcclerator();
         spallationMachine();
-
-        
-        basicMachine(MekUtMachines.RATIO_DISTRIBUTION_DEVICE, "block/misc/ratio_distribution_device");
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
@@ -108,7 +113,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
 
         var builder = models().getBuilder("block/machime/spallation_machine")
-                .texture(PARTICLE, Mekanism.rl("block/sps_casing"))
+                .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
 
         List<String> renderOrder = new ArrayList<>();
@@ -121,7 +126,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     } else if (x * (y - 1) != 0 || (y - 1) * z != 0 || z * x != 0) {
                         renderOrder.add("pos_" + x + "_" + y + "_" + z);
                         builder.modifiedExistingChildStart("pos_" + x + "_" + y + "_" + z,
-                                Mekanism.rl("block/sps_casing"))
+                                MekUt.rl("block/misc/obsidian_casing"))
                                 .rootTransforms()
                                 .translation(x, y, z)
                                 .backToModifiedChildBuilder()
@@ -152,13 +157,13 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     .build();
         });
 
-        largeStructureItemModel(MekUtMachines.SPALLATION_MACHINE, model.getUncheckedLocation(), 0.25f);
+        largeStructureItemModel(MekUtMachines.SPALLATION_MACHINE, model.getUncheckedLocation(), 0.20f, 0, -2F, 0);
     }
 
     private void protonAcclerator() {
         exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
         var builder = models().getBuilder("block/machime/proton_acclerator")
-                .texture(PARTICLE, Mekanism.rl("block/sps_casing"))
+                .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
 
         List<String> renderOrder = new ArrayList<>();
@@ -184,7 +189,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     }
                     builder.modifiedExistingChildStart(posName, isPort
                             ? Mekanism.rl("block/sps_port")
-                            : Mekanism.rl("block/sps_casing"))
+                            : MekUt.rl("block/misc/obsidian_casing"))
                             .rootTransforms()
                             .translation(x, y, z)
                             .backToModifiedChildBuilder()
@@ -206,24 +211,60 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                     .build();
         });
 
-        largeStructureItemModel(MekUtMachines.PROTON_ACCLERATOR, model.getUncheckedLocation(), 0.15f);
+        largeStructureItemModel(MekUtMachines.PROTON_ACCLERATOR, model.getUncheckedLocation(), 0.05f, 3.5F, -1, -7);
 
     }
 
     private void largeStructureItemModel(
             MachineRegistryObject<?, ?, ?, ?, ?> targetMachine,
             ResourceLocation blockModel,
-            float scale) {
+            float scale,
+            float tlanslationx,
+            float translationy,
+            float translationz) {
         var builder = itemModels()
                 .withExistingParent(
                         targetMachine.getId().getPath(),
                         blockModel);
 
-        for (ItemDisplayContext context : ItemDisplayContext.values()) {
-            builder.transforms()
-                    .transform(context)
-                    .scale(scale, scale, scale);
-        }
+        builder.transforms()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .translation(tlanslationx, translationy, translationz)
+                .rotation(75, 45, 0)
+                .scale(scale, scale, scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+                .translation(tlanslationx, translationy, translationz)
+                .rotation(75, 45, 0)
+                .scale(scale, scale, scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(scale, scale, scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
+                .rotation(0, 225, 0)
+                .scale(scale, scale, scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(scale, scale, scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.GROUND)
+                .translation(tlanslationx, translationy, translationz)
+                .scale(scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.GUI)
+                .translation(tlanslationx, translationy, translationz)
+                .rotation(30, 225, 0)
+                .scale(scale);
+        builder.transforms()
+                .transform(ItemDisplayContext.HEAD)
+                .translation(tlanslationx, translationy, translationz);
+        builder.transforms()
+                .transform(ItemDisplayContext.FIXED)
+                .translation(tlanslationx, translationy, translationz)
+                .scale(scale);
     }
 
 }

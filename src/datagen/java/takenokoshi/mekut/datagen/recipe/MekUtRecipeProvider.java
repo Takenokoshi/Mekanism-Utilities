@@ -37,6 +37,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
         ProcessingRecipeProvider.buildRecipes(recipeOutput);
         SpallationRecipeProvider.buildRecipes(recipeOutput);
         SqueezingRecipeProvider.buildRecipes(recipeOutput);
+        SynthesizingRecipeProvider.buildRecipes(recipeOutput);
 
         ItemStackToItemStackRecipeBuilder
                 .enriching(

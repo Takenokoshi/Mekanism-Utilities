@@ -2,7 +2,7 @@
   "parent": "block/block",
   "children": {
     "pos_-1_0_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -12,7 +12,7 @@
       }
     },
     "pos_-1_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -22,7 +22,7 @@
       }
     },
     "pos_-1_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -32,7 +32,7 @@
       }
     },
     "pos_-1_0_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -42,7 +42,7 @@
       }
     },
     "pos_-1_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -52,7 +52,7 @@
       }
     },
     "pos_-1_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -62,7 +62,7 @@
       }
     },
     "pos_-1_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -72,7 +72,7 @@
       }
     },
     "pos_-1_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -82,7 +82,7 @@
       }
     },
     "pos_-1_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -92,7 +92,7 @@
       }
     },
     "pos_-1_1_13": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -102,7 +102,7 @@
       }
     },
     "pos_-1_2_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -112,7 +112,7 @@
       }
     },
     "pos_-1_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -122,7 +122,7 @@
       }
     },
     "pos_-1_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -132,7 +132,7 @@
       }
     },
     "pos_-1_2_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -1.0,
@@ -142,7 +142,7 @@
       }
     },
     "pos_-2_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -152,7 +152,7 @@
       }
     },
     "pos_-2_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -162,7 +162,7 @@
       }
     },
     "pos_-2_0_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -172,7 +172,7 @@
       }
     },
     "pos_-2_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -182,7 +182,7 @@
       }
     },
     "pos_-2_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -192,7 +192,7 @@
       }
     },
     "pos_-2_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -202,7 +202,7 @@
       }
     },
     "pos_-2_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -212,7 +212,7 @@
       }
     },
     "pos_-2_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -222,7 +222,7 @@
       }
     },
     "pos_-2_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -232,7 +232,7 @@
       }
     },
     "pos_-2_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -242,7 +242,7 @@
       }
     },
     "pos_-2_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -252,7 +252,7 @@
       }
     },
     "pos_-2_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -262,7 +262,7 @@
       }
     },
     "pos_-2_2_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -2.0,
@@ -272,7 +272,7 @@
       }
     },
     "pos_-3_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -282,7 +282,7 @@
       }
     },
     "pos_-3_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -292,7 +292,7 @@
       }
     },
     "pos_-3_0_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -302,7 +302,7 @@
       }
     },
     "pos_-3_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -312,7 +312,7 @@
       }
     },
     "pos_-3_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -322,7 +322,7 @@
       }
     },
     "pos_-3_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -332,7 +332,7 @@
       }
     },
     "pos_-3_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -342,7 +342,7 @@
       }
     },
     "pos_-3_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -352,7 +352,7 @@
       }
     },
     "pos_-3_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -362,7 +362,7 @@
       }
     },
     "pos_-3_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -372,7 +372,7 @@
       }
     },
     "pos_-3_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -382,7 +382,7 @@
       }
     },
     "pos_-3_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -392,7 +392,7 @@
       }
     },
     "pos_-3_2_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -3.0,
@@ -402,7 +402,7 @@
       }
     },
     "pos_-4_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -412,7 +412,7 @@
       }
     },
     "pos_-4_0_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -422,7 +422,7 @@
       }
     },
     "pos_-4_0_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -432,7 +432,7 @@
       }
     },
     "pos_-4_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -442,7 +442,7 @@
       }
     },
     "pos_-4_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -452,7 +452,7 @@
       }
     },
     "pos_-4_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -462,7 +462,7 @@
       }
     },
     "pos_-4_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -472,7 +472,7 @@
       }
     },
     "pos_-4_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -482,7 +482,7 @@
       }
     },
     "pos_-4_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -492,7 +492,7 @@
       }
     },
     "pos_-4_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -502,7 +502,7 @@
       }
     },
     "pos_-4_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -512,7 +512,7 @@
       }
     },
     "pos_-4_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -522,7 +522,7 @@
       }
     },
     "pos_-4_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -532,7 +532,7 @@
       }
     },
     "pos_-4_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -542,7 +542,7 @@
       }
     },
     "pos_-4_2_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -552,7 +552,7 @@
       }
     },
     "pos_-4_2_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -4.0,
@@ -562,7 +562,7 @@
       }
     },
     "pos_-5_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -572,7 +572,7 @@
       }
     },
     "pos_-5_0_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -582,7 +582,7 @@
       }
     },
     "pos_-5_0_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -592,7 +592,7 @@
       }
     },
     "pos_-5_0_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -602,7 +602,7 @@
       }
     },
     "pos_-5_0_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -612,7 +612,7 @@
       }
     },
     "pos_-5_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -622,7 +622,7 @@
       }
     },
     "pos_-5_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -632,7 +632,7 @@
       }
     },
     "pos_-5_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -642,7 +642,7 @@
       }
     },
     "pos_-5_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -652,7 +652,7 @@
       }
     },
     "pos_-5_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -662,7 +662,7 @@
       }
     },
     "pos_-5_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -672,7 +672,7 @@
       }
     },
     "pos_-5_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -682,7 +682,7 @@
       }
     },
     "pos_-5_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -692,7 +692,7 @@
       }
     },
     "pos_-5_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -702,7 +702,7 @@
       }
     },
     "pos_-5_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -712,7 +712,7 @@
       }
     },
     "pos_-5_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -722,7 +722,7 @@
       }
     },
     "pos_-5_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -732,7 +732,7 @@
       }
     },
     "pos_-5_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -742,7 +742,7 @@
       }
     },
     "pos_-5_2_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -752,7 +752,7 @@
       }
     },
     "pos_-5_2_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -762,7 +762,7 @@
       }
     },
     "pos_-5_2_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -772,7 +772,7 @@
       }
     },
     "pos_-5_2_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -5.0,
@@ -782,7 +782,7 @@
       }
     },
     "pos_-6_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -792,7 +792,7 @@
       }
     },
     "pos_-6_0_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -802,7 +802,7 @@
       }
     },
     "pos_-6_0_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -812,7 +812,7 @@
       }
     },
     "pos_-6_0_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -822,7 +822,7 @@
       }
     },
     "pos_-6_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -832,7 +832,7 @@
       }
     },
     "pos_-6_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -842,7 +842,7 @@
       }
     },
     "pos_-6_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -852,7 +852,7 @@
       }
     },
     "pos_-6_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -862,7 +862,7 @@
       }
     },
     "pos_-6_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -872,7 +872,7 @@
       }
     },
     "pos_-6_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -882,7 +882,7 @@
       }
     },
     "pos_-6_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -892,7 +892,7 @@
       }
     },
     "pos_-6_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -902,7 +902,7 @@
       }
     },
     "pos_-6_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -912,7 +912,7 @@
       }
     },
     "pos_-6_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -922,7 +922,7 @@
       }
     },
     "pos_-6_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -932,7 +932,7 @@
       }
     },
     "pos_-6_2_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -942,7 +942,7 @@
       }
     },
     "pos_-6_2_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -952,7 +952,7 @@
       }
     },
     "pos_-6_2_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -6.0,
@@ -962,7 +962,7 @@
       }
     },
     "pos_-7_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -972,7 +972,7 @@
       }
     },
     "pos_-7_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -992,7 +992,7 @@
       }
     },
     "pos_-7_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -1002,7 +1002,7 @@
       }
     },
     "pos_-7_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -1012,7 +1012,7 @@
       }
     },
     "pos_-7_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -1022,7 +1022,7 @@
       }
     },
     "pos_-7_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -1032,7 +1032,7 @@
       }
     },
     "pos_-7_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           -7.0,
@@ -1042,7 +1042,7 @@
       }
     },
     "pos_0_0_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1055,7 +1055,7 @@
       "parent": "mekanism:block/sps_port"
     },
     "pos_0_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1065,7 +1065,7 @@
       }
     },
     "pos_0_0_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1085,7 +1085,7 @@
       }
     },
     "pos_0_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1105,7 +1105,7 @@
       }
     },
     "pos_0_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1115,7 +1115,7 @@
       }
     },
     "pos_0_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1125,7 +1125,7 @@
       }
     },
     "pos_0_1_13": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1135,7 +1135,7 @@
       }
     },
     "pos_0_2_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1155,7 +1155,7 @@
       }
     },
     "pos_0_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1165,7 +1165,7 @@
       }
     },
     "pos_0_2_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           0.0,
@@ -1175,7 +1175,7 @@
       }
     },
     "pos_1_0_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1185,7 +1185,7 @@
       }
     },
     "pos_1_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1195,7 +1195,7 @@
       }
     },
     "pos_1_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1205,7 +1205,7 @@
       }
     },
     "pos_1_0_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1215,7 +1215,7 @@
       }
     },
     "pos_1_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1225,7 +1225,7 @@
       }
     },
     "pos_1_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1235,7 +1235,7 @@
       }
     },
     "pos_1_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1245,7 +1245,7 @@
       }
     },
     "pos_1_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1255,7 +1255,7 @@
       }
     },
     "pos_1_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1265,7 +1265,7 @@
       }
     },
     "pos_1_1_13": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1275,7 +1275,7 @@
       }
     },
     "pos_1_2_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1285,7 +1285,7 @@
       }
     },
     "pos_1_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1295,7 +1295,7 @@
       }
     },
     "pos_1_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1305,7 +1305,7 @@
       }
     },
     "pos_1_2_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           1.0,
@@ -1315,7 +1315,7 @@
       }
     },
     "pos_2_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1325,7 +1325,7 @@
       }
     },
     "pos_2_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1335,7 +1335,7 @@
       }
     },
     "pos_2_0_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1345,7 +1345,7 @@
       }
     },
     "pos_2_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1355,7 +1355,7 @@
       }
     },
     "pos_2_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1365,7 +1365,7 @@
       }
     },
     "pos_2_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1375,7 +1375,7 @@
       }
     },
     "pos_2_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1385,7 +1385,7 @@
       }
     },
     "pos_2_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1395,7 +1395,7 @@
       }
     },
     "pos_2_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1405,7 +1405,7 @@
       }
     },
     "pos_2_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1415,7 +1415,7 @@
       }
     },
     "pos_2_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1425,7 +1425,7 @@
       }
     },
     "pos_2_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1435,7 +1435,7 @@
       }
     },
     "pos_2_2_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           2.0,
@@ -1445,7 +1445,7 @@
       }
     },
     "pos_3_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1455,7 +1455,7 @@
       }
     },
     "pos_3_0_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1465,7 +1465,7 @@
       }
     },
     "pos_3_0_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1475,7 +1475,7 @@
       }
     },
     "pos_3_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1485,7 +1485,7 @@
       }
     },
     "pos_3_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1495,7 +1495,7 @@
       }
     },
     "pos_3_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1505,7 +1505,7 @@
       }
     },
     "pos_3_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1515,7 +1515,7 @@
       }
     },
     "pos_3_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1525,7 +1525,7 @@
       }
     },
     "pos_3_1_12": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1535,7 +1535,7 @@
       }
     },
     "pos_3_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1545,7 +1545,7 @@
       }
     },
     "pos_3_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1555,7 +1555,7 @@
       }
     },
     "pos_3_2_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1565,7 +1565,7 @@
       }
     },
     "pos_3_2_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           3.0,
@@ -1575,7 +1575,7 @@
       }
     },
     "pos_4_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1585,7 +1585,7 @@
       }
     },
     "pos_4_0_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1595,7 +1595,7 @@
       }
     },
     "pos_4_0_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1605,7 +1605,7 @@
       }
     },
     "pos_4_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1615,7 +1615,7 @@
       }
     },
     "pos_4_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1625,7 +1625,7 @@
       }
     },
     "pos_4_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1635,7 +1635,7 @@
       }
     },
     "pos_4_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1645,7 +1645,7 @@
       }
     },
     "pos_4_1_11": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1655,7 +1655,7 @@
       }
     },
     "pos_4_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1665,7 +1665,7 @@
       }
     },
     "pos_4_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1675,7 +1675,7 @@
       }
     },
     "pos_4_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1685,7 +1685,7 @@
       }
     },
     "pos_4_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1695,7 +1695,7 @@
       }
     },
     "pos_4_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1705,7 +1705,7 @@
       }
     },
     "pos_4_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1715,7 +1715,7 @@
       }
     },
     "pos_4_2_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1725,7 +1725,7 @@
       }
     },
     "pos_4_2_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           4.0,
@@ -1735,7 +1735,7 @@
       }
     },
     "pos_5_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1745,7 +1745,7 @@
       }
     },
     "pos_5_0_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1755,7 +1755,7 @@
       }
     },
     "pos_5_0_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1765,7 +1765,7 @@
       }
     },
     "pos_5_0_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1775,7 +1775,7 @@
       }
     },
     "pos_5_0_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1785,7 +1785,7 @@
       }
     },
     "pos_5_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1795,7 +1795,7 @@
       }
     },
     "pos_5_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1805,7 +1805,7 @@
       }
     },
     "pos_5_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1815,7 +1815,7 @@
       }
     },
     "pos_5_1_10": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1825,7 +1825,7 @@
       }
     },
     "pos_5_1_2": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1835,7 +1835,7 @@
       }
     },
     "pos_5_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1845,7 +1845,7 @@
       }
     },
     "pos_5_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1855,7 +1855,7 @@
       }
     },
     "pos_5_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1865,7 +1865,7 @@
       }
     },
     "pos_5_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1875,7 +1875,7 @@
       }
     },
     "pos_5_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1885,7 +1885,7 @@
       }
     },
     "pos_5_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1895,7 +1895,7 @@
       }
     },
     "pos_5_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1905,7 +1905,7 @@
       }
     },
     "pos_5_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1915,7 +1915,7 @@
       }
     },
     "pos_5_2_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1925,7 +1925,7 @@
       }
     },
     "pos_5_2_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1935,7 +1935,7 @@
       }
     },
     "pos_5_2_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1945,7 +1945,7 @@
       }
     },
     "pos_5_2_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           5.0,
@@ -1955,7 +1955,7 @@
       }
     },
     "pos_6_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -1965,7 +1965,7 @@
       }
     },
     "pos_6_0_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -1975,7 +1975,7 @@
       }
     },
     "pos_6_0_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -1985,7 +1985,7 @@
       }
     },
     "pos_6_0_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -1995,7 +1995,7 @@
       }
     },
     "pos_6_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2005,7 +2005,7 @@
       }
     },
     "pos_6_1_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2015,7 +2015,7 @@
       }
     },
     "pos_6_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2025,7 +2025,7 @@
       }
     },
     "pos_6_1_3": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2035,7 +2035,7 @@
       }
     },
     "pos_6_1_4": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2045,7 +2045,7 @@
       }
     },
     "pos_6_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2055,7 +2055,7 @@
       }
     },
     "pos_6_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2065,7 +2065,7 @@
       }
     },
     "pos_6_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2075,7 +2075,7 @@
       }
     },
     "pos_6_1_8": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2085,7 +2085,7 @@
       }
     },
     "pos_6_1_9": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2095,7 +2095,7 @@
       }
     },
     "pos_6_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2105,7 +2105,7 @@
       }
     },
     "pos_6_2_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2115,7 +2115,7 @@
       }
     },
     "pos_6_2_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2125,7 +2125,7 @@
       }
     },
     "pos_6_2_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           6.0,
@@ -2135,7 +2135,7 @@
       }
     },
     "pos_7_0_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2145,7 +2145,7 @@
       }
     },
     "pos_7_1_-1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2165,7 +2165,7 @@
       }
     },
     "pos_7_1_1": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2175,7 +2175,7 @@
       }
     },
     "pos_7_1_5": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2185,7 +2185,7 @@
       }
     },
     "pos_7_1_6": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2195,7 +2195,7 @@
       }
     },
     "pos_7_1_7": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2205,7 +2205,7 @@
       }
     },
     "pos_7_2_0": {
-      "parent": "mekanism:block/sps_casing",
+      "parent": "mekut:block/misc/obsidian_casing",
       "transform": {
         "translation": [
           7.0,
@@ -2441,6 +2441,6 @@
   ],
   "loader": "neoforge:composite",
   "textures": {
-    "particle": "mekanism:block/sps_casing"
+    "particle": "mekut:block/misc/obsidian_casing"
   }
 }
