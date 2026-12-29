@@ -1,0 +1,27 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/machine/proton_acclerator/base_front",
+		"1": "mekut:block/machine/proton_acclerator/base_side",
+		"2": "mekut:block/machine/proton_acclerator/base_back",
+		"3": "mekut:block/machine/proton_acclerator/base_top",
+		"4": "mekut:block/machine/proton_acclerator/base_bottom",
+		"particle": "mekut:block/machine/proton_acclerator/base_front"
+	},
+	"elements": [
+		{
+			"from": [-16, -16, -16],
+			"to": [32, 32, 32],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#4"}
+			}
+		}
+	]
+}

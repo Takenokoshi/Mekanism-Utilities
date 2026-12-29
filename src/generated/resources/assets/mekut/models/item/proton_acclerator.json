@@ -1,5 +1,5 @@
 {
-  "parent": "mekut:block/machime/proton_acclerator",
+  "parent": "mekut:block/machine/proton_acclerator",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

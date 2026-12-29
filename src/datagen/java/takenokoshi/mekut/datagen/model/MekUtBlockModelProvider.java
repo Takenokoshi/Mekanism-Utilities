@@ -112,7 +112,7 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
 
         exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
 
-        var builder = models().getBuilder("block/machime/spallation_machine")
+        var builder = models().getBuilder("block/machine/spallation_machine")
                 .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
 
@@ -162,15 +162,24 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
 
     private void protonAcclerator() {
         exFileHelper.trackGenerated(Mekanism.rl("block/sps_casing"), TEXTURE);
-        var builder = models().getBuilder("block/machime/proton_acclerator")
+        var builder = models().getBuilder("block/machine/proton_acclerator")
                 .texture(PARTICLE, MekUt.rl("block/misc/obsidian_casing"))
                 .customLoader(CompositeModelAdvancedBuilder::begin);
 
         List<String> renderOrder = new ArrayList<>();
+        renderOrder.add("base");
+        builder.modifiedExistingChildStart("base", MekUt.rl("block/machine/proton_acclerator_base"))
+                .rootTransforms()
+                .translation(0, 1, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder();
         for (int x = -7; x <= 7; x++) {
             for (int z = -1; z <= 13; z++) {
                 for (int y = 0; y <= 2; y++) {
                     if (!MekUtBoundingHelper.protonAcceleratorBound(-z, x, y)) {
+                        continue;
+                    }
+                    if (-1 <= x && x <= 1 && -1 <= z && z <= 1) {
                         continue;
                     }
                     String posName = "pos_" + x + "_" + y + "_" + z;
