@@ -1,21 +1,23 @@
 package takenokoshi.mekut.client.gui.machine;
 
+import java.util.List;
+
 import org.jetbrains.annotations.NotNull;
 
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.client.gui.GuiConfigurableTile;
 import mekanism.client.gui.element.GuiElement;
+import mekanism.client.gui.element.GuiInnerScreen;
 import mekanism.client.gui.element.bar.GuiHorizontalPowerBar;
 import mekanism.client.gui.element.gauge.GaugeType;
 import mekanism.client.gui.element.gauge.GuiChemicalGauge;
-import mekanism.client.gui.element.progress.GuiProgress;
-import mekanism.client.gui.element.progress.ProgressType;
 import mekanism.client.gui.element.tab.GuiEnergyTab;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import takenokoshi.mekut.common.MekUtLang;
 import takenokoshi.mekut.common.tile.machine.TileEntityNeutronIrradiator;
 
 public class GuiNeutronIrradiator
@@ -48,10 +50,10 @@ public class GuiNeutronIrradiator
                 GaugeType.STANDARD, this, 133, 13))
                 .warning(WarningType.NO_SPACE_IN_OUTPUT,
                         tile.getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE));
-        addRenderableWidget(new GuiProgress(tile::getActive, ProgressType.LARGE_RIGHT, this, 64, 39))
+        addRenderableWidget(new GuiInnerScreen(this, 48, 13, 82, 60, this::getInnerScreenTexts))
                 .recipeViewerCategory(tile)
-                .warning(WarningType.INPUT_DOESNT_PRODUCE_OUTPUT,
-                        tile.getWarningCheck(RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT));
+                .padding(3)
+                .clearSpacing();
     }
 
     @Override
@@ -59,6 +61,13 @@ public class GuiNeutronIrradiator
         renderTitleText(guiGraphics);
         renderInventoryText(guiGraphics, energyBar.getRelativeX());
         super.drawForegroundText(guiGraphics, mouseX, mouseY);
+    }
+
+    protected List<Component> getInnerScreenTexts() {
+        return List.of(new Component[] {
+                MekUtLang.BEAM_NEUTRON.translate(),
+                MekUtLang.BEAM_POWER.translate(tile.getUsedNeutronThisTick()),
+        });
     }
 
 }

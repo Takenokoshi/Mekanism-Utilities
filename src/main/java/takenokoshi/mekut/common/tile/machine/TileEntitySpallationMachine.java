@@ -31,6 +31,7 @@ import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
 import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.inventory.container.MekanismContainer;
+import mekanism.common.inventory.container.sync.SyncableDouble;
 import mekanism.common.inventory.container.sync.SyncableLong;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
@@ -48,6 +49,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import takenokoshi.mekal.common.RelativeOffset;
 import takenokoshi.mekal.common.tile.interfaces.IBoundingSideConfig;
+import takenokoshi.mekal.common.tile.interfaces.IHasGuiSizeOffset;
 import takenokoshi.mekut.api.beam.BeamType;
 import takenokoshi.mekut.api.beam.IBeamReceptor;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
@@ -58,7 +60,8 @@ import takenokoshi.mekut.common.BeamHandler;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 
 public class TileEntitySpallationMachine extends TileEntityRecipeMachine<SpallationRecipe>
-        implements ChemicalRecipeLookupHandler<SpallationRecipe>, IBoundingSideConfig, IBeamReceptor {
+        implements ChemicalRecipeLookupHandler<SpallationRecipe>, IBoundingSideConfig, IBeamReceptor,
+        IHasGuiSizeOffset {
 
     public static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
@@ -85,7 +88,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
     private final IOutputHandler<List<ChemicalStack>> outputHandler;
 
     private final double[] lastReceivedProton;
-    private double usingProtonThisTick;
+    private double usingProtonThisTick, firedNeutronThisTick;
     private RelativeSide neutronDir = RelativeSide.FRONT;
 
     private int operationPerTick;
@@ -181,7 +184,12 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
         return usingProtonThisTick;
     }
 
+    public double getFiredNeutronThisTick() {
+        return firedNeutronThisTick;
+    }
+
     private void fireNeutron(double toFire) {
+        firedNeutronThisTick = toFire;
         BeamHandler.fire(this, BeamType.NEUTRON, neutronDir.getDirection(getDirection()), toFire,
                 MekanismConfig.general.laserRange.getAsInt(), getRelativeOffset(neutronDir).toVec(getDirection()));
     }
@@ -227,11 +235,18 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
     public void addContainerTrackers(MekanismContainer container) {
         super.addContainerTrackers(container);
         container.track(SyncableLong.create(this::getEnergyUsed, v -> lastEnergyUsed = v));
+        container.track(SyncableDouble.create(this::getUsingProtonThisTick, v -> usingProtonThisTick = v));
+        container.track(SyncableDouble.create(this::getFiredNeutronThisTick, v -> firedNeutronThisTick = v));
     }
 
     @Override
     public IRecipeViewerRecipeType<SpallationRecipe> recipeViewerType() {
         return MekUtRVRecipeType.SPALLATION;
+    }
+
+    @Override
+    public int getExtraWidth() {
+        return 80;
     }
 
 }

@@ -229,8 +229,8 @@ public class MekUtMachines {
                     MekanismConfig.storage.antiprotonicNucleosynthesizer)
             .withSideConfig(new TransmissionType[] { TransmissionType.ITEM, TransmissionType.ENERGY, });
 
-    public static final SimpleMachineRegistryObject<TileEntitySpallationMachine> SPALLATION_MACHINE = MACHINES
-            .registerSimple("spallation_machine",
+    public static final GuiSizedMachineRegistryObject<TileEntitySpallationMachine> SPALLATION_MACHINE = MACHINES
+            .registerGuiSized("spallation_machine",
                     MekUtAttachedSideConfig.SPALLATION_MACHINE,
                     TileEntitySpallationMachine::new,
                     builder -> builder
@@ -238,7 +238,9 @@ public class MekUtMachines {
                     TileEntitySpallationMachine.class)
             .without(AttributeUpgradeSupport.class)
             .addSupportedUprades(new Upgrade[] { Upgrade.ENERGY })
-            .withSideConfig(TransmissionType.CHEMICAL)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+            })
             .withEnergyConfig(MekanismConfig.usage.laser, MekanismConfig.storage.laser)
             .withCustomShape(MekUtBlockShapes.SPALLATION_MACHINE)
             .withBounding(new CustomBoundingBlockHandler(

@@ -34,6 +34,7 @@ import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.slot.ContainerSlotType;
 import mekanism.common.inventory.container.slot.SlotOverlay;
+import mekanism.common.inventory.container.sync.SyncableDouble;
 import mekanism.common.inventory.container.sync.SyncableLong;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.inventory.slot.chemical.ChemicalInventorySlot;
@@ -75,7 +76,7 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
         RELATIVE_OFFSETS.put(RelativeSide.BOTTOM, new RelativeOffset(0, 0, 0));
     }
 
-    private double recievedNeutron;
+    private double recievedNeutron, usedNeutronThisTick;
     private long clientEnergyUsed = 0L;
 
     private IChemicalTank inputTank, outputTank;
@@ -93,7 +94,6 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
         configComponent.setupIOConfig(TransmissionType.CHEMICAL, inputTank, outputTank, RelativeSide.FRONT, false,
                 true);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
-        configComponent.addDisabledSides(RelativeSide.TOP);
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
@@ -150,6 +150,7 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
         inputSlot.fillTank();
         outputSlot.drainTank();
         clientEnergyUsed = recipeCacheLookupMonitor.updateAndProcess(energyContainer);
+        usedNeutronThisTick = recievedNeutron;
         recievedNeutron = 0.0D;
         return sendUpdatePacket;
     }
@@ -209,10 +210,15 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
         return energyContainer;
     }
 
+    public double getUsedNeutronThisTick() {
+        return usedNeutronThisTick;
+    }
+
     @Override
     public void addContainerTrackers(MekanismContainer container) {
         super.addContainerTrackers(container);
         container.track(SyncableLong.create(this::getEnergyUsed, value -> clientEnergyUsed = value));
+        container.track(SyncableDouble.create(this::getUsedNeutronThisTick, v -> usedNeutronThisTick = v));
     }
 
     @Override

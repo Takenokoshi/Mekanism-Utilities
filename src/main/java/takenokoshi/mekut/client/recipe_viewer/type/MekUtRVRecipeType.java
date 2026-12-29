@@ -96,7 +96,7 @@ public class MekUtRVRecipeType {
 
     public static final RVRecipeTypeWrapper<?, SpallationRecipe, ?> SPALLATION = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SPALLATION, SpallationRecipe.class,
-            -4, -12, 168, 62,
+            -4, -12, 248, 62,
             MekUtMachines.SPALLATION_MACHINE);
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> SPAWNING = new RVRecipeTypeWrapper<>(
