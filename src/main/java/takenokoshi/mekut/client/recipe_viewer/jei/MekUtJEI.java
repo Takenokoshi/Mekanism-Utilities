@@ -44,6 +44,7 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.BUTCHERING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.CHARGING),
                 new FluidChemicalToDoubleChemicalRecipeCategory(guiHelper, MekUtRVRecipeType.CHEMICAL_EXTRACTING),
+                new CompositeInputToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FABRICATION, 3, 3),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.FEEDING),
                 new FluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.FREEZING),
                 new ItemStackFluidToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.HYDRAULIC_EXTRACTING),
@@ -55,6 +56,7 @@ public class MekUtJEI implements IModPlugin {
                 new SpallationRecipeCategory(guiHelper, MekUtRVRecipeType.SPALLATION),
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.SPAWNING),
                 new ItemStackToFluidRecipeCategory(guiHelper, MekUtRVRecipeType.SQUEEZING),
+                new CompositeInputToUniversalOutputRecipeCategory(guiHelper, MekUtRVRecipeType.SYNTHESIZING, 3, 3),
         });
     }
 
@@ -68,6 +70,8 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.CHARGING, MekUtRecipeType.CHARGING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.CHEMICAL_EXTRACTING, MekUtRecipeType.CHEMICAL_EXTRACTING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.FABRICATION, MekUtRecipeType.FABRICATION);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.FEEDING, MekUtRVRecipeType.FEEDING);
         RecipeRegistryHelper.register(registry,
@@ -90,6 +94,8 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.SPAWNING, MekUtRVRecipeType.SPAWNING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SQUEEZING, MekUtRecipeType.SQUEEZING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.SYNTHESIZING, MekUtRecipeType.SYNTHESIZING);
     }
 
     @Override
@@ -99,6 +105,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.BUTCHERING,
                 MekUtRVRecipeType.CHARGING,
                 MekUtRVRecipeType.CHEMICAL_EXTRACTING,
+                MekUtRVRecipeType.FABRICATION,
                 MekUtRVRecipeType.FEEDING,
                 MekUtRVRecipeType.FREEZING,
                 MekUtRVRecipeType.HYDRAULIC_EXTRACTING,
@@ -110,6 +117,7 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.SPALLATION,
                 MekUtRVRecipeType.SPAWNING,
                 MekUtRVRecipeType.SQUEEZING,
+                MekUtRVRecipeType.SYNTHESIZING,
         });
         registry.addRecipeCatalyst(MekUtMachines.SUBMATERIAL_CONVERTER, new RecipeType[] {
                 MekanismJEI.genericRecipeType(RecipeViewerRecipeType.CHEMICAL_CONVERSION),

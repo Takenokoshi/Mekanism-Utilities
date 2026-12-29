@@ -9,6 +9,8 @@ import takenokoshi.mekal.api.recipes.FluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackFluidToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackItemStackToItemStackRecipe;
 import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
+import takenokoshi.mekut.api.recipes.CompositeInputToItemStackRecipe;
+import takenokoshi.mekut.api.recipes.CompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
@@ -39,6 +41,11 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.CHEMICAL_EXTRACTING, FluidChemicalToDoubleChemicalRecipe.class,
             -7, -13, 162, 60,
             MekUtMachines.CHEMICAL_EXTRACTOR);
+
+    public static final RVRecipeTypeWrapper<?, CompositeInputToItemStackRecipe, ?> FABRICATION = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.FABRICATION, CompositeInputToItemStackRecipe.class,
+            -4, -13, 176, 62,
+            MekUtMachines.FABRICATION_MACHINE);
 
     public static final RVRecipeTypeWrapper<?, ItemStackItemStackToItemStackRecipe, ?> FEEDING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.FEEDING, ItemStackItemStackToItemStackRecipe.class,
@@ -103,4 +110,9 @@ public class MekUtRVRecipeType {
             -20, -12, 132, 62,
             MekUtMachines.SQUEEZER,
             MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.SQUEEZING));
+
+    public static final RVRecipeTypeWrapper<?, CompositeInputToUniversalOutputRecipe, ?> SYNTHESIZING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.SYNTHESIZING, CompositeInputToUniversalOutputRecipe.class,
+            -4, -13, 216, 62,
+            MekUtMachines.SYNTHESIZING_CHAMBER);
 }

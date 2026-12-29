@@ -1,0 +1,25 @@
+{
+  "type": "mekut:synthesizing",
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekut:rare_earth"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "tag": "c:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekut:borax"
+    },
+    {
+      "count": 8,
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "item_output": {
+    "count": 1,
+    "id": "mekut:inactive_magnet"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 16,
+    "item": "minecraft:clay"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:rare_earth_dust"
+  }
+}

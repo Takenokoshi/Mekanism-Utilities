@@ -42,5 +42,10 @@ class ChemicalConversionRecipeProvider {
                         IngredientCreatorAccess.item().from(Items.SCULK, 1),
                         MekUtChemicals.SCULK.asStack(10L))
                 .build(recipeOutput, MekUt.rl("chemical_conversion/sculk"));
+        ItemStackToChemicalRecipeBuilder
+                .chemicalConversion(
+                        IngredientCreatorAccess.item().from(MekUtItems.RARE_EARTH_DUST, 1),
+                        MekUtChemicals.RARE_EARTHS.asStack(100L))
+                .build(recipeOutput, MekUt.rl("chemical_conversion/rare_earths"));
     }
 }

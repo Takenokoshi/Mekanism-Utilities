@@ -54,11 +54,26 @@ public class MekUtRecipeProvider extends RecipeProvider {
                         IngredientCreatorAccess.item().from(Tags.Items.GRAVELS, 1),
                         new ItemStack(Items.FLINT, 2))
                 .build(recipeOutput, MekUt.rl("mineral_extracting/flint"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(Items.CLAY, 16),
+                        MekUtItems.RARE_EARTH_DUST.asStack(1))
+                .build(recipeOutput, MekUt.rl("mineral_extracting/rare_earth_dust"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(Items.SLIME_BLOCK, 16),
+                        MekUtItems.BORAX.asStack(1))
+                .build(recipeOutput, MekUt.rl("mineral_extracting/borax"));
         ChemicalToChemicalRecipeBuilder
                 .activating(
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.THORIUM, 10L),
                         MekUtChemicals.URANIUM_233.asStack(1L))
                 .build(recipeOutput, MekUt.rl("activating/uranium-233"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .charging(
+                        IngredientCreatorAccess.item().from(MekUtItems.INACTIVE_MAGNET, 1),
+                        MekUtItems.MAGNET.asStack(1))
+                .build(recipeOutput, MekUt.rl("charging/magnet"));
 
     }
 

@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 16,
+    "item": "minecraft:slime_block"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:borax"
+  }
+}

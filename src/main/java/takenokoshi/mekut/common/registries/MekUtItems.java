@@ -61,6 +61,12 @@ public class MekUtItems {
     public static final ItemRegistryObject<Item> GREEN_ALLOY = ITEMS.register("green_alloy", EnumColor.BRIGHT_GREEN);
     public static final ItemRegistryObject<Item> ORANGE_ALLOY = ITEMS.register("orange_alloy", EnumColor.ORANGE);
 
+    public static final ItemRegistryObject<Item> INACTIVE_MAGNET = ITEMS.register("inactive_magnet");
+    public static final ItemRegistryObject<Item> MAGNET = ITEMS.register("magnet");
+
+    public static final ItemRegistryObject<Item> BORAX = ITEMS.register("borax");
+    public static final ItemRegistryObject<Item> RARE_EARTH_DUST = ITEMS.register("rare_earth_dust");
+
     public static final ItemRegistryObject<Item> CALCIUM_CARBIDE_DUST = ITEMS.register("calcium_carbide_dust");
     public static final ItemRegistryObject<Item> CALCIUM_HYDROXIDE_DUST = ITEMS.register("calcium_hydroxide_dust");
 

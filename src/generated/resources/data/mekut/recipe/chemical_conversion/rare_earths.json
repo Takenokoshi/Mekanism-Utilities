@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:chemical_conversion",
+  "input": {
+    "count": 1,
+    "item": "mekut:rare_earth_dust"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekut:rare_earth"
+  }
+}
