@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismelements"
+    }
+  ],
+  "type": "mekut:synthesizing",
+  "chemical_output": {
+    "amount": 50,
+    "id": "mekut:acetylene"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "tag": "c:water"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "mekut:calcium_hydroxide_dust"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekut:calcium_carbide_dust"
+    }
+  ]
+}

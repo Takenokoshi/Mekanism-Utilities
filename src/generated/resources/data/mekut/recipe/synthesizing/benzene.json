@@ -1,0 +1,20 @@
+{
+  "type": "mekut:synthesizing",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:ingots/iron"
+  },
+  "chemical_input": {
+    "amount": 300,
+    "chemical": "mekut:acetylene"
+  },
+  "chemical_output": {
+    "amount": 100,
+    "id": "mekut:benzene"
+  },
+  "fluid_input": {
+    "amount": 20,
+    "tag": "c:lava"
+  },
+  "item_input": []
+}

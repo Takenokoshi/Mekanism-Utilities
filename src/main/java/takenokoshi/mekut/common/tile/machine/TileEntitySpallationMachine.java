@@ -108,7 +108,7 @@ public class TileEntitySpallationMachine extends TileEntityRecipeMachine<Spallat
         chemicalConfig.setCanEject(true);
         chemicalConfig.setEjecting(true);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
-        ejectorComponent = new TileComponentEjector(this);
+        ejectorComponent = new TileComponentEjector(this, () -> 65536L);
         ejectorComponent.setOutputData(configComponent, TransmissionType.CHEMICAL);
         ejectorComponent.setCanChemicalTankEject((type, tank) -> tank != inputTank);
         initializeBoundingConfig();

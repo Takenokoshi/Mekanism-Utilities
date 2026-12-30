@@ -25,6 +25,7 @@ import mekanism.common.inventory.container.sync.SyncableBoolean;
 import mekanism.common.inventory.container.sync.SyncableLong;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismChemicals;
+import mekanism.common.tier.InductionCellTier;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.interfaces.IHasMode;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
@@ -86,7 +87,7 @@ public class TileEntityProtonAccelerator extends TileEntityConfigurableMachine
     protected IEnergyContainerHolder getInitialEnergyContainers(IContentsListener listener) {
         EnergyContainerHelper builder = EnergyContainerHelper.forSideWithConfig(this);
         builder.addContainer(
-                energyContainer = BasicEnergyContainer.create(MekanismConfig.storage.spsPort.getAsLong(), listener));
+                energyContainer = BasicEnergyContainer.create(InductionCellTier.ULTIMATE.getMaxEnergy(), listener));
         return builder.build();
     }
 

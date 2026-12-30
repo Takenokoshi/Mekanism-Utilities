@@ -4,7 +4,7 @@
     "amount": 4,
     "chemical": "mekut:depleted_uranium"
   },
-  "neutron_production": 4.0,
+  "neutron_production": 8.0,
   "output": [
     {
       "amount": 3,

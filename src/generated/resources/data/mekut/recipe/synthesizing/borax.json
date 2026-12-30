@@ -1,0 +1,20 @@
+{
+  "type": "mekut:synthesizing",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:gems/fluorite"
+  },
+  "chemical_input": {
+    "amount": 100,
+    "tag": "c:boron"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "fluid": "mekut:sodium_hydroxide"
+  },
+  "item_input": [],
+  "item_output": {
+    "count": 1,
+    "id": "mekut:borax"
+  }
+}

@@ -2,9 +2,16 @@ package takenokoshi.mekut.datagen.recipe;
 
 import java.util.concurrent.CompletableFuture;
 
+import mekanism.api.datagen.recipe.builder.ChemicalCrystallizerRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ChemicalToChemicalRecipeBuilder;
+import mekanism.api.datagen.recipe.builder.ItemStackChemicalToItemStackRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder;
+import mekanism.api.datagen.recipe.builder.PressurizedReactionRecipeBuilder;
+import mekanism.api.datagen.recipe.builder.RotaryRecipeBuilder;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
+import mekanism.common.registries.MekanismChemicals;
+import mekanism.common.registries.MekanismItems;
+import mekanism.common.tags.MekanismTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -14,7 +21,9 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
+import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
+import takenokoshi.mekut.common.tags.MekUtTags;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 
 public class MekUtRecipeProvider extends RecipeProvider {
@@ -27,6 +36,7 @@ public class MekUtRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput recipeOutput) {
         ChemicalConversionRecipeProvider.buildRecipes(recipeOutput);
         ChemicalExtractingRecipeProvider.buildRecipes(recipeOutput);
+        ChemicalInfusingRecipeProvider.buildRecipes(recipeOutput);
         ControlCircuitRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         CraftingRecipeProvider.buildRecipes(recipeOutput, RecipeProvider::has);
         FabricationRecipeProvider.buildRecipes(recipeOutput);
@@ -66,14 +76,59 @@ public class MekUtRecipeProvider extends RecipeProvider {
                 .build(recipeOutput, MekUt.rl("mineral_extracting/borax"));
         ChemicalToChemicalRecipeBuilder
                 .activating(
-                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.THORIUM, 10L),
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.THORIUM, 10L),
                         MekUtChemicals.URANIUM_233.asStack(1L))
                 .build(recipeOutput, MekUt.rl("activating/uranium-233"));
+        ChemicalToChemicalRecipeBuilder
+                .activating(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.DEPLETED_URANIUM, 10L),
+                        MekanismChemicals.PLUTONIUM.asStack(1L))
+                .build(recipeOutput, MekUt.rl("activating/plutonium"));
         MekUtItemStackToItemStackRecipeBuilder
                 .charging(
                         IngredientCreatorAccess.item().from(MekUtItems.INACTIVE_MAGNET, 1),
                         MekUtItems.MAGNET.asStack(1))
                 .build(recipeOutput, MekUt.rl("charging/magnet"));
+        RotaryRecipeBuilder
+                .rotary(
+                        IngredientCreatorAccess.fluid().fromHolder(MekUtFluids.SODIUM_HYDROXIDE, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.SODIUM_HYDROXIDE, 1L),
+                        MekUtChemicals.SODIUM_HYDROXIDE.asStack(1L),
+                        MekUtFluids.SODIUM_HYDROXIDE.asStack(1))
+                .build(recipeOutput, MekUt.rl("rotary/sodium_hydroxide"));
+        ChemicalCrystallizerRecipeBuilder
+                .crystallizing(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.POLYAMIDE_FIBER, 200L),
+                        new ItemStack(Items.STRING, 1))
+                .build(recipeOutput, MekUt.rl("crystallizing/string"));
+        ChemicalCrystallizerRecipeBuilder
+                .crystallizing(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.POLYPROPYLENE, 200L),
+                        MekUtItems.NONWOVEN_FABRIC.asStack(1))
+                .build(recipeOutput, MekUt.rl("crystallizing/nonwoven_fabric"));
+        ItemStackChemicalToItemStackRecipeBuilder
+                .metallurgicInfusing(
+                        IngredientCreatorAccess.item().from(MekUtItems.NONWOVEN_FABRIC, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.POLYVINYL_CHLORIDE, 200L),
+                        new ItemStack(Items.LEATHER, 1),
+                        false)
+                .build(recipeOutput, MekUt.rl("metallurgic_infusing/leather"));
+        PressurizedReactionRecipeBuilder
+                .reaction(
+                        IngredientCreatorAccess.item().from(MekanismItems.SUBSTRATE, 1),
+                        IngredientCreatorAccess.fluid().from(MekanismTags.Fluids.OXYGEN, 20),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.PROPYLENE, 1000L),
+                        100,
+                        MekUtChemicals.POLYPROPYLENE.asStack(1000L))
+                .build(recipeOutput, MekUt.rl("pressurized_reaction/polypropylene"));
+        PressurizedReactionRecipeBuilder
+                .reaction(
+                        IngredientCreatorAccess.item().from(MekanismItems.SUBSTRATE, 1),
+                        IngredientCreatorAccess.fluid().from(MekanismTags.Fluids.OXYGEN, 20),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.CHLOROETHYLENE, 1000L),
+                        100,
+                        MekUtChemicals.POLYVINYL_CHLORIDE.asStack(1000L))
+                .build(recipeOutput, MekUt.rl("pressurized_reaction/polyvinyl_chloride"));
 
     }
 

@@ -9,6 +9,7 @@ import mekanism.common.registration.impl.DeferredChemical;
 import net.minecraft.resources.ResourceLocation;
 import takenokoshi.mekut.common.MekUt;
 
+// TODO Integrate chemicals with Mekanism: Elements. How?
 public class MekUtChemicals {
     public static final ChemicalDeferredRegister CHEMICALS = new ChemicalDeferredRegister(MekUt.MODID);
 
@@ -26,6 +27,17 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> THORIUM = CHEMICALS.register("thorium", 0xA6A66B);
     public static final DeferredChemical<?> URANIUM_233 = CHEMICALS.register("uranium-233", 0x70D66B);
     public static final DeferredChemical<?> RADIUM = CHEMICALS.register("radium", 0x8ADDE0);
+    public static final DeferredChemical<?> BORON = CHEMICALS.register("boron", 0x555555);
+    // Color value of beryllium & helium is same as Mekanism: Elements' same name
+    // chemical.
+    // Mekanism: Elements Licensed under the MIT License.
+    // https://github.com/fixdol/Mekanism-Elements/blob/Neo/1.21.1/LICENSE.txt
+    // https://github.com/fixdol/Mekanism-Elements/blob/Neo/1.21.1/src/main/java/fixdol/mekanismelements/common/gas/MSChemicalConstants.java
+    public static final DeferredChemical<?> BERYLLIUM = CHEMICALS.register("beryllium", 0x00DB1B);
+    public static final DeferredChemical<?> HELIUM = CHEMICALS.register("helium", 0xE0F0FF);
+    public static final DeferredChemical<?> HELIUM_3 = CHEMICALS.register("helium-3", 0xF0F0F0);
+
+    public static final DeferredChemical<?> SODIUM_HYDROXIDE = CHEMICALS.register("sodium_hydroxide", 0xDCE5E9);
 
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
     public static final DeferredChemical<?> BENZENE = CHEMICALS.register("benzene", 0xB8C7D8);

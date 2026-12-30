@@ -36,6 +36,11 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 MekUtChemicals.THORIUM,
                 MekUtChemicals.RADIUM,
                 MekUtChemicals.URANIUM_233,
+                MekUtChemicals.BORON,
+                MekUtChemicals.BERYLLIUM,
+                MekUtChemicals.HELIUM,
+                MekUtChemicals.HELIUM_3,
+                MekUtChemicals.SODIUM_HYDROXIDE,
                 MekUtChemicals.ACETYLENE,
                 MekUtChemicals.BENZENE,
                 MekUtChemicals.CYCLOHEXANE,
@@ -79,10 +84,16 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 "A machine that creates mobs.");
         addLang(MekUtMachines.MINERAL_EXTRACTOR.descriptionEntry,
                 "A machine that extracts more minerals from ores.");
+        addLang(MekUtMachines.NEUTRON_IRRADIATOR.descriptionEntry,
+                "A specialized variant of the Solar Neutron Activator that uses neutron beams instead of solar neutrons to induce nuclear reactions.");
+        addLang(MekUtMachines.PROTON_ACCLERATOR.descriptionEntry,
+                "Consumes energy and hydrogen to fire proton beams.");
         addLang(MekUtMachines.SCULK_EXTRACTOR.descriptionEntry,
                 "A machine that produces sculk using mobs as raw materials.");
         addLang(MekUtMachines.SHEARING_MACHINE.descriptionEntry,
                 "A machine that shears mobs.");
+        addLang(MekUtMachines.SPALLATION_MACHINE.descriptionEntry,
+                "Bombards atomic nuclei with proton beams to induce spallation reactions, producing neutron beams and multiple nuclides.");
         addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry,
                 "A machine that summons mobs.");
         addLang(MekUtMachines.SQUEEZER.descriptionEntry,

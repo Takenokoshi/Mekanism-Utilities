@@ -164,6 +164,7 @@ public class MekUtMachines {
                     builder -> builder
                             .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
                     TileEntityNeutronIrradiator.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forNeutronIrradiatorItem)
             .withSound(MekanismSounds.ISOTOPIC_CENTRIFUGE)
             .without(AttributeUpgradeSupport.class)
             .addSupportedUprades(new Upgrade[] { Upgrade.ENERGY })
@@ -181,8 +182,10 @@ public class MekUtMachines {
                     MekUtAttachedSideConfig.PROTON_BEAM_GENERATOR,
                     TileEntityProtonAccelerator::new,
                     TileEntityProtonAccelerator.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forProtonAcceleratorItem)
             .without(AttributeUpgradeSupport.class)
             .addSupportedUprades(new Upgrade[] { Upgrade.SPEED })
+            .addSupportedUprades("STACK")
             .withSound(MekanismSounds.ANTIPROTONIC_NUCLEOSYNTHESIZER)
             .withCustomShape(MekUtBlockShapes.PROTON_ACCLERATOR)
             .withBounding(new CustomBoundingBlockHandler(
@@ -236,6 +239,7 @@ public class MekUtMachines {
                     builder -> builder
                             .with(MekUtCapabilities.BEAM_RECEPTOR, (tile, dir) -> tile),
                     TileEntitySpallationMachine.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forSpallationMachineItem)
             .without(AttributeUpgradeSupport.class)
             .addSupportedUprades(new Upgrade[] { Upgrade.ENERGY })
             .withSideConfig(new TransmissionType[] {

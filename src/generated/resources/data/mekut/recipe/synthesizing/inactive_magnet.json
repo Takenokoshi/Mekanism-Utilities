@@ -16,6 +16,10 @@
     {
       "count": 8,
       "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:dusts/redstone"
     }
   ],
   "item_output": {

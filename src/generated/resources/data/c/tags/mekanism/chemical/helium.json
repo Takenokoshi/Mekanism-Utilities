@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mekut:beryllium",
+    {
+      "id": "mekanismelements:helium",
+      "required": false
+    }
+  ]
+}

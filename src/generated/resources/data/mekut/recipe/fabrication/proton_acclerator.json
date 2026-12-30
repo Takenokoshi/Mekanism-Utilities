@@ -1,0 +1,41 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekanism:gold"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:heavy_water"
+  },
+  "item_input": [
+    {
+      "count": 216,
+      "item": "mekut:obsidian_casing"
+    },
+    {
+      "count": 2,
+      "item": "mekut:beam_interface"
+    },
+    {
+      "count": 1,
+      "item": "mekanism:ultimate_induction_cell"
+    },
+    {
+      "count": 1,
+      "item": "mekanism:ultimate_induction_provider"
+    },
+    {
+      "count": 8,
+      "item": "mekut:multilayer_control_circuit"
+    },
+    {
+      "count": 16,
+      "item": "mekut:magnet"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "mekut:proton_acclerator"
+  }
+}

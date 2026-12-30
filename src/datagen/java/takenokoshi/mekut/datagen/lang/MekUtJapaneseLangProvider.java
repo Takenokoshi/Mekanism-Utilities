@@ -37,8 +37,11 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addMachine(MekUtMachines.HYDRAULIC_EXTRACTOR, "水圧抽出機");
         addMachine(MekUtMachines.LIFE_SYNTHESIZER, "生命合成機");
         addMachine(MekUtMachines.MINERAL_EXTRACTOR, "鉱物抽出機");
+        addMachine(MekUtMachines.NEUTRON_IRRADIATOR, "中性子照射機");
+        addMachine(MekUtMachines.PROTON_ACCLERATOR, "陽子加速機");
         addMachine(MekUtMachines.SCULK_EXTRACTOR, "スカルク抽出機");
         addMachine(MekUtMachines.SHEARING_MACHINE, "刈取機");
+        addMachine(MekUtMachines.SPALLATION_MACHINE, "陽子線核破砕機");
         addMachine(MekUtMachines.SPAWNING_CHAMBER, "召喚室");
         addMachine(MekUtMachines.SQUEEZER, "圧搾機");
         addMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "副素材変換機");
@@ -88,8 +91,11 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.HYDRAULIC_EXTRACTOR.descriptionEntry, "水を消費して鉱石からより多くの素材を入手する機械です。");
         addLang(MekUtMachines.LIFE_SYNTHESIZER.descriptionEntry, "モブを作り出す機械です。");
         addLang(MekUtMachines.MINERAL_EXTRACTOR.descriptionEntry, "鉱石からより多くの鉱物を得られる機械です。");
+        addLang(MekUtMachines.NEUTRON_IRRADIATOR.descriptionEntry, "太陽中性子の代わりに中性子ビームを照射することで、太陽中性子反応機と同様の核反応を引き起こす特殊な装置。");
+        addLang(MekUtMachines.PROTON_ACCLERATOR.descriptionEntry,"エネルギーと水素を消費して陽子ビームを発射します。");
         addLang(MekUtMachines.SCULK_EXTRACTOR.descriptionEntry, "モブを原料にスカルクを生産する機械です。");
         addLang(MekUtMachines.SHEARING_MACHINE.descriptionEntry, "モブから刈り取る機械です。");
+        addLang(MekUtMachines.SPALLATION_MACHINE.descriptionEntry, "陽子ビームを原子核に衝突させて核破砕反応を引き起こし、中性子ビームと複数の核種を生成する。");
         addLang(MekUtMachines.SPAWNING_CHAMBER.descriptionEntry, "モブを召喚する機械です。");
         addLang(MekUtMachines.SQUEEZER.descriptionEntry, "アイテムから液体を絞り出す機械です。");
         addLang(MekUtMachines.SUBMATERIAL_CONVERTER.descriptionEntry, "冶金吹込機やオスミウム圧縮機の為の副素材変換を独立して行う機械です。");
@@ -99,6 +105,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtMachines.RATIO_DISTRIBUTION_DEVICE.descriptionEntry, "アイテム・液体・化学物質を指定の比率で分配します。");
 
         addBlock(MekUtFluids.GLOWSTONE_SOLVENT::getBlock, "グロウストーン溶媒");
+        addBlock(MekUtFluids.SODIUM_HYDROXIDE::getBlock, "水酸化ナトリウム");
 
         addItem(MekUtItems.STANDARD_CONTROL_CIRCUIT, "標準制御回路");
         addItem(MekUtItems.EXTENDED_CONTROL_CIRCUIT, "拡張制御回路");
@@ -112,6 +119,11 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addItem(MekUtItems.ULTIMATE_MULTILAYER_DIRECT_INSTALLER, "究極複層ダイレクトインストーラー");
 
         addItem(MekUtItems.ENRICHED_GLOWSTONE, "濃縮グロウストーン");
+        addItem(MekUtItems.ENRICHED_EMERALD, "濃縮エメラルド");
+        addItem(MekUtItems.INACTIVE_MAGNET, "磁石の素");
+        addItem(MekUtItems.MAGNET, "磁石");
+        addItem(MekUtItems.BORAX, "ホウ砂");
+        addItem(MekUtItems.RARE_EARTH_DUST, "レアアースの粉");
         addItem(MekUtItems.CALCIUM_CARBIDE_DUST, "カルシウムカーバイドの粉");
         addItem(MekUtItems.CALCIUM_HYDROXIDE_DUST, "水酸化カルシウムの粉");
         addItem(MekUtItems.NONWOVEN_FABRIC, "不織布");
@@ -129,6 +141,11 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addChemical(MekUtChemicals.THORIUM, "トリウム");
         addChemical(MekUtChemicals.RADIUM, "ラジウム");
         addChemical(MekUtChemicals.URANIUM_233, "ウラン233");
+        addChemical(MekUtChemicals.BORON, "ホウ素");
+        addChemical(MekUtChemicals.BERYLLIUM, "ベリリウム");
+        addChemical(MekUtChemicals.HELIUM, "ヘリウム");
+        addChemical(MekUtChemicals.HELIUM_3, "ヘリウム3");
+        addChemical(MekUtChemicals.SODIUM_HYDROXIDE, "水酸化ナトリウム");
 
         addChemical(MekUtChemicals.ACETYLENE, "アセチレン");
         addChemical(MekUtChemicals.BENZENE, "ベンゼン");

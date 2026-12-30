@@ -10,11 +10,14 @@ import mekanism.common.item.block.ItemBlockTooltip;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
+import takenokoshi.mekut.common.tile.beam.TileEntityProtonAccelerator;
 import takenokoshi.mekut.common.tile.machine.TileEntityFabricationMachine;
+import takenokoshi.mekut.common.tile.machine.TileEntityNeutronIrradiator;
+import takenokoshi.mekut.common.tile.machine.TileEntitySpallationMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
 import takenokoshi.mekut.common.tile.misc.TileEntityRatioDistributionDevice;
 
-public class MekUtMachineRegistryHelper {
+class MekUtMachineRegistryHelper {
 
     static void forFabricationMachineItem(
             ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityFabricationMachine, Machine<TileEntityFabricationMachine>>>> itemHolder) {
@@ -28,6 +31,44 @@ public class MekUtMachineRegistryHelper {
                         .build())
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                         .addBasic(64_000L)
+                        .build());
+    }
+
+    static void forNeutronIrradiatorItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityNeutronIrradiator, Machine<TileEntityNeutronIrradiator>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(2)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .build());
+    }
+
+    static void forProtonAcceleratorItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityProtonAccelerator, Machine<TileEntityProtonAccelerator>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(100_000L)
+                        .build());
+    }
+
+    static void forSpallationMachineItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntitySpallationMachine, Machine<TileEntitySpallationMachine>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
+                        .addBasic(640_000L)
                         .build());
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "mekut:synthesizing",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:dusts/glowstone"
+  },
+  "chemical_input": {
+    "amount": 1000,
+    "chemical": "mekut:methanol"
+  },
+  "chemical_output": {
+    "amount": 200,
+    "id": "mekut:propylene"
+  },
+  "fluid_input": {
+    "amount": 20,
+    "tag": "c:lava"
+  },
+  "item_input": []
+}

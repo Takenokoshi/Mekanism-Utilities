@@ -1,5 +1,8 @@
 package takenokoshi.mekal.common.registration;
 
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -201,7 +204,8 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
     public T addSupportedUprades(Upgrade... upgrades) {
         if (this.blockType.has(AttributeUpgradeSupport.class)) {
             AttributeUpgradeSupport upgradeSupport = this.blockType.get(AttributeUpgradeSupport.class);
-            Set<Upgrade> supprotedUpgrades = Set.copyOf(upgradeSupport.supportedUpgrades());
+            Set<Upgrade> supprotedUpgrades = EnumSet.noneOf(Upgrade.class);
+            supprotedUpgrades.addAll(upgradeSupport.supportedUpgrades());
             for (int i = 0; i < upgrades.length; i++) {
                 supprotedUpgrades.add(upgrades[i]);
             }
@@ -212,6 +216,18 @@ public class MachineRegistryObject<BE extends TileEntityMekanism, BLOCK extends 
             this.blockType.add(new Attribute[] { new AttributeUpgradeSupport(Set.of(upgrades)) });
         }
         return self();
+    }
+
+    public T addSupportedUprades(String... upgradeNames) {
+        List<Upgrade> upgrades = new ArrayList<>();
+        for (String name : upgradeNames) {
+            try {
+                Upgrade upgrade = Upgrade.valueOf(name);
+                upgrades.add(upgrade);
+            } catch (Exception e) {
+            }
+        }
+        return addSupportedUprades(upgrades.toArray(Upgrade[]::new));
     }
 
     public final T withBounding(AttributeHasBounding.HandleBoundingBlock boundingPosHandlers) {

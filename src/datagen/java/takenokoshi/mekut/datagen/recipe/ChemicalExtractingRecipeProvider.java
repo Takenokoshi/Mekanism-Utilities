@@ -161,5 +161,12 @@ class ChemicalExtractingRecipeProvider {
                         MekanismChemicals.FISSILE_FUEL.asStack(20L),
                         MekUtChemicals.DEPLETED_URANIUM.asStack(20L))
                 .build(recipeOutput, MekUt.rl("chemical_extracting/fissile_fuel"));
+        MekUtRecipeBuilder
+                .chemicalExtracting(
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.I_II_DICHLOROETHANE, 100L),
+                        MekUtChemicals.CHLOROETHYLENE.asStack(100L),
+                        MekanismChemicals.HYDROGEN_CHLORIDE.asStack(100L))
+                .build(recipeOutput, MekUt.rl("chemical_extracting/chloroethylene"));
     }
 }

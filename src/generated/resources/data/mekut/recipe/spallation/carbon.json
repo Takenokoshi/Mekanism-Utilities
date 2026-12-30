@@ -1,0 +1,39 @@
+{
+  "type": "mekut:spallation",
+  "input": {
+    "amount": 20,
+    "chemical": "mekanism:carbon"
+  },
+  "neutron_production": 2.0,
+  "output": [
+    {
+      "amount": 3,
+      "id": "mekut:boron"
+    },
+    {
+      "amount": 1,
+      "id": "mekut:beryllium"
+    },
+    {
+      "amount": 1,
+      "id": "mekanism:lithium"
+    },
+    {
+      "amount": 2,
+      "id": "mekut:helium"
+    },
+    {
+      "amount": 1,
+      "id": "mekut:helium-3"
+    },
+    {
+      "amount": 1,
+      "id": "mekanismgenerators:tritium"
+    },
+    {
+      "amount": 1,
+      "id": "mekanismgenerators:deuterium"
+    }
+  ],
+  "proton_required": 20.0
+}

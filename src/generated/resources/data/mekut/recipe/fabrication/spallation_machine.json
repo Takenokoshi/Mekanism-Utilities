@@ -1,0 +1,41 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekanism:redstone"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:water"
+  },
+  "item_input": [
+    {
+      "count": 12,
+      "item": "mekut:obsidian_casing"
+    },
+    {
+      "count": 6,
+      "item": "mekut:beam_interface"
+    },
+    {
+      "count": 16,
+      "item": "mekanism:dynamic_tank"
+    },
+    {
+      "count": 4,
+      "item": "mekut:multilayer_control_circuit"
+    },
+    {
+      "count": 16,
+      "item": "mekut:magnet"
+    },
+    {
+      "count": 64,
+      "tag": "c:ingots/lead"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "mekut:spallation_machine"
+  }
+}

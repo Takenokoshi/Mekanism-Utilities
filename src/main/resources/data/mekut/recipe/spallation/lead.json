@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism_extras"
+    }
+  ],
+  "type": "mekut:spallation",
+  "input": {
+    "amount": 10,
+    "chemical": "mekanism_extras:lead"
+  },
+  "neutron_production": 25.0,
+  "output": [
+    {
+      "amount": 1,
+      "id": "mekanism:gold"
+    }
+  ],
+  "proton_required": 10.0
+}

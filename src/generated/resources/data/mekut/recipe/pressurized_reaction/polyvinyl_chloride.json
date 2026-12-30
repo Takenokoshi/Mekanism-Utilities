@@ -1,0 +1,20 @@
+{
+  "type": "mekanism:reaction",
+  "chemical_input": {
+    "amount": 1000,
+    "chemical": "mekut:chloroethylene"
+  },
+  "chemical_output": {
+    "amount": 1000,
+    "id": "mekut:polyvinyl_chloride"
+  },
+  "duration": 100,
+  "fluid_input": {
+    "amount": 20,
+    "tag": "c:oxygen"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekanism:substrate"
+  }
+}

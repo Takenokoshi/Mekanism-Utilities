@@ -1,0 +1,19 @@
+{
+  "type": "mekut:chemical_extracting",
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekut:1.2-dichloroethane"
+  },
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:lava"
+  },
+  "main_output": {
+    "amount": 100,
+    "id": "mekut:chloroethylene"
+  },
+  "secondary_output": {
+    "amount": 100,
+    "id": "mekanism:hydrogen_chloride"
+  }
+}

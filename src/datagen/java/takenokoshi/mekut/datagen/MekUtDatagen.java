@@ -33,6 +33,7 @@ import takenokoshi.mekut.datagen.model.MekUtBlockModelProvider;
 import takenokoshi.mekut.datagen.model.MekUtItemModelProvider;
 import takenokoshi.mekut.datagen.recipe.MekUtRecipeProvider;
 import takenokoshi.mekut.datagen.tag.MekUtBlockTagProvider;
+import takenokoshi.mekut.datagen.tag.MekUtChemicalTagProvider;
 import takenokoshi.mekut.datagen.tag.MekUtItemTagProvider;
 
 @SuppressWarnings("removal")
@@ -69,13 +70,16 @@ public class MekUtDatagen {
                 new MekUtBlockTagProvider(output, lookupProvider, event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(),
                 new MekUtItemTagProvider(output, lookupProvider,
-                        CompletableFuture.completedFuture(TagLookup.empty()), 
+                        CompletableFuture.completedFuture(TagLookup.empty()),
                         blockTagProvider.contentsGetter(),
                         event.getExistingFileHelper()));
+        generator.addProvider(event.includeServer(),
+                new MekUtChemicalTagProvider(output, lookupProvider, event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(), new MekUtRecipeProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new MekUtLootProvider(output, lookupProvider));
 
-        generator.addProvider(event.includeClient(), new MekUtBlockModelProvider(output, event.getExistingFileHelper()));
+        generator.addProvider(event.includeClient(),
+                new MekUtBlockModelProvider(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(), new MekUtItemModelProvider(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(), new MekUtEnglishLangProvider(output));
         generator.addProvider(event.includeClient(), new MekUtJapaneseLangProvider(output));

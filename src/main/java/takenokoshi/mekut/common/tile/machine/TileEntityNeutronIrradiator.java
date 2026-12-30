@@ -95,7 +95,7 @@ public class TileEntityNeutronIrradiator extends TileEntityRecipeMachine<Neutron
                 true);
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
 
-        ejectorComponent = new TileComponentEjector(this);
+        ejectorComponent = new TileComponentEjector(this, () -> 65536L);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
                 .setCanChemicalTankEject((type, tank) -> tank != inputTank);
 

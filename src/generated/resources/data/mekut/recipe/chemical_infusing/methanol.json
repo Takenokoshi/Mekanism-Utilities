@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:chemical_infusing",
+  "left_input": {
+    "amount": 1,
+    "chemical": "mekut:carbon_monoxide"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekut:methanol"
+  },
+  "right_input": {
+    "amount": 2,
+    "chemical": "mekanism:hydrogen"
+  }
+}

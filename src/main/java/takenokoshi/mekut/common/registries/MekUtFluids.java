@@ -13,4 +13,7 @@ public class MekUtFluids {
                     ResourceLocation.withDefaultNamespace("block/lava_still"),
                     ResourceLocation.withDefaultNamespace("block/lava_flow"))
                     .tint(0x80FFBC5E));
+
+    public static final FluidRegistryObject<?, ?, ?, ?, ?> SODIUM_HYDROXIDE = FLUIDS.register(
+            "sodium_hydroxide", props -> props.tint(0xFFDCE5E9));
 }

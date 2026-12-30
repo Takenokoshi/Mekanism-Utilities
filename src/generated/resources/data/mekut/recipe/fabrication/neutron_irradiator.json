@@ -1,0 +1,41 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekut:glowstone"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:water"
+  },
+  "item_input": [
+    {
+      "count": 12,
+      "item": "mekut:obsidian_casing"
+    },
+    {
+      "count": 6,
+      "item": "mekut:beam_interface"
+    },
+    {
+      "count": 8,
+      "item": "mekanism:dynamic_tank"
+    },
+    {
+      "count": 2,
+      "item": "mekut:multilayer_control_circuit"
+    },
+    {
+      "count": 4,
+      "item": "mekut:magnet"
+    },
+    {
+      "count": 1,
+      "item": "mekanism:solar_neutron_activator"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "mekut:neutron_irradiator"
+  }
+}

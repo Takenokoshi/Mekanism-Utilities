@@ -16,8 +16,18 @@ public class MekUtTags {
             return TagKey.create(MekanismAPI.CHEMICAL_REGISTRY_NAME, name);
         }
 
+        public static final TagKey<Chemical> HELIUM = createChemicalTag(
+                ResourceLocation.fromNamespaceAndPath("c", "helium"));
+        public static final TagKey<Chemical> BERYLLIUM = createChemicalTag(
+                ResourceLocation.fromNamespaceAndPath("c", "beryllium"));
         public static final TagKey<Chemical> NITROGEN = createChemicalTag(
                 ResourceLocation.fromNamespaceAndPath("c", "nitrogen"));
+        public static final TagKey<Chemical> BORON = createChemicalTag(
+                ResourceLocation.fromNamespaceAndPath("c", "boron"));
+        public static final TagKey<Chemical> RADIUM = createChemicalTag(
+                ResourceLocation.fromNamespaceAndPath("c", "radium"));
+        public static final TagKey<Chemical> THORIUM = createChemicalTag(
+                ResourceLocation.fromNamespaceAndPath("c", "thorium"));
 
     }
 
