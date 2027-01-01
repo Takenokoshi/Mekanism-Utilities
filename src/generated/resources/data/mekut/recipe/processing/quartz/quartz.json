@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "item": "mekut:quartz_cluster"
+  },
+  "output": {
+    "count": 4,
+    "id": "minecraft:quartz"
+  }
+}

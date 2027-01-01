@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/redstone"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/redstone"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:dusts"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 3,
+    "tag": "c:raw_materials/redstone"
+  },
+  "output": {
+    "count": 48,
+    "tag": "c:dusts/redstone"
+  },
+  "second_chemical_input": {
+    "amount": 960,
+    "chemical": "mekanism:oxygen"
+  }
+}

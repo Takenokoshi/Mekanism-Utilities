@@ -1,0 +1,220 @@
+{
+  "parent": "block/block",
+  "children": {
+    "base": {
+      "parent": "mekut:block/machine/quantum_forging_reactor_base",
+      "transform": {
+        "translation": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "pos_-2_0_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_-2_0_0": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pos_-2_0_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "pos_-2_1_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          1.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_-2_1_0": {
+      "parent": "mekut:block/misc/quantum_port",
+      "transform": {
+        "translation": [
+          -2.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "pos_-2_1_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "pos_-2_2_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          2.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_-2_2_0": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    "pos_-2_2_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          -2.0,
+          2.0,
+          1.0
+        ]
+      }
+    },
+    "pos_2_0_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_2_0_0": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pos_2_0_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "pos_2_1_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          1.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_2_1_0": {
+      "parent": "mekut:block/misc/quantum_port",
+      "transform": {
+        "translation": [
+          2.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "pos_2_1_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "pos_2_2_-1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          2.0,
+          -1.0
+        ]
+      }
+    },
+    "pos_2_2_0": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          2.0,
+          0.0
+        ]
+      }
+    },
+    "pos_2_2_1": {
+      "parent": "mekut:block/misc/quantum_casing",
+      "transform": {
+        "translation": [
+          2.0,
+          2.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "item_render_order": [
+    "base",
+    "pos_-2_0_-1",
+    "pos_-2_1_-1",
+    "pos_-2_2_-1",
+    "pos_-2_0_0",
+    "pos_-2_1_0",
+    "pos_-2_2_0",
+    "pos_-2_0_1",
+    "pos_-2_1_1",
+    "pos_-2_2_1",
+    "pos_2_0_-1",
+    "pos_2_1_-1",
+    "pos_2_2_-1",
+    "pos_2_0_0",
+    "pos_2_1_0",
+    "pos_2_2_0",
+    "pos_2_0_1",
+    "pos_2_1_1",
+    "pos_2_2_1"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "mekut:block/misc/quantum_casing"
+  }
+}

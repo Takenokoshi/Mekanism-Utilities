@@ -1,0 +1,11 @@
+{
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "tag": "c:ores/lapis"
+  },
+  "output": {
+    "count": 24,
+    "id": "minecraft:lapis_lazuli"
+  }
+}

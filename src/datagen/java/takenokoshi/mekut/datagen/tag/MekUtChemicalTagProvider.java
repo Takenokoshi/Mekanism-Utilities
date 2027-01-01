@@ -23,17 +23,22 @@ public class MekUtChemicalTagProvider extends ChemicalTagsProvider {
     @Override
     protected void addTags(Provider provider) {
         tag(MekUtTags.Chemicals.HELIUM)
-                .add(MekUtChemicals.BERYLLIUM.value())
+                .add(MekUtChemicals.HELIUM.value())
                 .addOptional(ResourceLocation.fromNamespaceAndPath("mekanismelements", "helium"));
         tag(MekUtTags.Chemicals.BERYLLIUM)
                 .add(MekUtChemicals.BERYLLIUM.value())
                 .addOptional(ResourceLocation.fromNamespaceAndPath("mekanismelements", "beryllium"));
         tag(MekUtTags.Chemicals.BORON)
                 .add(MekUtChemicals.BORON.value());
-        tag(MekUtTags.Chemicals.RADIUM)
-                .add(MekUtChemicals.RADIUM.value());
         tag(MekUtTags.Chemicals.THORIUM)
                 .add(MekUtChemicals.THORIUM.value());
+
+        tag(MekUtTags.Chemicals.NITRIC_ACID)
+                .add(MekUtChemicals.NITRIC_ACID.value())
+                .addOptional(ResourceLocation.fromNamespaceAndPath("mekanismelements", "nitric_acid"));
+        tag(MekUtTags.Chemicals.AQUA_REGIA)
+                .add(MekUtChemicals.AQUA_REGIA.value())
+                .addOptional(ResourceLocation.fromNamespaceAndPath("mekanismelements", "aqua_regia"));
     }
 
 }

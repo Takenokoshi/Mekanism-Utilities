@@ -1,0 +1,16 @@
+{
+  "type": "mekut:hydraulic_extracting",
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:water"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ores/emerald"
+  },
+  "output": {
+    "count": 5,
+    "id": "minecraft:emerald"
+  },
+  "per_tick_usage": true
+}

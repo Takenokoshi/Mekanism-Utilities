@@ -1,0 +1,29 @@
+{
+  "type": "mekut:quantum_forging",
+  "catalyst": {
+    "count": 1,
+    "tag": "minecraft:stone_bricks"
+  },
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "chemical_output": {
+    "amount": 1024000,
+    "id": "mekanism:gold"
+  },
+  "fluid_output": {
+    "amount": 40000,
+    "id": "minecraft:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekut:nether_reactor_core"
+    }
+  ],
+  "item_output": {
+    "count": 64,
+    "id": "minecraft:blackstone"
+  }
+}

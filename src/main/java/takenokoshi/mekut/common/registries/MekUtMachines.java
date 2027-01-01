@@ -12,8 +12,10 @@ import mekanism.common.config.MekanismConfig;
 import mekanism.common.content.blocktype.BlockShapes;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismSounds;
+import mekanism.common.tier.InductionCellTier;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import takenokoshi.mekal.common.attachments.component.MekALAttachedSideConfig;
+import takenokoshi.mekal.common.block.attribute.CuboidBoundingBlockHandler;
 import takenokoshi.mekal.common.block.attribute.CustomBoundingBlockHandler;
 import takenokoshi.mekal.common.registration.GuiSizedMachineRegistryObject;
 import takenokoshi.mekal.common.registration.MachineDeferredRegister;
@@ -195,6 +197,36 @@ public class MekUtMachines {
                     2, 0))
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ENERGY);
 
+    public static final GuiSizedMachineRegistryObject<TileEntityQFR> QUANTUM_FORGING_REACTOR = MACHINES
+            .registerGuiSized("quantum_forging_reactor",
+                    MekUtAttachedSideConfig.COMPOSITE_INPUT_TO_UNIVERSAL_OUTPUT_MACHINE,
+                    TileEntityQFR::new,
+                    TileEntityQFR.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forQFRItem)
+            .withSound(MekanismSounds.SPS)
+            .withBounding(new CuboidBoundingBlockHandler(1, 1, 2, 2, 2, 0))
+            .withCustomShape(MekUtBlockShapes.QUANTUM_FORGING_REACTOR)
+            .withEnergyConfig(MekanismConfig.general.spsEnergyPerInput, InductionCellTier.ULTIMATE::getBaseMaxEnergy)
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.FLUID, TransmissionType.ENERGY,
+            });
+
+    public static final SimpleMachineRegistryObject<TileEntityRefiner> REFINER = MACHINES
+            .registerSimple("refiner",
+                    MekUtAttachedSideConfig.REFINER,
+                    TileEntityRefiner::new,
+                    TileEntityRefiner.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forRefinerItem)
+            .withSound(MekanismSounds.CHEMICAL_INJECTION_CHAMBER)
+            .withBounding(new CuboidBoundingBlockHandler(0, 0, 2, 2, 0, 0))
+            .withCustomShape(MekUtBlockShapes.REFINER)
+            .withEnergyConfig(
+                    MekALMathUtils.createMultiplied(MekanismConfig.usage.chemicalInjectionChamber, 2L),
+                    MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber, 2L))
+            .withSideConfig(new TransmissionType[] {
+                    TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+            });
+
     public static final SimpleMachineRegistryObject<TileEntitySculkExtractor> SCULK_EXTRACTOR = MACHINES
             .registerSimple("sculk_extractor",
                     AttachedSideConfig.CHEMICAL_OUT_MACHINE,
@@ -282,6 +314,7 @@ public class MekUtMachines {
                     MekUtAttachedSideConfig.COMPOSITE_INPUT_TO_UNIVERSAL_OUTPUT_MACHINE,
                     TileEntitySynthesizingChamber::new,
                     TileEntitySynthesizingChamber.class)
+            .forItemHolder(MekUtMachineRegistryHelper::forSynthesizingChamberItem)
             .withSound(MekanismSounds.METALLURGIC_INFUSER)
             .withEnergyConfig(MekanismConfig.usage.pressurizedReactionBase,
                     MekanismConfig.storage.pressurizedReactionBase)
@@ -418,6 +451,24 @@ public class MekUtMachines {
                             MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
                                     tier.factoryProcesses))
                     .with(new Attribute[] { AttributeSideConfig.ELECTRIC_MACHINE, tier.attribute(), }));
+            FACTORIES.put(MekUtFactoryType.REFINING, tier, MACHINES
+                    .registerGuiSized(tier.name + "_refining_factory",
+                            MekUtAttachedSideConfig.REFINER,
+                            TileEntityRefiningFactory::new,
+                            TileEntityRefiningFactory.class)
+                    .forItemHolder(
+                            holder -> MekUtMachineRegistryHelper.forRefiningFactoryItem(holder, tier.factoryProcesses))
+                    .withSound(MekanismSounds.CHEMICAL_INJECTION_CHAMBER)
+                    .withBounding(new CuboidBoundingBlockHandler(0, 0, 2, 2, 0, 0))
+                    .withCustomShape(MekUtBlockShapes.REFINING_FACTORY)
+                    .withEnergyConfig(
+                            MekALMathUtils.createMultiplied(MekanismConfig.usage.chemicalInjectionChamber, 2L),
+                            MekALMathUtils.createMultiplied(MekanismConfig.storage.chemicalInjectionChamber,
+                                    tier.factoryProcesses * 2L))
+                    .withSideConfig(new TransmissionType[] {
+                            TransmissionType.ITEM, TransmissionType.CHEMICAL, TransmissionType.ENERGY,
+                    })
+                    .with(tier.attribute()));
             FACTORIES.put(MekUtFactoryType.SCULK_EXTRACTION, tier, MACHINES
                     .registerGuiSized(tier.name + "_sculk_extraction_factory",
                             AttachedSideConfig.CHEMICAL_OUT_MACHINE,

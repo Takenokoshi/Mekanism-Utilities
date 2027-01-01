@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neoecoae"
+    }
+  ],
+  "type": "mekut:mineral_extracting",
+  "input": {
+    "count": 1,
+    "item": "neoecoae:energized_crystal_cluster"
+  },
+  "output": {
+    "count": 16,
+    "id": "neoecoae:energized_crystal"
+  }
+}

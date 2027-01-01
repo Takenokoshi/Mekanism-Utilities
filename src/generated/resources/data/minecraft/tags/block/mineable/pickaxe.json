@@ -12,6 +12,7 @@
     "mekut:mineral_extractor",
     "mekut:neutron_irradiator",
     "mekut:proton_acclerator",
+    "mekut:refiner",
     "mekut:sculk_extractor",
     "mekut:shearing_machine",
     "mekut:spawning_chamber",
@@ -28,6 +29,7 @@
     "mekut:basic_standard_hydraulic_extraction_factory",
     "mekut:basic_standard_life_synthesis_factory",
     "mekut:basic_standard_mineral_extraction_factory",
+    "mekut:basic_standard_refining_factory",
     "mekut:basic_standard_sculk_extraction_factory",
     "mekut:basic_standard_shaering_factory",
     "mekut:basic_standard_spawning_factory",
@@ -40,6 +42,7 @@
     "mekut:advanced_extended_hydraulic_extraction_factory",
     "mekut:advanced_extended_life_synthesis_factory",
     "mekut:advanced_extended_mineral_extraction_factory",
+    "mekut:advanced_extended_refining_factory",
     "mekut:advanced_extended_sculk_extraction_factory",
     "mekut:advanced_extended_shaering_factory",
     "mekut:advanced_extended_spawning_factory",
@@ -52,6 +55,7 @@
     "mekut:elite_precision_hydraulic_extraction_factory",
     "mekut:elite_precision_life_synthesis_factory",
     "mekut:elite_precision_mineral_extraction_factory",
+    "mekut:elite_precision_refining_factory",
     "mekut:elite_precision_sculk_extraction_factory",
     "mekut:elite_precision_shaering_factory",
     "mekut:elite_precision_spawning_factory",
@@ -64,6 +68,7 @@
     "mekut:ultimate_multilayer_hydraulic_extraction_factory",
     "mekut:ultimate_multilayer_life_synthesis_factory",
     "mekut:ultimate_multilayer_mineral_extraction_factory",
+    "mekut:ultimate_multilayer_refining_factory",
     "mekut:ultimate_multilayer_sculk_extraction_factory",
     "mekut:ultimate_multilayer_shaering_factory",
     "mekut:ultimate_multilayer_spawning_factory",
@@ -71,6 +76,13 @@
     "mekut:ratio_distribution_device",
     "mekut:glowing_obsidian",
     "mekut:obsidian_casing",
-    "mekut:beam_interface"
+    "mekut:beam_interface",
+    "mekut:quantum_casing",
+    "mekut:quantum_port",
+    "mekut:nether_reactor_core",
+    {
+      "id": "mekut:quantum_forging_reactor",
+      "required": false
+    }
   ]
 }

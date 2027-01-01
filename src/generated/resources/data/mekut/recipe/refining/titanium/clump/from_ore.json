@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/titanium"
+      }
+    }
+  ],
+  "type": "mekut:refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "mekanism:clumps"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ores/titanium"
+  },
+  "output": {
+    "count": 4,
+    "id": "mekut:titanium_clump"
+  },
+  "second_chemical_input": {
+    "amount": 80,
+    "chemical": "mekanism:oxygen"
+  }
+}

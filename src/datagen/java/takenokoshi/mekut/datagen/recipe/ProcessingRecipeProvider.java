@@ -31,6 +31,7 @@ import takenokoshi.mekut.common.registries.MekUtChemicals;
 import takenokoshi.mekut.common.registries.MekUtFluids;
 import takenokoshi.mekut.common.registries.MekUtItems;
 import takenokoshi.mekut.common.registries.MekUtMetalType;
+import takenokoshi.mekut.common.tags.MekUtTags;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtItemStackToItemStackRecipeBuilder;
 import takenokoshi.mekut.datagen.recipe.builder.MekUtRecipeBuilder;
 
@@ -298,26 +299,87 @@ class ProcessingRecipeProvider {
                 .build(recipeOutput, MekUt.rl("processing/diamond/solvent_recycle"));
 
         // Netherite
+        ChemicalDissolutionRecipeBuilder
+                .dissolution(
+                        IngredientCreatorAccess.item().from(Items.ANCIENT_DEBRIS, 1),
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.AQUA_REGIA, 1),
+                        MekUtChemicals.NETHERITE_SLURRY.asStack(1000L),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/netherite/slurry"));
+        ChemicalCrystallizerRecipeBuilder
+                .crystallizing(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.NETHERITE_SLURRY, 200L),
+                        MekUtItems.NETHERITE_CRYSTAL.asStack(1))
+                .build(recipeOutput, MekUt.rl("processing/netherite/crystal"));
         ItemStackChemicalToItemStackRecipeBuilder
                 .injecting(
-                        IngredientCreatorAccess.item().from(Items.ANCIENT_DEBRIS, 1),
-                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 2L),
-                        MekUtItems.NETHERITE_CRYSTAL.asStack(5),
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.CRYSTALS_NETHERITE, 1),
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.BORON, 1L),
+                        MekUtItems.NETHERITE_FRAGMENT.asStack(1),
                         true)
-                .build(recipeOutput, MekUt.rl("processing/netherite/ancient_debris_to_crystal"));
-        MekUtItemStackToItemStackRecipeBuilder
-                .mineralExtracting(
-                        IngredientCreatorAccess.item().from(MekUtItems.NETHERITE_CRYSTAL, 1),
+                .build(recipeOutput, MekUt.rl("processing/netherite/fragment"));
+        ItemStackChemicalToItemStackRecipeBuilder
+                .purifying(
+                        IngredientCreatorAccess.item().from(MekUtItems.NETHERITE_FRAGMENT, 1),
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.HELIUM, 1L),
+                        MekUtItems.NETHERITE_PELLET.asStack(1),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/netherite/pellet"));
+        ItemStackToItemStackRecipeBuilder
+                .crushing(
+                        IngredientCreatorAccess.item().from(MekUtItems.NETHERITE_PELLET, 1),
                         MekanismItems.DIRTY_NETHERITE_SCRAP.asStack(1))
-                .build(recipeOutput, MekUt.rl("processing/netherite/crystal_to_dirty_scrap"));
+                .build(recipeOutput, MekUt.rl("processing/netherite/dirty_scrap"));
 
         // Quartz
         MekUtRecipeBuilder
                 .hydraulicExtracting(
                         IngredientCreatorAccess.item().from(Tags.Items.ORES_QUARTZ, 1),
                         IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
-                        new ItemStack(Items.QUARTZ, 4),
+                        MekUtItems.QUARTZ_CLUSTER.asStack(1),
                         true)
-                .build(recipeOutput, MekUt.rl("processing/quartz/from_ore"));
+                .build(recipeOutput, MekUt.rl("processing/quartz/cluster"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(MekUtItems.QUARTZ_CLUSTER, 1),
+                        new ItemStack(Items.QUARTZ, 4))
+                .build(recipeOutput, MekUt.rl("processing/quartz/quartz"));
+        // Amethyst
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(Items.AMETHYST_CLUSTER, 1),
+                        new ItemStack(Items.AMETHYST_SHARD, 16))
+                .build(recipeOutput, MekUt.rl("processing/amethyst/shard"));
+        // Fluorite
+        MekUtRecipeBuilder
+                .hydraulicExtracting(
+                        IngredientCreatorAccess.item()
+                                .from(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/fluorite")), 1),
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
+                        MekanismItems.FLUORITE_GEM.asStack(12),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/fluorite/gem"));
+        // Emerald
+        MekUtRecipeBuilder
+                .hydraulicExtracting(
+                        IngredientCreatorAccess.item().from(Tags.Items.ORES_EMERALD, 1),
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
+                        new ItemStack(Items.EMERALD, 5),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/emerald/emerald"));
+        // Diamond
+        MekUtRecipeBuilder
+                .hydraulicExtracting(
+                        IngredientCreatorAccess.item().from(Tags.Items.ORES_DIAMOND, 1),
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 1),
+                        MekUtItems.RAW_DIAMOND.asStack(3),
+                        true)
+                .build(recipeOutput, MekUt.rl("processing/diamond/raw"));
+        // Lapis Lazuli
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(Tags.Items.ORES_LAPIS, 1),
+                        new ItemStack(Items.LAPIS_LAZULI, 24))
+                .build(recipeOutput, MekUt.rl("processing/lapis_lazuli/lapis_lazuli"));
     }
 }

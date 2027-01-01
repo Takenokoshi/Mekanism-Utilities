@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "count": 1,
+    "item": "mekut:netherite_pellet"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekanism:dirty_netherite_scrap"
+  }
+}

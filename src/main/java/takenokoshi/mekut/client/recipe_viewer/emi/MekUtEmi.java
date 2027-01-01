@@ -43,6 +43,10 @@ public class MekUtEmi implements EmiPlugin {
                 ItemStackToItemStackEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.NEUTRON_IRRADIATION,
                 NeutronIrradiationEmiRecipe::new);
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.QUANTUM_FORGING,
+                (category, holder) -> new CompositeInputToUniversalOutputEmiRecipe(category, holder, 5, 3));
+        MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.REFINING,
+                RefiningEmiRecipe::new);
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SCULK_EXTRACTING,
                 (category, holder) -> new ItemStackToChemicalEmiRecipe<>(category, holder, 100));
         MekanismEmi.addCategoryAndRecipes(registry, MekUtRVRecipeType.SHEARING,

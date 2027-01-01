@@ -72,9 +72,12 @@ public class MekUtItems {
 
     public static final ItemRegistryObject<Item> NONWOVEN_FABRIC = ITEMS.register("nonwoven_fabric");
 
+    public static final ItemRegistryObject<Item> SALTPETER = ITEMS.register("saltpeter");
     public static final ItemRegistryObject<Item> RAW_DIAMOND = ITEMS.register("raw_diamond");
-
+    public static final ItemRegistryObject<Item> QUARTZ_CLUSTER = ITEMS.register("quartz_cluster");
     public static final ItemRegistryObject<Item> NETHERITE_CRYSTAL = ITEMS.register("netherite_crystal");
+    public static final ItemRegistryObject<Item> NETHERITE_FRAGMENT = ITEMS.register("netherite_fragment");
+    public static final ItemRegistryObject<Item> NETHERITE_PELLET = ITEMS.register("netherite_pellet");
 
     public static final EnumMap<MekUtMetalType, ItemRegistryObject<Item>> METAL_CRYSTALS = new EnumMap<>(
             MekUtMetalType.class);

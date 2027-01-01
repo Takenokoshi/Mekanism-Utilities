@@ -44,13 +44,13 @@ class SynthesizingRecipeProvider {
         CompositeInputToUniversalOutputRecipeBuilder
                 .synthesizing(ItemStack.EMPTY, FluidStack.EMPTY, MekUtChemicals.PROPYLENE.asStack(200L))
                 .setCatalyst(IngredientCreatorAccess.item().from(Tags.Items.DUSTS_GLOWSTONE, 1))
-                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA,20))
+                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA, 20))
                 .setChemicalInput(IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.METHANOL, 1000L))
                 .build(recipeOutput, MekUt.rl("synthesizing/propylene"));
         CompositeInputToUniversalOutputRecipeBuilder
                 .synthesizing(ItemStack.EMPTY, FluidStack.EMPTY, MekUtChemicals.BENZENE.asStack(100L))
                 .setCatalyst(IngredientCreatorAccess.item().from(Tags.Items.INGOTS_IRON, 1))
-                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA,20))
+                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA, 20))
                 .setChemicalInput(IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.ACETYLENE, 300L))
                 .build(recipeOutput, MekUt.rl("synthesizing/benzene"));
     }

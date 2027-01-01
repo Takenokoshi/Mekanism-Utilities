@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mekut:aqua_regia",
+    {
+      "id": "mekanismelements:aqua_regia",
+      "required": false
+    }
+  ]
+}

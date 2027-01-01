@@ -1,0 +1,107 @@
+{
+  "parent": "block/block",
+  "children": {
+    "crushing_factory": {
+      "parent": "mekanism:block/factory/crushing/base"
+    },
+    "enriching_factory": {
+      "parent": "mekanism:block/factory/enriching/base",
+      "transform": {
+        "translation": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "injecting_factory": {
+      "parent": "mekanism:block/factory/injecting/base",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "led0": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "led1": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer",
+      "transform": {
+        "translation": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "led2": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer"
+    },
+    "led3": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer",
+      "transform": {
+        "translation": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "led4": {
+      "parent": "mekut:block/factory/led/ultimate_multilayer",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "purifying_factory": {
+      "parent": "mekanism:block/factory/purifying/base",
+      "transform": {
+        "translation": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "smelting_factory": {
+      "parent": "mekanism:block/factory/smelting/base",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "item_render_order": [
+    "injecting_factory",
+    "purifying_factory",
+    "crushing_factory",
+    "enriching_factory",
+    "smelting_factory",
+    "led0",
+    "led1",
+    "led2",
+    "led3",
+    "led4"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  }
+}

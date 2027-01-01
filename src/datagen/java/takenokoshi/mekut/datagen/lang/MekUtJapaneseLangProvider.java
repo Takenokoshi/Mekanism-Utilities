@@ -127,8 +127,12 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addItem(MekUtItems.CALCIUM_CARBIDE_DUST, "カルシウムカーバイドの粉");
         addItem(MekUtItems.CALCIUM_HYDROXIDE_DUST, "水酸化カルシウムの粉");
         addItem(MekUtItems.NONWOVEN_FABRIC, "不織布");
+        addItem(MekUtItems.SALTPETER, "硝石");
         addItem(MekUtItems.RAW_DIAMOND, "ダイヤモンドの原石");
+        addItem(MekUtItems.QUARTZ_CLUSTER, "クォーツの塊");
         addItem(MekUtItems.NETHERITE_CRYSTAL, "ネザライトの結晶");
+        addItem(MekUtItems.NETHERITE_FRAGMENT, "ネザライトの小片");
+        addItem(MekUtItems.NETHERITE_PELLET, "ネザライトペレット");
         addProcessingMaterials();
 
         addChemical(MekUtChemicals.GLOWSTONE, "グロウストーン");
@@ -136,16 +140,20 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addChemical(MekUtChemicals.SCULK, "スカルク");
         addChemical(MekUtChemicals.GLOWSTONE_SOLVENT, "グロウストーン溶媒");
         addChemical(MekUtChemicals.SPENT_GLOWSTONE_SOLVENT, "使用済グロウストーン溶媒");
+        addChemical(MekUtChemicals.DECAYED_NUCLEAR_WASTE, "減衰済核廃棄物");
         addChemical(MekUtChemicals.RARE_EARTHS, "レアアース");
         addChemical(MekUtChemicals.DEPLETED_URANIUM, "劣化ウラン");
         addChemical(MekUtChemicals.THORIUM, "トリウム");
-        addChemical(MekUtChemicals.RADIUM, "ラジウム");
         addChemical(MekUtChemicals.URANIUM_233, "ウラン233");
+        addChemical(MekUtChemicals.RADIUM_226, "ラジウム226");
+        addChemical(MekUtChemicals.LEAD_210, "鉛210");
         addChemical(MekUtChemicals.BORON, "ホウ素");
         addChemical(MekUtChemicals.BERYLLIUM, "ベリリウム");
         addChemical(MekUtChemicals.HELIUM, "ヘリウム");
         addChemical(MekUtChemicals.HELIUM_3, "ヘリウム3");
         addChemical(MekUtChemicals.SODIUM_HYDROXIDE, "水酸化ナトリウム");
+        addChemical(MekUtChemicals.NITRIC_ACID, "硝酸");
+        addChemical(MekUtChemicals.AQUA_REGIA, "王水");
 
         addChemical(MekUtChemicals.ACETYLENE, "アセチレン");
         addChemical(MekUtChemicals.BENZENE, "ベンゼン");
@@ -163,6 +171,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addChemical(MekUtChemicals.HYDROGEN_CHLORIDE_OXIGEN_MIXED_GAS, "塩化水素・酸素混合ガス");
         addChemical(MekUtChemicals.CARBON_MONOXIDE, "一酸化炭素");
         addChemical(MekUtChemicals.METHANOL, "メタノール");
+        addChemical(MekUtChemicals.NETHERITE_SLURRY, "ネザライトの懸濁液");
 
         final Map<DyeColor, String> colorNames = new EnumMap<>(DyeColor.class);
         colorNames.put(DyeColor.WHITE, "白色");
@@ -232,7 +241,7 @@ public class MekUtJapaneseLangProvider extends LanguageProvider {
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "搬入・搬出(1)");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "搬入・搬出(2)");
         addLang(MekUtLang.UPGRADE_PRECISION, "精密");
-        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "精密アップグレードの説明");
+        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "化学物質の消費量を一定にします。");
     }
 
     protected void addMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String translation) {

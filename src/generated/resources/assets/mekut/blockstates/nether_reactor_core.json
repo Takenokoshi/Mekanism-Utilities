@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mekut:block/misc/nether_reactor_core"
+    }
+  }
+}

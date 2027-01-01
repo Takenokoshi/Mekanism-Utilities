@@ -1,0 +1,59 @@
+{
+  "parent": "block/block",
+  "children": {
+    "crusher": {
+      "parent": "mekanism:block/crusher"
+    },
+    "energized_smelter": {
+      "parent": "mekanism:block/energized_smelter",
+      "transform": {
+        "translation": [
+          -2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "enrichment_chamber": {
+      "parent": "mekanism:block/enrichment_chamber",
+      "transform": {
+        "translation": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "injection_chamber": {
+      "parent": "mekanism:block/chemical_injection_chamber",
+      "transform": {
+        "translation": [
+          2.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "purification_chamber": {
+      "parent": "mekanism:block/purification_chamber",
+      "transform": {
+        "translation": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "item_render_order": [
+    "injection_chamber",
+    "purification_chamber",
+    "crusher",
+    "enrichment_chamber",
+    "energized_smelter"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  }
+}

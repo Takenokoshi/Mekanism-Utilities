@@ -263,5 +263,24 @@ class CraftingRecipeProvider {
                 .pattern(" C ")
                 .unlockedBy("unlock", has.apply(MekUtBlocks.OBSIDIAN_CASING))
                 .save(recipeOutput, MekUt.rl("crafting/beam_interface"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtBlocks.QUANTUM_PORT)
+                .define('C', MekUtBlocks.QUANTUM_CASING)
+                .define('D', MekUtItems.MULTILAYER_CONTROL_CIRCUIT)
+                .pattern(" C ")
+                .pattern("CDC")
+                .pattern(" C ")
+                .unlockedBy("unlock", has.apply(MekUtBlocks.QUANTUM_CASING))
+                .save(recipeOutput, MekUt.rl("crafting/qfr_port"));
+        ShapedRecipeBuilder
+                .shaped(RecipeCategory.REDSTONE, MekUtItems.PRECISION_UPGRADE)
+                .define('A', MekanismTags.Items.ALLOYS_INFUSED)
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('C', MekUtItems.PRECISION_CONTROL_CIRCUIT)
+                .pattern(" G ")
+                .pattern("ACA")
+                .pattern(" G ")
+                .unlockedBy("unlock", has.apply(MekUtItems.PRECISION_CONTROL_CIRCUIT))
+                .save(recipeOutput, MekUt.rl("crafting/precision_upgrade"));
     }
 }

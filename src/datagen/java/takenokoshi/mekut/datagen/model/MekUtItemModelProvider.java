@@ -46,8 +46,13 @@ public class MekUtItemModelProvider extends ItemModelProvider {
                 MekUtItems.CALCIUM_CARBIDE_DUST,
                 MekUtItems.CALCIUM_HYDROXIDE_DUST,
                 MekUtItems.NONWOVEN_FABRIC,
+                MekUtItems.SALTPETER,
                 MekUtItems.RAW_DIAMOND,
+                MekUtItems.QUARTZ_CLUSTER,
                 MekUtItems.NETHERITE_CRYSTAL,
+                MekUtItems.NETHERITE_FRAGMENT,
+                MekUtItems.NETHERITE_PELLET,
+                MekUtItems.PRECISION_UPGRADE,
         }).forEach(this::basicItem);
 
         MekUtItems.METAL_CRYSTALS.forEach((type, item) -> {

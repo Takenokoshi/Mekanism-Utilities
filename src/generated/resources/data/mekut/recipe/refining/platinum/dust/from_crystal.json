@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/platinum"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:dusts"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:crystals/platinum"
+  },
+  "output": {
+    "count": 1,
+    "tag": "c:dusts/platinum"
+  },
+  "second_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:oxygen"
+  }
+}

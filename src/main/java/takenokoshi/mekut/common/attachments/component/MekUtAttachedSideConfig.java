@@ -14,6 +14,7 @@ public class MekUtAttachedSideConfig {
     public static final AttachedSideConfig COMPOSITE_INPUT_TO_UNIVERSAL_OUTPUT_MACHINE = createCompositeInputToUniversalOutputMachine();
     public static final AttachedSideConfig SUBMATERIAL_CONVERTER = createSubMaterialConverter();
     public static final AttachedSideConfig PROTON_BEAM_GENERATOR = createProtonBeamGenerator();
+    public static final AttachedSideConfig REFINER = createRefiner();
     public static final AttachedSideConfig SPALLATION_MACHINE = createSpallationMachine();
     public static final AttachedSideConfig RATIO_DESTRIBUTION_DEVICE = createRatioDistributionDevice();
 
@@ -31,7 +32,7 @@ public class MekUtAttachedSideConfig {
         configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.EXTRA_MACHINE);
         configInfo.put(TransmissionType.FLUID, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
         configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
-        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.OUT_EJECT);
+        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         return new AttachedSideConfig(configInfo);
     }
 
@@ -45,6 +46,22 @@ public class MekUtAttachedSideConfig {
     private static AttachedSideConfig createProtonBeamGenerator() {
         Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
         configInfo.put(TransmissionType.CHEMICAL, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
+        return new AttachedSideConfig(configInfo);
+    }
+
+    private static AttachedSideConfig createRefiner() {
+        Map<TransmissionType, LightConfigInfo> configInfo = new EnumMap<>(TransmissionType.class);
+        configInfo.put(TransmissionType.ITEM, AttachedSideConfig.LightConfigInfo.EXTRA_MACHINE);
+        Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
+        for (RelativeSide side : RelativeSide.values()) {
+            if (side == RelativeSide.BOTTOM) {
+                sideConfig.put(side, DataType.INPUT_2);
+            } else {
+                sideConfig.put(side, DataType.INPUT_1);
+            }
+        }
+        configInfo.put(TransmissionType.CHEMICAL, new LightConfigInfo(sideConfig, false));
         configInfo.put(TransmissionType.ENERGY, AttachedSideConfig.LightConfigInfo.INPUT_ONLY);
         return new AttachedSideConfig(configInfo);
     }

@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/platinum"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/platinum"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:ingots"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ores/platinum"
+  },
+  "output": {
+    "count": 4,
+    "tag": "c:ingots/platinum"
+  },
+  "second_chemical_input": {
+    "amount": 80,
+    "chemical": "mekanism:oxygen"
+  }
+}

@@ -3,6 +3,7 @@ package takenokoshi.mekut.common.block;
 import java.util.ArrayList;
 import java.util.List;
 
+import mekanism.common.content.blocktype.BlockShapes;
 import mekanism.common.util.EnumUtils;
 import mekanism.common.util.VoxelShapeUtils;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,9 @@ public final class MekUtBlockShapes {
 
     public static final VoxelShape[] SPALLATION_MACHINE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
     public static final VoxelShape[] PROTON_ACCLERATOR = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    public static final VoxelShape[] QUANTUM_FORGING_REACTOR = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    public static final VoxelShape[] REFINER = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    public static final VoxelShape[] REFINING_FACTORY = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
     static {
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
                 new VoxelShape[] {
@@ -41,5 +45,16 @@ public final class MekUtBlockShapes {
         }
 
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(protonAcceleratorShape), PROTON_ACCLERATOR);
+
+        VoxelShapeUtils.setShape(box(-32, 0, -16, 48, 48, 32), QUANTUM_FORGING_REACTOR);
+        VoxelShapeUtils.setShape(box(-32, 0, 0, 48, 16, 16), REFINER);
+
+        VoxelShapeUtils.setShape(VoxelShapeUtils.combine(new VoxelShape[] {
+                BlockShapes.INJECTING_FACTORY[0].move(2, 0, 0),
+                BlockShapes.PURIFYING_FACTORY[0].move(1, 0, 0),
+                BlockShapes.CRUSHING_FACTORY[0],
+                BlockShapes.ENRICHING_FACTORY[0].move(-1, 0, 0),
+                BlockShapes.SMELTING_FACTORY[0].move(-2, 0, 0),
+        }), REFINING_FACTORY);
     }
 }

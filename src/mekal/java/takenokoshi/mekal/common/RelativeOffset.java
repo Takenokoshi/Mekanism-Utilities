@@ -57,4 +57,6 @@ public record RelativeOffset(int front, int right, int above) {
                 + direction.getStepY() * y
                 + direction.getStepZ() * z;
     }
+
+    public static final RelativeOffset ZERO = new RelativeOffset(0, 0, 0);
 }

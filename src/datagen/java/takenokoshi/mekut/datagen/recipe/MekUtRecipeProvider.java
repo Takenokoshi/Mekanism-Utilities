@@ -3,6 +3,7 @@ package takenokoshi.mekut.datagen.recipe;
 import java.util.concurrent.CompletableFuture;
 
 import mekanism.api.datagen.recipe.builder.ChemicalCrystallizerRecipeBuilder;
+import mekanism.api.datagen.recipe.builder.ChemicalDissolutionRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ChemicalToChemicalRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ItemStackChemicalToItemStackRecipeBuilder;
 import mekanism.api.datagen.recipe.builder.ItemStackToItemStackRecipeBuilder;
@@ -45,6 +46,8 @@ public class MekUtRecipeProvider extends RecipeProvider {
         MobItemRecipeProvider.buildRecipes(recipeOutput);
         NeutronIrradiationRecipeProvider.buildRecipes(recipeOutput);
         ProcessingRecipeProvider.buildRecipes(recipeOutput);
+        QuantumForgingRecipeProvider.buildRecipes(recipeOutput);
+        RefiningRecipeProvider.buildRecipes(recipeOutput);
         SpallationRecipeProvider.buildRecipes(recipeOutput);
         SqueezingRecipeProvider.buildRecipes(recipeOutput);
         SynthesizingRecipeProvider.buildRecipes(recipeOutput);
@@ -74,6 +77,11 @@ public class MekUtRecipeProvider extends RecipeProvider {
                         IngredientCreatorAccess.item().from(Items.SLIME_BLOCK, 16),
                         MekUtItems.BORAX.asStack(1))
                 .build(recipeOutput, MekUt.rl("mineral_extracting/borax"));
+        MekUtItemStackToItemStackRecipeBuilder
+                .mineralExtracting(
+                        IngredientCreatorAccess.item().from(Tags.Items.SANDS, 1),
+                        MekUtItems.SALTPETER.asStack(1))
+                .build(recipeOutput, MekUt.rl("mineral_extracting/saltpeter"));
         ChemicalToChemicalRecipeBuilder
                 .activating(
                         IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.THORIUM, 10L),
@@ -129,6 +137,18 @@ public class MekUtRecipeProvider extends RecipeProvider {
                         100,
                         MekUtChemicals.POLYVINYL_CHLORIDE.asStack(1000L))
                 .build(recipeOutput, MekUt.rl("pressurized_reaction/polyvinyl_chloride"));
+        ChemicalCrystallizerRecipeBuilder
+                .crystallizing(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.RARE_EARTHS, 100L),
+                        MekUtItems.RARE_EARTH_DUST.asStack(1))
+                .build(recipeOutput, MekUt.rl("crystallizing/rare_earth_dust"));
+        ChemicalDissolutionRecipeBuilder
+                .dissolution(
+                        IngredientCreatorAccess.item().from(MekUtTags.Items.GEMS_SALTPETER, 1),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.SULFURIC_ACID, 1L),
+                        MekUtChemicals.NITRIC_ACID.asStack(100L),
+                        true)
+                .build(recipeOutput, MekUt.rl("dissolution/nitric_acid"));
 
     }
 

@@ -1,0 +1,13 @@
+{
+  "type": "mekut:quantum_forging",
+  "chemical_input": {
+    "amount": 200000,
+    "chemical": "mekut:lead-210"
+  },
+  "chemical_output": {
+    "amount": 200000,
+    "id": "mekanism:polonium"
+  },
+  "energy_required": 1000000000,
+  "item_input": []
+}

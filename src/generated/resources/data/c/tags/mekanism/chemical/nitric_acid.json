@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mekut:nitric_acid",
+    {
+      "id": "mekanismelements:nitric_acid",
+      "required": false
+    }
+  ]
+}

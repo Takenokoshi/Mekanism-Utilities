@@ -1,0 +1,16 @@
+{
+  "type": "mekut:quantum_forging",
+  "catalyst": {
+    "count": 64,
+    "item": "mekanism:teleportation_core"
+  },
+  "chemical_input": {
+    "amount": 200000,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "chemical_output": {
+    "amount": 200000,
+    "id": "mekut:decayed_nuclear_waste"
+  },
+  "item_input": []
+}

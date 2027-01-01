@@ -12,6 +12,7 @@ import takenokoshi.mekal.api.recipes.ItemStackToDoubleItemStackRecipe;
 import takenokoshi.mekut.api.recipes.CompositeInputToItemStackRecipe;
 import takenokoshi.mekut.api.recipes.CompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
+import takenokoshi.mekut.api.recipes.RefiningRecipe;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.recipe.MekUtRecipeType;
 import takenokoshi.mekut.common.registries.MekUtFactoryType;
@@ -81,6 +82,17 @@ public class MekUtRVRecipeType {
             MekUtRecipeType.NEUTRON_IRRADIATION, NeutronIrradiationRecipe.class,
             -4, -13, 168, 60,
             MekUtMachines.NEUTRON_IRRADIATOR);
+
+    public static final RVRecipeTypeWrapper<?, CompositeInputToUniversalOutputRecipe, ?> QUANTUM_FORGING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.QUANTUM_FORGING, CompositeInputToUniversalOutputRecipe.class,
+            -4, -13, 252, 62,
+            MekUtMachines.QUANTUM_FORGING_REACTOR);
+
+    public static final RVRecipeTypeWrapper<?, RefiningRecipe, ?> REFINING = new RVRecipeTypeWrapper<>(
+            MekUtRecipeType.REFINING, RefiningRecipe.class,
+            -5, -16, 166, 54,
+            MekUtMachines.REFINER,
+            MekUtMachines.FACTORIES.getItemArray(MekUtFactoryType.REFINING));
 
     public static final RVRecipeTypeWrapper<?, ItemStackToChemicalRecipe, ?> SCULK_EXTRACTING = new RVRecipeTypeWrapper<>(
             MekUtRecipeType.SCULK_EXTRACTING, ItemStackToChemicalRecipe.class,

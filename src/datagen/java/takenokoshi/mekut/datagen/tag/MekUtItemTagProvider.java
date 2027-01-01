@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtItems;
@@ -38,6 +39,9 @@ public class MekUtItemTagProvider extends ItemTagsProvider {
             tag(metalType.clumpTag).add(MekUtItems.METAL_CLUMPS.get(metalType).value());
             tag(metalType.dirtyDustTag).add(MekUtItems.METAL_DIRTY_DUSTS.get(metalType).value());
         }
+        tag(MekUtTags.Items.GEMS_SALTPETER).add(MekUtItems.SALTPETER.value());
+        tag(MekUtTags.Items.CRYSTALS_NETHERITE).add(MekUtItems.NETHERITE_CRYSTAL.value());
+        tag(Tags.Items.GEMS).add(MekUtItems.SALTPETER.value());
         tag(MekUtTags.Items.COWS).add(new Item[] {
                 MekUtItems.COW.value(),
                 MekUtItems.MOOSHROOM.value(),
@@ -113,7 +117,8 @@ public class MekUtItemTagProvider extends ItemTagsProvider {
         tag(MekanismTags.Items.SHARDS)
                 .add(MekUtItems.METAL_SHARDS.values().stream().map(Holder::value).toArray(Item[]::new));
         tag(MekanismTags.Items.CRYSTALS)
-                .add(MekUtItems.METAL_CRYSTALS.values().stream().map(Holder::value).toArray(Item[]::new));
+                .add(MekUtItems.METAL_CRYSTALS.values().stream().map(Holder::value).toArray(Item[]::new))
+                .add(MekUtItems.NETHERITE_CRYSTAL.value());
     }
 
 }

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/zinc"
+      }
+    }
+  ],
+  "type": "mekut:refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "mekanism:clumps"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 3,
+    "tag": "c:raw_materials/zinc"
+  },
+  "output": {
+    "count": 8,
+    "id": "mekut:zinc_clump"
+  },
+  "second_chemical_input": {
+    "amount": 160,
+    "chemical": "mekanism:oxygen"
+  }
+}

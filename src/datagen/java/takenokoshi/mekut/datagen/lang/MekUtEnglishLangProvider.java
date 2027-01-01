@@ -31,16 +31,20 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 MekUtChemicals.SCULK,
                 MekUtChemicals.GLOWSTONE_SOLVENT,
                 MekUtChemicals.SPENT_GLOWSTONE_SOLVENT,
+                MekUtChemicals.DECAYED_NUCLEAR_WASTE,
                 MekUtChemicals.RARE_EARTHS,
                 MekUtChemicals.DEPLETED_URANIUM,
                 MekUtChemicals.THORIUM,
-                MekUtChemicals.RADIUM,
                 MekUtChemicals.URANIUM_233,
+                MekUtChemicals.RADIUM_226,
+                MekUtChemicals.LEAD_210,
                 MekUtChemicals.BORON,
                 MekUtChemicals.BERYLLIUM,
                 MekUtChemicals.HELIUM,
                 MekUtChemicals.HELIUM_3,
                 MekUtChemicals.SODIUM_HYDROXIDE,
+                MekUtChemicals.NITRIC_ACID,
+                MekUtChemicals.AQUA_REGIA,
                 MekUtChemicals.ACETYLENE,
                 MekUtChemicals.BENZENE,
                 MekUtChemicals.CYCLOHEXANE,
@@ -55,6 +59,7 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
                 MekUtChemicals.POLYPROPYLENE,
                 MekUtChemicals.CARBON_MONOXIDE,
                 MekUtChemicals.METHANOL,
+                MekUtChemicals.NETHERITE_SLURRY,
         }).forEach(this::addChemical);
 
         MekUtChemicals.METAL_DIRTY_SLURRIES.values().forEach(this::addChemical);
@@ -118,7 +123,7 @@ public class MekUtEnglishLangProvider extends EnglishProvider {
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT1, "Input・Output(1)");
         addLang(MekUtLang.SIDE_DATA_INPUT_OUTPUT2, "Input・Output(2)");
         addLang(MekUtLang.UPGRADE_PRECISION, "Precision");
-        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "Precision Upgrade Description");
+        addLang(MekUtLang.UPGRADE_PRECISION_DESCRIPTION, "Stabilizing the consumption of chemical.");
     }
 
 }

@@ -7,6 +7,7 @@ import mekanism.common.tags.MekanismTags;
 import net.minecraft.data.recipes.RecipeOutput;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.registries.MekUtChemicals;
+import takenokoshi.mekut.common.tags.MekUtTags;
 
 class ChemicalInfusingRecipeProvider {
     static void buildRecipes(RecipeOutput recipeOutput) {
@@ -19,9 +20,9 @@ class ChemicalInfusingRecipeProvider {
         ChemicalChemicalToChemicalRecipeBuilder
                 .chemicalInfusing(
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ETHENE, 1L),
-                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 1L),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.CHLORINE, 1L),
                         MekUtChemicals.I_II_DICHLOROETHANE.asStack(1L))
-                .build(recipeOutput, MekUt.rl("chemical_infusing/1.2-dichloroethane/from_hydrogen_chloride"));
+                .build(recipeOutput, MekUt.rl("chemical_infusing/1.2-dichloroethane/from_chlorine"));
         ChemicalChemicalToChemicalRecipeBuilder
                 .chemicalInfusing(
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.ETHENE, 2L),
@@ -72,5 +73,17 @@ class ChemicalInfusingRecipeProvider {
                         IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.ADIPIC_ACID, 1L),
                         MekUtChemicals.POLYAMIDE_FIBER.asStack(1L))
                 .build(recipeOutput, MekUt.rl("chemical_infusing/polyamide_fiber"));
+        ChemicalChemicalToChemicalRecipeBuilder
+                .chemicalInfusing(
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.NITRIC_ACID, 1L),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.HYDROGEN_CHLORIDE, 3L),
+                        MekUtChemicals.AQUA_REGIA.asStack(1L))
+                .build(recipeOutput, MekUt.rl("chemical_infusing/aqua_regia"));
+        ChemicalChemicalToChemicalRecipeBuilder
+                .chemicalInfusing(
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.KA_OIL, 1L),
+                        IngredientCreatorAccess.chemicalStack().from(MekUtTags.Chemicals.NITRIC_ACID, 1L),
+                        MekUtChemicals.ADIPIC_ACID.asStack(1L))
+                .build(recipeOutput, MekUt.rl("chemical_infusing/adipic_acid"));
     }
 }

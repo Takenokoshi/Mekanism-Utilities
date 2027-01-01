@@ -1,0 +1,25 @@
+{
+  "type": "mekut:quantum_forging",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:slime_balls"
+  },
+  "chemical_input": {
+    "amount": 100,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "fluid_output": {
+    "amount": 40000,
+    "id": "minecraft:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekut:nether_reactor_core"
+    }
+  ],
+  "item_output": {
+    "count": 64,
+    "id": "minecraft:magma_cream"
+  }
+}

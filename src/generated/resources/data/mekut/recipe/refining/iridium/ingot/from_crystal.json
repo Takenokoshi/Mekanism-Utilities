@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/iridium"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:ingots"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:crystals/iridium"
+  },
+  "output": {
+    "count": 1,
+    "tag": "c:ingots/iridium"
+  },
+  "second_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:oxygen"
+  }
+}

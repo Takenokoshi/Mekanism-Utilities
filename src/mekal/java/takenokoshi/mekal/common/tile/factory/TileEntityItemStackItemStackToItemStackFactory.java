@@ -184,7 +184,7 @@ public abstract class TileEntityItemStackItemStackToItemStackFactory
     @Override
     public void onCachedRecipeChanged(@Nullable CachedRecipe<ItemStackItemStackToItemStackRecipe> cachedRecipe,
             int cacheIndex) {
-
+        super.onCachedRecipeChanged(cachedRecipe, cacheIndex);
         if (cachedRecipe == null) {
             this.inputRequiredPerRecipe[cacheIndex] = 0;
         } else {

@@ -22,13 +22,15 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> SPENT_GLOWSTONE_SOLVENT = CHEMICALS.register("spent_glowstone_solvent",
             0xCF8C2E);
 
+    public static final DeferredChemical<?> DECAYED_NUCLEAR_WASTE = CHEMICALS.registerInfuse("decayed_nuclear_waste", 0x262015);
     public static final DeferredChemical<?> RARE_EARTHS = CHEMICALS.registerInfuse("rare_earth", 0xD69090);
     public static final DeferredChemical<?> DEPLETED_URANIUM = CHEMICALS.register("depleted_uranium", 0x526631);
     public static final DeferredChemical<?> THORIUM = CHEMICALS.register("thorium", 0xA6A66B);
     public static final DeferredChemical<?> URANIUM_233 = CHEMICALS.register("uranium-233", 0x70D66B);
-    public static final DeferredChemical<?> RADIUM = CHEMICALS.register("radium", 0x8ADDE0);
+    public static final DeferredChemical<?> RADIUM_226 = CHEMICALS.register("radium-226", 0x8ADDE0);
+    public static final DeferredChemical<?> LEAD_210 = CHEMICALS.register("lead-210", 0x62615B);
     public static final DeferredChemical<?> BORON = CHEMICALS.register("boron", 0x555555);
-    // Color value of beryllium & helium is same as Mekanism: Elements' same name
+    // Color value of beryllium , helium, nitric acid, & aqua regia is same as Mekanism: Elements' same name
     // chemical.
     // Mekanism: Elements Licensed under the MIT License.
     // https://github.com/fixdol/Mekanism-Elements/blob/Neo/1.21.1/LICENSE.txt
@@ -38,6 +40,8 @@ public class MekUtChemicals {
     public static final DeferredChemical<?> HELIUM_3 = CHEMICALS.register("helium-3", 0xF0F0F0);
 
     public static final DeferredChemical<?> SODIUM_HYDROXIDE = CHEMICALS.register("sodium_hydroxide", 0xDCE5E9);
+    public static final DeferredChemical<?> NITRIC_ACID = CHEMICALS.register("nitric_acid", 0xB5BCFF);
+    public static final DeferredChemical<?> AQUA_REGIA = CHEMICALS.register("aqua_regia", 0xF3DC44);
 
     public static final DeferredChemical<?> ACETYLENE = CHEMICALS.register("acetylene", 0xD6C9B8);
     public static final DeferredChemical<?> BENZENE = CHEMICALS.register("benzene", 0xB8C7D8);
@@ -58,6 +62,9 @@ public class MekUtChemicals {
             .register("hydrogen_chloride-oxygen_mixed_gas", 0xB8B6C8);
     public static final DeferredChemical<?> CARBON_MONOXIDE = CHEMICALS.register("carbon_monoxide", 0x6E7278);
     public static final DeferredChemical<?> METHANOL = CHEMICALS.register("methanol", 0xAFC8D8);
+
+    
+    public static final DeferredChemical<?> NETHERITE_SLURRY = CHEMICALS.register("netherite_slurry", 0xAFC8D8);
 
     // SlurryRegistryObject を使わない理由は、命名規則の都合
     public static final EnumMap<MekUtMetalType, DeferredChemical<Chemical>> METAL_DIRTY_SLURRIES = new EnumMap<>(

@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:dissolution",
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekanism:sulfuric_acid"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:gems/saltpeter"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekut:nitric_acid"
+  },
+  "per_tick_usage": true
+}

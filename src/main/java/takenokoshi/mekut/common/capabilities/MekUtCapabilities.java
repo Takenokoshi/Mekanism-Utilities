@@ -2,6 +2,7 @@ package takenokoshi.mekut.common.capabilities;
 
 import org.jetbrains.annotations.Nullable;
 
+import mekanism.common.capabilities.Capabilities;
 import mekanism.common.tile.TileEntityBoundingBlock;
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -19,5 +20,6 @@ public class MekUtCapabilities {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         TileEntityBoundingBlock.proxyCapability(event, BEAM_RECEPTOR);
+        TileEntityBoundingBlock.proxyCapability(event, Capabilities.LASER_RECEPTOR);
     }
 }

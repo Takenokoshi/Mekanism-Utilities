@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:chemical_infusing",
+  "left_input": {
+    "amount": 1,
+    "chemical": "mekut:ka_oil"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekut:adipic_acid"
+  },
+  "right_input": {
+    "amount": 1,
+    "tag": "c:nitric_acid"
+  }
+}

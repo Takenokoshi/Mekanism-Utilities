@@ -168,5 +168,12 @@ class ChemicalExtractingRecipeProvider {
                         MekUtChemicals.CHLOROETHYLENE.asStack(100L),
                         MekanismChemicals.HYDROGEN_CHLORIDE.asStack(100L))
                 .build(recipeOutput, MekUt.rl("chemical_extracting/chloroethylene"));
+        MekUtRecipeBuilder
+                .chemicalExtracting(
+                        IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 40),
+                        IngredientCreatorAccess.chemicalStack().fromHolder(MekUtChemicals.DECAYED_NUCLEAR_WASTE, 200L),
+                        MekUtChemicals.RARE_EARTHS.asStack(200L),
+                        MekanismChemicals.TIN.asStack(200L))
+                .build(recipeOutput, MekUt.rl("chemical_extracting/rare_earths"));
     }
 }

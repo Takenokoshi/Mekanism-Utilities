@@ -33,9 +33,11 @@ import takenokoshi.mekut.api.recipes.CompositeInputToItemStackRecipe;
 import takenokoshi.mekut.api.recipes.CompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.MekUtRecipeTypes;
 import takenokoshi.mekut.api.recipes.NeutronIrradiationRecipe;
+import takenokoshi.mekut.api.recipes.RefiningRecipe;
 import takenokoshi.mekut.api.recipes.SpallationRecipe;
 import takenokoshi.mekut.common.MekUt;
 import takenokoshi.mekut.common.recipe.lookup.cache.CompositeInputRecipeCache;
+import takenokoshi.mekut.common.recipe.lookup.cache.RefiningRecipeCache;
 
 public class MekUtRecipeType {
 
@@ -88,6 +90,10 @@ public class MekUtRecipeType {
     public static final RecipeTypeRegistryObject<RecipeInput, CompositeInputToUniversalOutputRecipe, CompositeInputRecipeCache<CompositeInputToUniversalOutputRecipe>> QUANTUM_FORGING = registerExtension(
             MekUtRecipeTypes.NAME_QUANTUM_FORGING,
             QuantumForgeingRecipeType::new);
+
+    public static final RecipeTypeRegistryObject<RecipeInput, RefiningRecipe, RefiningRecipeCache> REFINING = register(
+            MekUtRecipeTypes.NAME_REFINING,
+            RefiningRecipeCache::new);
 
     public static final RecipeTypeRegistryObject<SingleRecipeInput, ItemStackToChemicalRecipe, SingleItem<ItemStackToChemicalRecipe>> SCULK_EXTRACTING = register(
             MekUtRecipeTypes.NAME_SCULK_EXTRACTING,

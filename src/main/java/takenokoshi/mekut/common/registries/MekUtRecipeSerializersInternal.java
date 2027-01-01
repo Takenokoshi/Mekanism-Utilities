@@ -54,6 +54,8 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.QUANTUM_FORGING = RECIPE_SERIALIZERS.register(
                 "quantum_forging",
                 () -> MekUtRecipeSerializer.compositeToUniversal(BasicQuantumForgingRecipe::new, 9));
+        MekUtRecipeSerializers.REFINING = RECIPE_SERIALIZERS.register(
+                "refining", MekUtRecipeSerializer::basicRefining);
         MekUtRecipeSerializers.SCULK_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "sculk_extracting", () -> MekanismRecipeSerializer.itemToChemical(BasicSculkExtractingRecipe::new,
                         ChemicalStack.MAP_CODEC, ChemicalStack.STREAM_CODEC));
@@ -75,6 +77,9 @@ public class MekUtRecipeSerializersInternal {
         MekUtRecipeSerializers.ADVANCED_MINERAL_EXTRACTING = RECIPE_SERIALIZERS.register(
                 "advanced_mineral_extracting",
                 () -> MekALRecipeSerializer.itemToItemIngredient(AdvancedMineralExtractingRecipe::new));
+        MekUtRecipeSerializers.ADVANCED_REFINING = RECIPE_SERIALIZERS.register(
+                "advanced_refining",
+                MekUtRecipeSerializer::advancedRefining);
     }
 
 }

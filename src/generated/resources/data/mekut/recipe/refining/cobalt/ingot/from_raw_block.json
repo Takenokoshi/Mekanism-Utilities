@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/cobalt"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/raw_cobalt"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:ingots"
+  },
+  "first_chemical_input": {
+    "amount": 40,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:storage_blocks/raw_cobalt"
+  },
+  "output": {
+    "count": 24,
+    "tag": "c:ingots/cobalt"
+  },
+  "second_chemical_input": {
+    "amount": 480,
+    "chemical": "mekanism:oxygen"
+  }
+}

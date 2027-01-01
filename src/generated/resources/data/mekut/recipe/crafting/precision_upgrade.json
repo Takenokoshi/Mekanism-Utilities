@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/infused"
+    },
+    "C": {
+      "item": "mekut:precision_control_circuit"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "pattern": [
+    " G ",
+    "ACA",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekut:precision_upgrade"
+  }
+}

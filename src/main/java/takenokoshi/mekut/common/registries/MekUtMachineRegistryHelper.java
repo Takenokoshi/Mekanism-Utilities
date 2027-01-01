@@ -11,10 +11,14 @@ import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.SingleInputRecipeCache;
 import mekanism.common.registration.impl.ItemRegistryObject;
 import takenokoshi.mekut.common.tile.beam.TileEntityProtonAccelerator;
+import takenokoshi.mekut.common.tile.factory.TileEntityRefiningFactory;
 import takenokoshi.mekut.common.tile.machine.TileEntityFabricationMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntityNeutronIrradiator;
+import takenokoshi.mekut.common.tile.machine.TileEntityQFR;
+import takenokoshi.mekut.common.tile.machine.TileEntityRefiner;
 import takenokoshi.mekut.common.tile.machine.TileEntitySpallationMachine;
 import takenokoshi.mekut.common.tile.machine.TileEntitySubMaterialConverter;
+import takenokoshi.mekut.common.tile.machine.TileEntitySynthesizingChamber;
 import takenokoshi.mekut.common.tile.misc.TileEntityRatioDistributionDevice;
 
 class MekUtMachineRegistryHelper {
@@ -55,6 +59,50 @@ class MekUtMachineRegistryHelper {
                         .build());
     }
 
+    static void forQFRItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityQFR, Machine<TileEntityQFR>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(17)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
+                        .addBasic(1_000_000)
+                        .addBasic(1_000_000)
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(1_000_000L)
+                        .addBasic(1_000_000L)
+                        .build());
+    }
+
+    static void forRefinerItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityRefiner, Machine<TileEntityRefiner>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(3)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(50_000L)
+                        .addBasic(50_000L)
+                        .build());
+    }
+
+    static void forRefiningFactoryItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntityRefiningFactory, Machine<TileEntityRefiningFactory>>>> itemHolder,
+            int processes) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(2 * processes + 1)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(50_000L * processes)
+                        .addBasic(50_000L * processes)
+                        .build());
+    }
+
     static void forSpallationMachineItem(
             ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntitySpallationMachine, Machine<TileEntitySpallationMachine>>>> itemHolder) {
         itemHolder
@@ -81,6 +129,23 @@ class MekUtMachineRegistryHelper {
                         .build())
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                         .addBasic(TileEntitySubMaterialConverter.MAX_CHEMICAL)
+                        .build());
+    }
+
+    static void forSynthesizingChamberItem(
+            ItemRegistryObject<ItemBlockTooltip<BlockTileModel<TileEntitySynthesizingChamber, Machine<TileEntitySynthesizingChamber>>>> itemHolder) {
+        itemHolder
+                .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                        .addBasic(11)
+                        .addEnergy()
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
+                        .addBasic(64_000)
+                        .addBasic(64_000)
+                        .build())
+                .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
+                        .addBasic(64_000L)
+                        .addBasic(64_000L)
                         .build());
     }
 

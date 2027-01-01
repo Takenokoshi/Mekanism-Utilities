@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:purifying",
+  "chemical_input": {
+    "amount": 1,
+    "tag": "c:helium"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "mekut:netherite_fragment"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:netherite_pellet"
+  },
+  "per_tick_usage": true
+}

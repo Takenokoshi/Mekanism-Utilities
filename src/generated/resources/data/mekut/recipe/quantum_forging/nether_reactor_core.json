@@ -1,0 +1,34 @@
+{
+  "type": "mekut:quantum_forging",
+  "chemical_input": {
+    "amount": 10000,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "energy_required": 1000000,
+  "fluid_input": {
+    "amount": 10000,
+    "tag": "c:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "tag": "c:nether_stars"
+    },
+    {
+      "count": 3,
+      "tag": "c:gems/diamond"
+    },
+    {
+      "count": 6,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 4,
+      "item": "mekut:glowing_obsidian"
+    }
+  ],
+  "item_output": {
+    "count": 1,
+    "id": "mekut:nether_reactor_core"
+  }
+}

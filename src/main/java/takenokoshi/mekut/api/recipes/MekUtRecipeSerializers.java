@@ -18,6 +18,7 @@ public class MekUtRecipeSerializers {
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicMineralExtractingRecipe>> MINERAL_EXTRACTING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicNeutronIrradiationRecipe>> NEUTRON_IRRADIATION;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicQuantumForgingRecipe>> QUANTUM_FORGING;
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicRefiningRecipe>> REFINING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSculkExtractingRecipe>> SCULK_EXTRACTING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicShearingRecipe>> SHEARING;
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSpallationRecipe>> SPALLATION;
@@ -26,4 +27,5 @@ public class MekUtRecipeSerializers {
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicSynthesizingRecipe>> SYNTHESIZING;
 
     public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AdvancedMineralExtractingRecipe>> ADVANCED_MINERAL_EXTRACTING;
+    public static DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AdvancedRefiningRecipe>> ADVANCED_REFINING;
 }

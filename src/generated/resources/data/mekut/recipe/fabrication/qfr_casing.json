@@ -1,0 +1,29 @@
+{
+  "type": "mekut:fabrication",
+  "chemical_input": {
+    "amount": 1600,
+    "chemical": "mekanism:spent_nuclear_waste"
+  },
+  "fluid_input": {
+    "amount": 1000,
+    "tag": "c:lava"
+  },
+  "item_input": [
+    {
+      "count": 1,
+      "item": "mekut:obsidian_casing"
+    },
+    {
+      "count": 64,
+      "tag": "c:ingots/lead"
+    },
+    {
+      "count": 16,
+      "tag": "c:pellets/plutonium"
+    }
+  ],
+  "output": {
+    "count": 4,
+    "id": "mekut:quantum_casing"
+  }
+}

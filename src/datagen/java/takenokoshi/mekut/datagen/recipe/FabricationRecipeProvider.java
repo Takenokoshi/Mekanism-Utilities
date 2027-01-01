@@ -81,5 +81,15 @@ class FabricationRecipeProvider {
                 .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.WATER, 100))
                 .setChemicalInput(IngredientCreatorAccess.chemicalStack().fromHolder(MekanismChemicals.OSMIUM, 1600L))
                 .build(recipeOutput, MekUt.rl("fabrication/obsidian_casing"));
+        CompositeInputToItemStackRecipeBuilder
+                .fabrication(new ItemStack(MekUtBlocks.QUANTUM_CASING, 4))
+                .addItemInput(IngredientCreatorAccess.item().from(MekUtBlocks.OBSIDIAN_CASING, 1))
+                .addItemInput(IngredientCreatorAccess.item()
+                        .from(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/lead")), 64))
+                .addItemInput(IngredientCreatorAccess.item().from(MekanismTags.Items.PELLETS_PLUTONIUM, 16))
+                .setFluidInput(IngredientCreatorAccess.fluid().from(Tags.Fluids.LAVA, 1000))
+                .setChemicalInput(IngredientCreatorAccess.chemicalStack()
+                        .fromHolder(MekanismChemicals.SPENT_NUCLEAR_WASTE, 1600L))
+                .build(recipeOutput, MekUt.rl("fabrication/qfr_casing"));
     }
 }

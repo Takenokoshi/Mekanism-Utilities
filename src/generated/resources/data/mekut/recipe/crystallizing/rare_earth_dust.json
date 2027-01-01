@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:crystallizing",
+  "input": {
+    "amount": 100,
+    "chemical": "mekut:rare_earth"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:rare_earth_dust"
+  }
+}

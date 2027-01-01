@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:chemical_infusing",
+  "left_input": {
+    "amount": 1,
+    "tag": "c:nitric_acid"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekut:aqua_regia"
+  },
+  "right_input": {
+    "amount": 3,
+    "chemical": "mekanism:hydrogen_chloride"
+  }
+}

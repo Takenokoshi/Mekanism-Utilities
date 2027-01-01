@@ -1,0 +1,16 @@
+{
+  "type": "mekut:hydraulic_extracting",
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:water"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:ores/diamond"
+  },
+  "output": {
+    "count": 3,
+    "id": "mekut:raw_diamond"
+  },
+  "per_tick_usage": true
+}

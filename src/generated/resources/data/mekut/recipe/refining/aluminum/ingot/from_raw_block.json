@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/aluminum"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/raw_aluminum"
+      }
+    }
+  ],
+  "type": "mekut:advanced_refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:ingots"
+  },
+  "first_chemical_input": {
+    "amount": 40,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:storage_blocks/raw_aluminum"
+  },
+  "output": {
+    "count": 24,
+    "tag": "c:ingots/aluminum"
+  },
+  "second_chemical_input": {
+    "amount": 480,
+    "chemical": "mekanism:oxygen"
+  }
+}

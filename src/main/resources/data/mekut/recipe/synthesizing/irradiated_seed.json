@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2cs"
+    }
+  ],
+  "type": "mekut:synthesizing",
+  "catalyst": {
+    "count": 1,
+    "tag": "c:dusts/glowstone"
+  },
+  "chemical_input": {
+    "amount": 32000,
+    "chemical": "mekanism:fissile_fuel"
+  },
+  "fluid_input": {
+    "amount": 100,
+    "tag": "c:lava"
+  },
+  "item_output": {
+    "count": 64,
+    "id": "ae2cs:irradiated_seed"
+  },
+  "item_input": [
+    {
+      "count": 64,
+      "item": "ae2cs:nether_quartz_seed"
+    }
+  ]
+}

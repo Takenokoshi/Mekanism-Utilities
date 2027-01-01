@@ -32,9 +32,11 @@ import takenokoshi.mekal.client.gui.machine.GuiItemStackToFluidMachine;
 import takenokoshi.mekal.common.inventory.container.MekALDynamicSizedContainer;
 import takenokoshi.mekut.client.gui.beam.GuiProtonAccelerator;
 import takenokoshi.mekut.client.gui.beam.GuiProtonBeamGenerator;
+import takenokoshi.mekut.client.gui.factory.GuiRefiningFactory;
 import takenokoshi.mekut.client.gui.machine.GuiCompositeInputToItemStackMachine;
 import takenokoshi.mekut.client.gui.machine.GuiCompositeInputToUniversalOutputMachine;
 import takenokoshi.mekut.client.gui.machine.GuiNeutronIrradiator;
+import takenokoshi.mekut.client.gui.machine.GuiRefiner;
 import takenokoshi.mekut.client.gui.machine.GuiSpallationMachine;
 import takenokoshi.mekut.client.gui.machine.GuiSubMaterialConverter;
 import takenokoshi.mekut.client.gui.misc.GuiRatioDistributionDevice;
@@ -91,6 +93,10 @@ public class MekUtClientRegistration {
                 GuiNeutronIrradiator::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.PROTON_ACCLERATOR.getContainer(),
                 GuiProtonAccelerator::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.QUANTUM_FORGING_REACTOR.getContainer(),
+                GuiCompositeInputToUniversalOutputMachine<TileEntityQFR, MekALDynamicSizedContainer<TileEntityQFR>>::new);
+        ClientRegistrationUtil.registerScreen(event, MekUtMachines.REFINER.getContainer(),
+                GuiRefiner::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SCULK_EXTRACTOR.getContainer(),
                 GuiItemStackToChemicalMachine<TileEntitySculkExtractor, MekanismTileContainer<TileEntitySculkExtractor>>::new);
         ClientRegistrationUtil.registerScreen(event, MekUtMachines.SHEARING_MACHINE.getContainer(),
@@ -133,6 +139,9 @@ public class MekUtClientRegistration {
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.MINERAL_EXTRACTION, tier).getContainer(),
                     GuiMekALFactory<TileEntityMineralExtractionFactory, MekALDynamicSizedContainer<TileEntityMineralExtractionFactory>>::new);
+            ClientRegistrationUtil.registerScreen(event,
+                    MekUtMachines.FACTORIES.get(MekUtFactoryType.REFINING, tier).getContainer(),
+                   GuiRefiningFactory::new);
             ClientRegistrationUtil.registerScreen(event,
                     MekUtMachines.FACTORIES.get(MekUtFactoryType.SCULK_EXTRACTION, tier).getContainer(),
                     GuiItemStackToChemicalFactory<TileEntitySculkExtractionFactory, MekALDynamicSizedContainer<TileEntitySculkExtractionFactory>>::new);

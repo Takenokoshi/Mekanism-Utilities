@@ -1,0 +1,23 @@
+{
+  "type": "mekut:refining",
+  "catalyst": {
+    "count": 1,
+    "tag": "mekanism:clumps"
+  },
+  "first_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:hydrogen_chloride"
+  },
+  "item_input": {
+    "count": 1,
+    "tag": "c:crystals/aluminum"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekut:aluminum_clump"
+  },
+  "second_chemical_input": {
+    "amount": 20,
+    "chemical": "mekanism:oxygen"
+  }
+}

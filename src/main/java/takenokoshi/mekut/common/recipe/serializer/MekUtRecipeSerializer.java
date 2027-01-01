@@ -21,9 +21,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import takenokoshi.mekut.api.MekUtSerializationConstants;
+import takenokoshi.mekut.api.recipes.advanced.AdvancedRefiningRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicCompositeInputToItemStackRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicCompositeInputToUniversalOutputRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicNeutronIrradiationRecipe;
+import takenokoshi.mekut.api.recipes.basic.BasicRefiningRecipe;
 import takenokoshi.mekut.api.recipes.basic.BasicSpallationRecipe;
 import takenokoshi.mekut.common.network.codec.MekUtStreamCodec;
 
@@ -160,5 +162,71 @@ public class MekUtRecipeSerializer {
                         ByteBufCodecs.VAR_LONG,
                         RECIPE::getEnergyRequired,
                         factory));
+    }
+
+    public static MekanismRecipeSerializer<BasicRefiningRecipe> basicRefining() {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.item().codec()
+                                .fieldOf(SerializationConstants.ITEM_INPUT)
+                                .forGetter(BasicRefiningRecipe::getItemInput),
+                        IngredientCreatorAccess.item().codec()
+                                .fieldOf("catalyst")
+                                .forGetter(BasicRefiningRecipe::getCatalyst),
+                        IngredientCreatorAccess.chemicalStack().codec()
+                                .fieldOf("first_chemical_input")
+                                .forGetter(BasicRefiningRecipe::getFirstChemicalInput),
+                        IngredientCreatorAccess.chemicalStack().codec()
+                                .fieldOf("second_chemical_input")
+                                .forGetter(BasicRefiningRecipe::getSecondChemicalInput),
+                        ItemStack.CODEC
+                                .fieldOf(SerializationConstants.OUTPUT)
+                                .forGetter(BasicRefiningRecipe::getOutputRaw))
+                        .apply(instance, BasicRefiningRecipe::new)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicRefiningRecipe::getItemInput,
+                        IngredientCreatorAccess.item().streamCodec(),
+                        BasicRefiningRecipe::getCatalyst,
+                        IngredientCreatorAccess.chemicalStack().streamCodec(),
+                        BasicRefiningRecipe::getFirstChemicalInput,
+                        IngredientCreatorAccess.chemicalStack().streamCodec(),
+                        BasicRefiningRecipe::getSecondChemicalInput,
+                        ItemStack.STREAM_CODEC,
+                        BasicRefiningRecipe::getOutputRaw,
+                        BasicRefiningRecipe::new));
+    }
+
+    public static MekanismRecipeSerializer<AdvancedRefiningRecipe> advancedRefining() {
+        return new MekanismRecipeSerializer<>(
+                RecordCodecBuilder.mapCodec(instance -> instance.group(
+                        IngredientCreatorAccess.item().codec()
+                                .fieldOf(SerializationConstants.ITEM_INPUT)
+                                .forGetter(AdvancedRefiningRecipe::getItemInput),
+                        IngredientCreatorAccess.item().codec()
+                                .fieldOf("catalyst")
+                                .forGetter(AdvancedRefiningRecipe::getCatalyst),
+                        IngredientCreatorAccess.chemicalStack().codec()
+                                .fieldOf("first_chemical_input")
+                                .forGetter(AdvancedRefiningRecipe::getFirstChemicalInput),
+                        IngredientCreatorAccess.chemicalStack().codec()
+                                .fieldOf("second_chemical_input")
+                                .forGetter(AdvancedRefiningRecipe::getSecondChemicalInput),
+                        IngredientCreatorAccess.item().codec()
+                                .fieldOf(SerializationConstants.OUTPUT)
+                                .forGetter(AdvancedRefiningRecipe::getOutputRaw))
+                        .apply(instance, AdvancedRefiningRecipe::new)),
+                StreamCodec.composite(
+                        IngredientCreatorAccess.item().streamCodec(),
+                        AdvancedRefiningRecipe::getItemInput,
+                        IngredientCreatorAccess.item().streamCodec(),
+                        AdvancedRefiningRecipe::getCatalyst,
+                        IngredientCreatorAccess.chemicalStack().streamCodec(),
+                        AdvancedRefiningRecipe::getFirstChemicalInput,
+                        IngredientCreatorAccess.chemicalStack().streamCodec(),
+                        AdvancedRefiningRecipe::getSecondChemicalInput,
+                        IngredientCreatorAccess.item().streamCodec(),
+                        AdvancedRefiningRecipe::getOutputRaw,
+                        AdvancedRefiningRecipe::new));
     }
 }

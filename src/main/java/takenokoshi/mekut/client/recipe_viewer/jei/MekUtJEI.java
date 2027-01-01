@@ -51,6 +51,8 @@ public class MekUtJEI implements IModPlugin {
                 new ItemStackItemStackToItemStackRecipeCateory(guiHelper, MekUtRVRecipeType.LIFE_SYNTHESIZING),
                 new ItemStackToItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.MINERAL_EXTRACTING),
                 new NeutronIrradiationRecipeCategory(guiHelper, MekUtRVRecipeType.NEUTRON_IRRADIATION),
+                new CompositeInputToUniversalOutputRecipeCategory(guiHelper, MekUtRVRecipeType.QUANTUM_FORGING, 5, 3),
+                new RefiningRecipeCategory(guiHelper, MekUtRVRecipeType.REFINING),
                 new ItemStackToChemicalRecipeCategory<>(guiHelper, MekUtRVRecipeType.SCULK_EXTRACTING, false),
                 new ItemStackToDoubleItemStackRecipeCategory(guiHelper, MekUtRVRecipeType.SHEARING),
                 new SpallationRecipeCategory(guiHelper, MekUtRVRecipeType.SPALLATION),
@@ -85,6 +87,10 @@ public class MekUtJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.NEUTRON_IRRADIATION, MekUtRecipeType.NEUTRON_IRRADIATION);
         RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.QUANTUM_FORGING, MekUtRecipeType.QUANTUM_FORGING);
+        RecipeRegistryHelper.register(registry,
+                MekUtRVRecipeType.REFINING, MekUtRecipeType.REFINING);
+        RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SCULK_EXTRACTING, MekUtRecipeType.SCULK_EXTRACTING);
         RecipeRegistryHelper.register(registry,
                 MekUtRVRecipeType.SHEARING, MekUtRVRecipeType.SHEARING);
@@ -112,6 +118,8 @@ public class MekUtJEI implements IModPlugin {
                 MekUtRVRecipeType.LIFE_SYNTHESIZING,
                 MekUtRVRecipeType.MINERAL_EXTRACTING,
                 MekUtRVRecipeType.NEUTRON_IRRADIATION,
+                MekUtRVRecipeType.QUANTUM_FORGING,
+                MekUtRVRecipeType.REFINING,
                 MekUtRVRecipeType.SCULK_EXTRACTING,
                 MekUtRVRecipeType.SHEARING,
                 MekUtRVRecipeType.SPALLATION,

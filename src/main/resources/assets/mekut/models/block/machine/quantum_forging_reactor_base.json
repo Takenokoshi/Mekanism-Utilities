@@ -1,0 +1,24 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"0": "mekut:block/machine/quantum_forging_reactor/base_front",
+		"1": "mekut:block/machine/quantum_forging_reactor/base_top",
+		"2": "mekut:block/machine/quantum_forging_reactor/base_bottom",
+		"3": "mekut:block/machine/quantum_forging_reactor/base_back",
+		"particle": "mekut:block/machine/quantum_forging_reactor/base_front"
+	},
+	"elements": [
+		{
+			"from": [-16, -16, -16],
+			"to": [32, 32, 32],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#2"}
+			}
+		}
+	]
+}

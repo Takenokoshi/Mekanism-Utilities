@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import mekanism.common.Mekanism;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -56,7 +57,11 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
         basicMachine(MekUtMachines.SUBMATERIAL_CONVERTER, "block/machine/submaterial_converter");
         basicMachine(MekUtMachines.SYNTHESIZING_CHAMBER, "block/machine/synthesizing_chamber");
 
+        refiner();
         for (MekUtFactoryType<?, ?> factoryType : MekUtFactoryType.values()) {
+            if (factoryType.ordinal == MekUtFactoryType.REFINING.ordinal) {
+                continue;
+            }
             factory(MekUtMachines.FACTORIES.getMap(factoryType), factoryType.name + "_factory");
         }
 
@@ -68,6 +73,12 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 models().cubeAll("block/misc/obsidian_casing", modLoc("block/misc/obsidian_casing")));
         simpleBlockWithItem(MekUtBlocks.BEAM_INTERFACE.value(),
                 models().cubeAll("block/misc/beam_interface", modLoc("block/misc/beam_interface")));
+        simpleBlockWithItem(MekUtBlocks.QUANTUM_CASING.value(),
+                models().cubeAll("block/misc/quantum_casing", modLoc("block/misc/quantum_casing")));
+        simpleBlockWithItem(MekUtBlocks.QUANTUM_PORT.value(),
+                models().cubeAll("block/misc/quantum_port", modLoc("block/misc/quantum_port")));
+        simpleBlockWithItem(MekUtBlocks.NETHER_REACTOR_CORE.value(),
+                models().cubeAll("block/misc/nether_reactor_core", modLoc("block/misc/nether_reactor_core")));
 
         protonAcclerator();
         basicSizeBeamReceptor(
@@ -78,6 +89,8 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
                 "block/machine/neutron_irradiator",
                 MekUt.rl("block/machine/neutron_irradiator_front"),
                 MekUtMachines.NEUTRON_IRRADIATOR);
+        qfr();
+        refiningFactories();
     }
 
     private void basicMachine(MachineRegistryObject<?, ?, ?, ?, ?> machineRegistryObject, String path) {
@@ -233,6 +246,178 @@ public class MekUtBlockModelProvider extends BlockStateProvider {
 
         largeStructureItemModel(MekUtMachines.PROTON_ACCLERATOR, model.getUncheckedLocation(), 0.05f, 3.5F, -1, -7);
 
+    }
+
+    private void qfr() {
+        var builder = models().getBuilder("block/machine/quantum_forging_reactor")
+                .texture(PARTICLE, modLoc("block/misc/quantum_casing"))
+                .customLoader(CompositeModelAdvancedBuilder::begin);
+        List<String> renderOrder = new ArrayList<>();
+        renderOrder.add("base");
+
+        builder.modifiedExistingChildStart("base", MekUt.rl("block/machine/quantum_forging_reactor_base"))
+                .rootTransforms()
+                .translation(0, 1, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder();
+
+        for (int x = -2; x <= 2; x = x + 4) {
+            for (int z = -1; z <= 1; z++) {
+                for (int y = 0; y <= 2; y++) {
+                    String posName = "pos_" + x + "_" + y + "_" + z;
+                    renderOrder.add(posName);
+                    boolean isPort = false;
+                    if (y == 1 && z == 0) {
+                        isPort = true;
+                    }
+                    builder.modifiedExistingChildStart(posName, isPort
+                            ? MekUt.rl("block/misc/quantum_port")
+                            : MekUt.rl("block/misc/quantum_casing"))
+                            .rootTransforms()
+                            .translation(x, y, z)
+                            .backToModifiedChildBuilder()
+                            .backToCompositeBuilder();
+                }
+            }
+        }
+
+        var model = builder
+                .block()
+                .itemRenderOrder(renderOrder.toArray(String[]::new))
+                .end();
+        getVariantBuilder(MekUtMachines.QUANTUM_FORGING_REACTOR.getBlock().value()).forAllStates(state -> {
+            Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(((int) facing.toYRot() + 180) % 360)
+                    .build();
+        });
+
+        largeStructureItemModel(MekUtMachines.QUANTUM_FORGING_REACTOR, model.getUncheckedLocation(), 0.25F, 1, 0, 1);
+    }
+
+    private void refiner() {
+        var model = models().getBuilder("block/machine/refiner")
+                .texture(PARTICLE, mcLoc("block/iron_block"))
+                .customLoader(CompositeModelAdvancedBuilder::begin)
+                .modifiedExistingChildStart("injection_chamber", Mekanism.rl("block/chemical_injection_chamber"))
+                .rootTransforms()
+                .translation(2, 0, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder()
+                .modifiedExistingChildStart("purification_chamber", Mekanism.rl("block/purification_chamber"))
+                .rootTransforms()
+                .translation(1, 0, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder()
+                .modifiedExistingChildStart("crusher", Mekanism.rl("block/crusher"))
+                .backToCompositeBuilder()
+                .modifiedExistingChildStart("enrichment_chamber", Mekanism.rl("block/enrichment_chamber"))
+                .rootTransforms()
+                .translation(-1, 0, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder()
+                .modifiedExistingChildStart("energized_smelter", Mekanism.rl("block/energized_smelter"))
+                .rootTransforms()
+                .translation(-2, 0, 0)
+                .backToModifiedChildBuilder()
+                .backToCompositeBuilder()
+                .block()
+                .itemRenderOrder(new String[] {
+                        "injection_chamber",
+                        "purification_chamber",
+                        "crusher",
+                        "enrichment_chamber",
+                        "energized_smelter",
+                })
+                .end();
+
+        getVariantBuilder(MekUtMachines.REFINER.getBlock().value()).forAllStates(state -> {
+            Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            return ConfiguredModel.builder()
+                    .modelFile(model)
+                    .rotationY(((int) facing.toYRot() + 180) % 360)
+                    .build();
+        });
+
+        largeStructureItemModel(MekUtMachines.REFINER, model.getUncheckedLocation(), 0.25F, 0, 0, 0);
+    }
+
+    private void refiningFactories() {
+        for (MekUtTier tier : MekUtTier.values()) {
+            var model = models().getBuilder("block/factory/refining_factory/" + tier.name)
+                    .texture(PARTICLE, mcLoc("block/iron_block"))
+                    .customLoader(CompositeModelAdvancedBuilder::begin)
+                    .modifiedExistingChildStart("injecting_factory", Mekanism.rl("block/factory/injecting/base"))
+                    .rootTransforms()
+                    .translation(2, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("purifying_factory", Mekanism.rl("block/factory/purifying/base"))
+                    .rootTransforms()
+                    .translation(1, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("crushing_factory", Mekanism.rl("block/factory/crushing/base"))
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("enriching_factory", Mekanism.rl("block/factory/enriching/base"))
+                    .rootTransforms()
+                    .translation(-1, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("smelting_factory", Mekanism.rl("block/factory/smelting/base"))
+                    .rootTransforms()
+                    .translation(-2, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("led0", modLoc("block/factory/led/" + tier.name))
+                    .rootTransforms()
+                    .translation(2, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("led1", modLoc("block/factory/led/" + tier.name))
+                    .rootTransforms()
+                    .translation(1, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("led2", modLoc("block/factory/led/" + tier.name))
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("led3", modLoc("block/factory/led/" + tier.name))
+                    .rootTransforms()
+                    .translation(-1, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .modifiedExistingChildStart("led4", modLoc("block/factory/led/" + tier.name))
+                    .rootTransforms()
+                    .translation(-2, 0, 0)
+                    .backToModifiedChildBuilder()
+                    .backToCompositeBuilder()
+                    .block()
+                    .itemRenderOrder(new String[] {
+                            "injecting_factory",
+                            "purifying_factory",
+                            "crushing_factory",
+                            "enriching_factory",
+                            "smelting_factory",
+                            "led0",
+                            "led1",
+                            "led2",
+                            "led3",
+                            "led4",
+                    })
+                    .end();
+
+            getVariantBuilder(MekUtMachines.FACTORIES.get(MekUtFactoryType.REFINING, tier).get())
+                    .forAllStates(state -> {
+                        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+                        return ConfiguredModel.builder()
+                                .modelFile(model)
+                                .rotationY(((int) facing.toYRot() + 180) % 360)
+                                .build();
+                    });
+            largeStructureItemModel(MekUtMachines.FACTORIES.get(MekUtFactoryType.REFINING, tier),
+                    model.getUncheckedLocation(), 0.25F, 0, 0, 0);
+        }
     }
 
     private void largeStructureItemModel(
